@@ -49,22 +49,3 @@ def test_run_pipeline_step_dry_run() -> None:
     payload = json.loads(proc.stdout)
     assert payload["dry_run"] is True
     assert payload["step_id"] == "evidence_grade_report"
-
-
-def test_system_run_list_via_harness() -> None:
-    proc = subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "verity.cli",
-            "run",
-            "list",
-            "--json",
-        ],
-        cwd=ROOT,
-        check=True,
-        text=True,
-        capture_output=True,
-    )
-    payload = json.loads(proc.stdout)
-    assert payload["count"] >= 10

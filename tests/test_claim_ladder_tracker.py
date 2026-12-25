@@ -306,15 +306,6 @@ def test_neutral_state_reversed_large_delta(_isolated_dirs):
     assert results[0]["overall_status"] == "reversed"
 
 
-def test_caselab_operational_direction_comes_from_snapshot(_isolated_dirs):
-    from workbench.caselab.caselab_daily_signal import _operational_direction
-
-    result = _operational_direction(_snapshot(direction="PRESSURE_BALANCED", m=0.01, d=-0.02))
-    assert result["direction"] == "PRESSURE_BALANCED"
-    assert result["source"] == "neutral_pressure_snapshot.basic.main_pressure"
-    assert result["operational"] == "authoritative"
-
-
 def test_neutral_state_dead_band_label_change_is_confirmed(_isolated_dirs):
     items = [_make_claim_item("funding mismatch watch")]
     judgment = _make_judgment()

@@ -166,7 +166,6 @@ def patch_callable_chain_paths(monkeypatch, sandbox: Path) -> None:
     import workbench.surfaces.build_next_actions as next_actions
     import workbench.surfaces.build_readme_first as readme_first
 
-    import scripts.x_measurement_gate as x_gate
     import verity.runtime._data_paths as dp
     from verity.runtime import runtime_io as rio
 
@@ -364,13 +363,6 @@ def patch_callable_chain_paths(monkeypatch, sandbox: Path) -> None:
     monkeypatch.setattr(k_gate, "ROOT", sandbox)
     monkeypatch.setattr(k_gate, "BP_PATH", harvester_data / "benchmark_panel.parquet")
     monkeypatch.setattr(k_gate, "OUTPUT_DIR", out / "k_measurement")
-
-    monkeypatch.setattr(x_gate, "ROOT", sandbox)
-    monkeypatch.setattr(x_gate, "BP_PATH", harvester_data / "benchmark_panel.parquet")
-    monkeypatch.setattr(
-        x_gate, "ETF_PATH", harvester_data / "cross_asset_daily_panel.parquet"
-    )
-    monkeypatch.setattr(x_gate, "OUTPUT_DIR", out / "x_measurement")
 
     monkeypatch.setattr(etf_refresh, "ROOT", sandbox)
     monkeypatch.setattr(

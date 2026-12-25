@@ -371,9 +371,9 @@ steps:
     status: active
     owner: Harvester
     command: python -m harvester daily-release
-    input: &id001
+    input:
     - external_providers
-    produces: &id002
+    produces:
     - Data/harvester/exports/latest/
     - Data/harvester/exports/.dvc_meta/latest_pointer.json*
     artifact_path: Data/harvester/exports/latest/catalog.json
@@ -390,8 +390,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id001
-      outputs: *id002
+      inputs:
+      - external_providers
+      outputs:
+      - Data/harvester/exports/latest/
+      - Data/harvester/exports/.dvc_meta/latest_pointer.json*
       emits_run_event: true
     authority:
       affects_core_judgment: true
@@ -405,9 +408,9 @@ steps:
     depends_on:
     - refresh_cross_asset_panel
     command: python scripts/refresh_etf_panel.py
-    input: &id003
+    input:
     - Data/panels/cross_asset_daily_panel.parquet
-    produces: &id004
+    produces:
     - Data/features/k_features_daily.csv
     consumes:
     - Data/panels/cross_asset_daily_panel.parquet
@@ -432,8 +435,10 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id003
-      outputs: *id004
+      inputs:
+      - Data/panels/cross_asset_daily_panel.parquet
+      outputs:
+      - Data/features/k_features_daily.csv
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -445,9 +450,9 @@ steps:
     status: archived
     owner: Harvester
     archive_reason: No data source — Horizon dormant since 2026-06-02
-    input: &id005
+    input:
     - Data/harvester/exports/latest/
-    produces: &id006
+    produces:
     - Data/horizon_events/
     artifact_path: Data/horizon_events/
     ttl_hours: 48
@@ -463,8 +468,10 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id005
-      outputs: *id006
+      inputs:
+      - Data/harvester/exports/latest/
+      outputs:
+      - Data/horizon_events/
       emits_run_event: true
     authority:
       affects_core_judgment: true
@@ -475,11 +482,11 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/neutral_pressure_measurement.py
-    input: &id007
+    input:
     - Data/harvester/exports/latest/data/benchmark_panel.parquet
     consumes:
     - Data/harvester/exports/latest/data/benchmark_panel.parquet
-    produces: &id008
+    produces:
     - Output/current/neutral_pressure_snapshot.json
     - Output/current/framework_output.json
     artifact_path: Output/current/neutral_pressure_snapshot.json
@@ -497,8 +504,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id007
-      outputs: *id008
+      inputs:
+      - Data/harvester/exports/latest/data/benchmark_panel.parquet
+      outputs:
+      - Output/current/neutral_pressure_snapshot.json
+      - Output/current/framework_output.json
       emits_run_event: true
     authority:
       affects_core_judgment: true
@@ -574,9 +584,9 @@ steps:
     status: active
     owner: Protocols
     command: python scripts/quality_field_validator.py
-    input: &id009
+    input:
     - Output/current/framework_output.json
-    produces: &id010
+    produces:
     - Output/current/quality_validation.json
     artifact_path: Output/current/quality_validation.json
     ttl_hours: 48
@@ -591,8 +601,10 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id009
-      outputs: *id010
+      inputs:
+      - Output/current/framework_output.json
+      outputs:
+      - Output/current/quality_validation.json
       emits_run_event: true
     authority:
       affects_core_judgment: true
@@ -603,11 +615,11 @@ steps:
     status: experimental
     owner: ML Signals
     command: Workbench ml.regime_detector.detect_regime(...)
-    input: &id011
+    input:
     - Data/harvester/exports/latest/data/benchmark_panel.parquet
     consumes:
     - Data/harvester/exports/latest/data/benchmark_panel.parquet
-    produces: &id012
+    produces:
     - Output/state/ml_signals/
     artifact_path: Output/state/ml_signals/
     ttl_hours: 48
@@ -621,8 +633,10 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id011
-      outputs: *id012
+      inputs:
+      - Data/harvester/exports/latest/data/benchmark_panel.parquet
+      outputs:
+      - Output/state/ml_signals/
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -662,9 +676,9 @@ steps:
     status: experimental
     owner: ML Signals
     command: python scripts/hmm_stability_audit.py
-    input: &id013
+    input:
     - Output/state/ml_signals/
-    produces: &id014
+    produces:
     - Output/state/hmm_stability/hmm_stability_audit.json
     - Output/state/hmm_stability/hmm_stability_audit.md
     artifact_path: Output/state/hmm_stability/hmm_stability_audit.json
@@ -679,8 +693,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id013
-      outputs: *id014
+      inputs:
+      - Output/state/ml_signals/
+      outputs:
+      - Output/state/hmm_stability/hmm_stability_audit.json
+      - Output/state/hmm_stability/hmm_stability_audit.md
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -693,11 +710,9 @@ steps:
     owner: Workbench
     command: python scripts/commands/weekly/build_measurement_quality_report.py
     schedule: daily
-    input: &id015
-    - Output/k_measurement/k_measurement_gate.json
-    - Output/x_measurement/x_measurement_gate.json
+    input:
     - Data/harvester/exports/latest/catalog.json
-    produces: &id016
+    produces:
     - Output/current/measurement_quality.json
     artifact_path: Output/current/measurement_quality.json
     ttl_hours: 48
@@ -715,8 +730,10 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id015
-      outputs: *id016
+      inputs:
+      - Data/harvester/exports/latest/catalog.json
+      outputs:
+      - Output/current/measurement_quality.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -727,10 +744,9 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/judgment_layer.py
-    input: &id017
+    input:
     - Output/current/neutral_pressure_snapshot.json
-    - Output/state/caselab/
-    produces: &id018
+    produces:
     - Output/judgment/latest.json
     - Output/judgment/latest.md
     artifact_path: Output/judgment/latest.json
@@ -746,8 +762,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id017
-      outputs: *id018
+      inputs:
+      - Output/current/neutral_pressure_snapshot.json
+      outputs:
+      - Output/judgment/latest.json
+      - Output/judgment/latest.md
       emits_run_event: true
     authority:
       affects_core_judgment: true
@@ -758,9 +777,9 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/commands/weekly/judgment_replay_audit.py
-    input: &id019
+    input:
     - Output/judgment/latest.json
-    produces: &id020
+    produces:
     - Output/judgment/calibration_report.json
     - Output/judgment/calibration_report.md
     artifact_path: Output/judgment/calibration_report.json
@@ -775,8 +794,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id019
-      outputs: *id020
+      inputs:
+      - Output/judgment/latest.json
+      outputs:
+      - Output/judgment/calibration_report.json
+      - Output/judgment/calibration_report.md
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -788,9 +810,9 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/judgment_promotion_gate.py
-    input: &id021
+    input:
     - Output/judgment/latest.json
-    produces: &id022
+    produces:
     - Output/judgment/promotion_gate.json
     - Output/judgment/promotion_gate.md
     artifact_path: Output/judgment/promotion_gate.json
@@ -806,8 +828,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id021
-      outputs: *id022
+      inputs:
+      - Output/judgment/latest.json
+      outputs:
+      - Output/judgment/promotion_gate.json
+      - Output/judgment/promotion_gate.md
       emits_run_event: true
     authority:
       affects_core_judgment: true
@@ -818,9 +843,9 @@ steps:
     status: archived
     owner: ML Signals
     archive_reason: Misnamed — was historical quantile calculator, not GluonTS. No probabilistic model.
-    input: &id023
+    input:
     - Data/harvester/exports/latest/
-    produces: &id024
+    produces:
     - Output/probabilistic_context/latest.json
     artifact_path: Output/probabilistic_context/latest.json
     ttl_hours: 48
@@ -834,8 +859,10 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id023
-      outputs: *id024
+      inputs:
+      - Data/harvester/exports/latest/
+      outputs:
+      - Output/probabilistic_context/latest.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -846,10 +873,10 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/trade_decision_layer.py
-    input: &id025
+    input:
     - Output/judgment/latest.json
     - Output/judgment/promotion_gate.json
-    produces: &id026
+    produces:
     - Output/trade_decision/latest.json
     - Output/trade_decision/latest.md
     artifact_path: Output/trade_decision/latest.json
@@ -866,8 +893,12 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id025
-      outputs: *id026
+      inputs:
+      - Output/judgment/latest.json
+      - Output/judgment/promotion_gate.json
+      outputs:
+      - Output/trade_decision/latest.json
+      - Output/trade_decision/latest.md
       emits_run_event: true
     authority:
       affects_core_judgment: true
@@ -878,9 +909,9 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/trade_risk_gate.py
-    input: &id027
+    input:
     - Output/trade_decision/latest.json
-    produces: &id028
+    produces:
     - Output/trade_decision/risk_gate.json
     - Output/trade_decision/risk_gate.md
     artifact_path: Output/trade_decision/risk_gate.json
@@ -896,8 +927,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id027
-      outputs: *id028
+      inputs:
+      - Output/trade_decision/latest.json
+      outputs:
+      - Output/trade_decision/risk_gate.json
+      - Output/trade_decision/risk_gate.md
       emits_run_event: true
     authority:
       affects_core_judgment: true
@@ -908,9 +942,9 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/record_trade_decision.py
-    input: &id029
+    input:
     - Output/trade_decision/latest.json
-    produces: &id030
+    produces:
     - Output/system_learning/decision_trace/
     - Output/trade_ledger/decisions.jsonl
     artifact_path: Output/system_learning/decision_trace/
@@ -926,8 +960,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id029
-      outputs: *id030
+      inputs:
+      - Output/trade_decision/latest.json
+      outputs:
+      - Output/system_learning/decision_trace/
+      - Output/trade_ledger/decisions.jsonl
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -941,11 +978,11 @@ steps:
     - harvester
     - record_trade_decision
     command: python scripts/commands/weekly/trade_decision_replay.py
-    input: &id031
+    input:
     - Output/trade_ledger/decisions.jsonl
     - Data/panels/cross_asset_daily_panel.parquet
     - Data/harvester/exports/latest/data/benchmark_panel.parquet
-    produces: &id032
+    produces:
     - Output/trade_ledger/calibration_report.json
     - Output/trade_ledger/calibration_report.md
     - Output/system_learning/latest/backward_pass.json
@@ -962,8 +999,15 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id031
-      outputs: *id032
+      inputs:
+      - Output/trade_ledger/decisions.jsonl
+      - Data/panels/cross_asset_daily_panel.parquet
+      - Data/harvester/exports/latest/data/benchmark_panel.parquet
+      outputs:
+      - Output/trade_ledger/calibration_report.json
+      - Output/trade_ledger/calibration_report.md
+      - Output/system_learning/latest/backward_pass.json
+      - Output/system_learning/latest/backward_pass.md
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -975,9 +1019,9 @@ steps:
     status: experimental
     owner: Learning Hub
     command: python scripts/market_feedback.py
-    input: &id033
+    input:
     - Output/trade_decision/
-    produces: &id034
+    produces:
     - Output/state/market_feedback/
     artifact_path: Output/state/market_feedback/
     ttl_hours: 168
@@ -991,8 +1035,10 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id033
-      outputs: *id034
+      inputs:
+      - Output/trade_decision/
+      outputs:
+      - Output/state/market_feedback/
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1044,7 +1090,6 @@ steps:
     owner: Deformation Framework
     command: python scripts/archive/signal_monitor.py --json
     input:
-    - Output/state/sandbox/structural_replay_v2/all_signals.parquet
     - Data/harvester/exports/latest/data/benchmark_panel.parquet
     produces:
     - Output/signal_monitor/latest.json
@@ -1071,10 +1116,10 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/claim_evaluator.py
-    input: &id035
+    input:
     - Output/trade_ledger/decisions.jsonl
     - Output/current/framework_output.json
-    produces: &id036
+    produces:
     - Output/system_learning/latest/claim_evaluation.json
     - Output/system_learning/latest/claim_failures_pending.json
     artifact_path: Output/system_learning/latest/claim_evaluation.json
@@ -1089,8 +1134,12 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id035
-      outputs: *id036
+      inputs:
+      - Output/trade_ledger/decisions.jsonl
+      - Output/current/framework_output.json
+      outputs:
+      - Output/system_learning/latest/claim_evaluation.json
+      - Output/system_learning/latest/claim_failures_pending.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1102,11 +1151,10 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/claim_ladder_tracker.py
-    input: &id037
+    input:
     - Output/judgment/latest.json
-    - Output/state/caselab/
     - Output/state/ml_signals/latest/regime_hmm.json
-    produces: &id038
+    produces:
     - Output/state/claim_ladder/progression.json
     artifact_path: Output/state/claim_ladder/progression.json
     ttl_hours: 168
@@ -1120,8 +1168,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id037
-      outputs: *id038
+      inputs:
+      - Output/judgment/latest.json
+      - Output/state/ml_signals/latest/regime_hmm.json
+      outputs:
+      - Output/state/claim_ladder/progression.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1133,11 +1184,10 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/build_learning_hub_feedback.py
-    input: &id039
+    input:
     - Output/state/claim_ladder/
     - caselab_context/feedback_log.jsonl
-    - Output/state/caselab/causal/mechanism_calibration_gate.json
-    produces: &id040
+    produces:
     - Output/system_learning/latest/claim_ladder_feedback.json
     - Output/system_learning/latest/caselab_review_feedback.json
     - Output/system_learning/latest/pipeline_alert_feedback.json
@@ -1153,8 +1203,13 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id039
-      outputs: *id040
+      inputs:
+      - Output/state/claim_ladder/
+      - caselab_context/feedback_log.jsonl
+      outputs:
+      - Output/system_learning/latest/claim_ladder_feedback.json
+      - Output/system_learning/latest/caselab_review_feedback.json
+      - Output/system_learning/latest/pipeline_alert_feedback.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1166,10 +1221,9 @@ steps:
     status: archived
     owner: ML Signals
     command: python scripts/evaluate_proxy_lifecycle.py
-    input: &id041
-    - Output/system_learning/latest/proxy_quality_report.json
+    input:
     - governance/proxy_quality_rules.yaml
-    produces: &id042
+    produces:
     - Output/system_learning/latest/proxy_lifecycle_report.json
     - Output/system_learning/latest/proxy_lifecycle_report.md
     artifact_path: Output/system_learning/latest/proxy_lifecycle_report.json
@@ -1184,8 +1238,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id041
-      outputs: *id042
+      inputs:
+      - governance/proxy_quality_rules.yaml
+      outputs:
+      - Output/system_learning/latest/proxy_lifecycle_report.json
+      - Output/system_learning/latest/proxy_lifecycle_report.md
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1196,9 +1253,9 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/learning_hub_comprehensive_summary.py
-    input: &id043
+    input:
     - Output/system_learning/
-    produces: &id044
+    produces:
     - Output/system_learning/latest/comprehensive_summary.md
     - Output/system_learning/latest/comprehensive_summary.json
     artifact_path: Output/system_learning/latest/comprehensive_summary.md
@@ -1213,8 +1270,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id043
-      outputs: *id044
+      inputs:
+      - Output/system_learning/
+      outputs:
+      - Output/system_learning/latest/comprehensive_summary.md
+      - Output/system_learning/latest/comprehensive_summary.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1226,9 +1286,9 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/archive/learning_hub_judgment_calibration.py
-    input: &id045
+    input:
     - Output/judgment/
-    produces: &id046
+    produces:
     - Output/system_learning/events/judgment_calibration_*.jsonl
     artifact_path: Output/system_learning/events/
     ttl_hours: 168
@@ -1242,8 +1302,10 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id045
-      outputs: *id046
+      inputs:
+      - Output/judgment/
+      outputs:
+      - Output/system_learning/events/judgment_calibration_*.jsonl
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1255,9 +1317,9 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/archive/learning_hub_trade_calibration.py
-    input: &id047
+    input:
     - Output/trade_decision/
-    produces: &id048
+    produces:
     - Output/system_learning/events/trade_decision_calibration_*.jsonl
     artifact_path: Output/system_learning/events/
     ttl_hours: 168
@@ -1271,8 +1333,10 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id047
-      outputs: *id048
+      inputs:
+      - Output/trade_decision/
+      outputs:
+      - Output/system_learning/events/trade_decision_calibration_*.jsonl
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1284,9 +1348,9 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/operator_registry_audit.py
-    input: &id049
+    input:
     - governance/operator_registry.yaml
-    produces: &id050
+    produces:
     - Output/quality/operator_registry_audit.json
     - Output/quality/operator_registry_audit.md
     artifact_path: Output/quality/operator_registry_audit.json
@@ -1301,8 +1365,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id049
-      outputs: *id050
+      inputs:
+      - governance/operator_registry.yaml
+      outputs:
+      - Output/quality/operator_registry_audit.json
+      - Output/quality/operator_registry_audit.md
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1314,7 +1381,7 @@ steps:
     status: archived
     owner: Workbench
     archive_reason: Premature — zero live-mode capability, gated by 5+ blockers
-    input: &id051
+    input:
     - Output/trade_decision/latest.json
     - Output/judgment/latest.json
     artifact_path: Output/trade_decision/position_intent.json
@@ -1329,7 +1396,9 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id051
+      inputs:
+      - Output/trade_decision/latest.json
+      - Output/judgment/latest.json
       outputs:
       - Output/trade_decision/position_intent.json
       emits_run_event: true
@@ -1342,9 +1411,9 @@ steps:
     status: active
     owner: Data/Output
     command: python scripts/build_system_index.py
-    input: &id052
+    input:
     - Output/current/
-    produces: &id053
+    produces:
     - Data/system_index/latest.json
     artifact_path: Data/system_index/latest.json
     ttl_hours: 24
@@ -1358,8 +1427,10 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id052
-      outputs: *id053
+      inputs:
+      - Output/current/
+      outputs:
+      - Data/system_index/latest.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1370,10 +1441,10 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/commands/weekly/build_readme_first.py
-    input: &id054
+    input:
     - Output/current/
     - Output/judgment/
-    produces: &id055
+    produces:
     - Output/current/00_READ_ME_FIRST.md
     artifact_path: Output/current/00_READ_ME_FIRST.md
     ttl_hours: 24
@@ -1388,8 +1459,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id054
-      outputs: *id055
+      inputs:
+      - Output/current/
+      - Output/judgment/
+      outputs:
+      - Output/current/00_READ_ME_FIRST.md
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1402,14 +1476,13 @@ steps:
     owner: Workbench
     command: python scripts/commands/weekly/build_evidence_grade_report.py
     schedule: daily
-    input: &id056
+    input:
     - Output/judgment/latest.json
     - Output/judgment/promotion_gate.json
     - Output/trade_decision/latest.json
     - Output/quality/freshness_report.json
     - Data/harvester/exports/latest/catalog.json
-    - Data/paper_world_model/manifest.json
-    produces: &id057
+    produces:
     - Output/current/evidence_grade_report.json
     artifact_path: Output/current/evidence_grade_report.json
     ttl_hours: 24
@@ -1426,8 +1499,14 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id056
-      outputs: *id057
+      inputs:
+      - Output/judgment/latest.json
+      - Output/judgment/promotion_gate.json
+      - Output/trade_decision/latest.json
+      - Output/quality/freshness_report.json
+      - Data/harvester/exports/latest/catalog.json
+      outputs:
+      - Output/current/evidence_grade_report.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1439,10 +1518,10 @@ steps:
     owner: Workbench
     command: python scripts/commands/weekly/build_artifact_registry.py
     schedule: daily
-    input: &id058
+    input:
     - governance/output_routing_policy.yaml
     - governance/daily_pipeline_registry.yaml
-    produces: &id059
+    produces:
     - Output/current/artifact_registry.json
     artifact_path: Output/current/artifact_registry.json
     ttl_hours: 24
@@ -1459,8 +1538,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id058
-      outputs: *id059
+      inputs:
+      - governance/output_routing_policy.yaml
+      - governance/daily_pipeline_registry.yaml
+      outputs:
+      - Output/current/artifact_registry.json
       emits_run_event: false
     authority:
       affects_core_judgment: false
@@ -1471,12 +1553,12 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/record_daily_run_event.py
-    input: &id060
+    input:
     - Output/trade_decision/latest.json
     - Output/current/evidence_grade_report.json
     - Output/current/status.json
     - Output/judgment/promotion_gate.json
-    produces: &id061
+    produces:
     - Output/system_learning/events/run_events_*.jsonl
     - <<KEEP_STATE_{name}>>_events/run_events_*.jsonl
     artifact_path: Output/system_learning/events/
@@ -1491,8 +1573,14 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id060
-      outputs: *id061
+      inputs:
+      - Output/trade_decision/latest.json
+      - Output/current/evidence_grade_report.json
+      - Output/current/status.json
+      - Output/judgment/promotion_gate.json
+      outputs:
+      - Output/system_learning/events/run_events_*.jsonl
+      - <<KEEP_STATE_{name}>>_events/run_events_*.jsonl
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1504,13 +1592,13 @@ steps:
     owner: Learning Hub
     schedule: weekly
     command: python scripts/run_learning_hub_ingest.py
-    input: &id062
+    input:
     - Output/system_learning/runtime/
     - Output/system_learning/events/
     - Output/system_learning/routing_decisions/
     - .cursor/checkpoints/
     - governance/open_threads.yaml
-    produces: &id063
+    produces:
     - Data/system_learning/ledgers/system_event_log.parquet
     - Data/system_learning/ledgers/system_event_ledger.parquet
     - Data/system_learning/ledgers/event_edges.parquet
@@ -1535,8 +1623,25 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id062
-      outputs: *id063
+      inputs:
+      - Output/system_learning/runtime/
+      - Output/system_learning/events/
+      - Output/system_learning/routing_decisions/
+      - .cursor/checkpoints/
+      - governance/open_threads.yaml
+      outputs:
+      - Data/system_learning/ledgers/system_event_log.parquet
+      - Data/system_learning/ledgers/system_event_ledger.parquet
+      - Data/system_learning/ledgers/event_edges.parquet
+      - Data/system_learning/ledgers/improvement_lifecycle_ledger.parquet
+      - Data/system_learning/ledgers/violation_ledger.parquet
+      - Data/system_learning/ledgers/improvement_queue.parquet
+      - Data/system_learning/ledgers/subsystem_health.parquet
+      - Output/system_learning/latest/summary.json
+      - Output/system_learning/latest/improvement_queue.md
+      - Output/system_learning/latest/system_health_report.md
+      - Output/system_learning/latest/recurrence_report.md
+      - Output/system_learning/latest/learning_summary.md
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1547,11 +1652,11 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/artifact_monitoring_audit.py
-    input: &id064
+    input:
     - governance/daily_pipeline_registry.yaml
     - Data/
     - Output/
-    produces: &id065
+    produces:
     - Output/system_learning/latest/monitoring_coverage.json
     - Output/system_learning/latest/monitoring_coverage.md
     artifact_path: Output/system_learning/latest/monitoring_coverage.json
@@ -1566,8 +1671,13 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id064
-      outputs: *id065
+      inputs:
+      - governance/daily_pipeline_registry.yaml
+      - Data/
+      - Output/
+      outputs:
+      - Output/system_learning/latest/monitoring_coverage.json
+      - Output/system_learning/latest/monitoring_coverage.md
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1579,10 +1689,10 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/build_next_actions.py
-    input: &id066
+    input:
     - Output/system_learning/latest/
     - Output/current/status.json
-    produces: &id067
+    produces:
     - Output/current/NEXT_ACTIONS.md
     artifact_path: Output/current/NEXT_ACTIONS.md
     ttl_hours: 24
@@ -1597,8 +1707,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id066
-      outputs: *id067
+      inputs:
+      - Output/system_learning/latest/
+      - Output/current/status.json
+      outputs:
+      - Output/current/NEXT_ACTIONS.md
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1610,7 +1723,7 @@ steps:
     status: active
     owner: Data/Output
     command: python scripts/freshness_validator.py
-    input: &id068
+    input:
     - Output/current/
     - Output/current/signal_consensus.json
     - Output/judgment/latest.json
@@ -1630,7 +1743,14 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id068
+      inputs:
+      - Output/current/
+      - Output/current/signal_consensus.json
+      - Output/judgment/latest.json
+      - Output/judgment/promotion_gate.json
+      - Output/trade_decision/latest.json
+      - Output/trade_decision/risk_gate.json
+      - Data/harvester/exports/latest/
       outputs:
       - Output/quality/freshness_report.json
       - Output/quality/freshness_report.md
@@ -1645,9 +1765,9 @@ steps:
     owner: Data/Output
     schedule: weekly
     command: python scripts/apply_data_retention_policy.py --apply
-    input: &id069
+    input:
     - governance/data_retention_policy.yaml
-    produces: &id070
+    produces:
     - Output/system_learning/latest/data_retention_report.md
     - Output/system_learning/latest/data_retention_report.json
     artifact_path: Output/system_learning/latest/data_retention_report.md
@@ -1662,8 +1782,11 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id069
-      outputs: *id070
+      inputs:
+      - governance/data_retention_policy.yaml
+      outputs:
+      - Output/system_learning/latest/data_retention_report.md
+      - Output/system_learning/latest/data_retention_report.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1674,11 +1797,11 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/architecture_reality_audit.py
-    input: &id071
+    input:
     - governance/
     - scripts/
     - packages/framework_v1_archive/src/
-    produces: &id072
+    produces:
     - Output/system_learning/latest/architecture_reality_audit.md
     - Output/system_learning/latest/architecture_reality_audit.json
     artifact_path: Output/system_learning/latest/architecture_reality_audit.md
@@ -1693,8 +1816,13 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id071
-      outputs: *id072
+      inputs:
+      - governance/
+      - scripts/
+      - packages/framework_v1_archive/src/
+      outputs:
+      - Output/system_learning/latest/architecture_reality_audit.md
+      - Output/system_learning/latest/architecture_reality_audit.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1706,10 +1834,10 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/build_signal_card.py
-    input: &id073
+    input:
     - Output/current/
     - Output/judgment/
-    produces: &id074
+    produces:
     - Output/current/signal_card.md
     - Output/current/signal_card.json
     artifact_path: Output/current/signal_card.md
@@ -1725,8 +1853,12 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id073
-      outputs: *id074
+      inputs:
+      - Output/current/
+      - Output/judgment/
+      outputs:
+      - Output/current/signal_card.md
+      - Output/current/signal_card.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1737,15 +1869,12 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/signal_consensus.py
-    input: &id075
+    input:
     - Output/current/
     - Output/judgment/
     - Output/state/ml_signals/
-    - Output/k_measurement/
-    - Output/x_measurement/
-    - Output/state/caselab/
     - Output/probabilistic_context/
-    produces: &id076
+    produces:
     - Output/current/signal_consensus.json
     - Output/current/signal_consensus.md
     artifact_path: Output/current/signal_consensus.json
@@ -1762,8 +1891,14 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id075
-      outputs: *id076
+      inputs:
+      - Output/current/
+      - Output/judgment/
+      - Output/state/ml_signals/
+      - Output/probabilistic_context/
+      outputs:
+      - Output/current/signal_consensus.json
+      - Output/current/signal_consensus.md
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1876,14 +2011,11 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/build_current_status.py
-    input: &id077
+    input:
     - Output/judgment/latest.json
     - Output/judgment/promotion_gate.json
-    - Output/k_measurement/k_measurement_gate.json
-    - Output/x_measurement/x_measurement_gate.json
     - Output/state/hmm_stability/hmm_stability_audit.json
-    - Output/state/caselab/
-    produces: &id078
+    produces:
     - Output/current/status.json
     artifact_path: Output/current/status.json
     ttl_hours: 24
@@ -1898,8 +2030,12 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id077
-      outputs: *id078
+      inputs:
+      - Output/judgment/latest.json
+      - Output/judgment/promotion_gate.json
+      - Output/state/hmm_stability/hmm_stability_audit.json
+      outputs:
+      - Output/current/status.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1910,10 +2046,10 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/build_work_brief.py
-    input: &id079
+    input:
     - Output/current/
     - Output/judgment/
-    produces: &id080
+    produces:
     - Output/current/work_brief.md
     - Output/current/work_brief.json
     artifact_path: Output/current/work_brief.md
@@ -1929,8 +2065,12 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id079
-      outputs: *id080
+      inputs:
+      - Output/current/
+      - Output/judgment/
+      outputs:
+      - Output/current/work_brief.md
+      - Output/current/work_brief.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1942,12 +2082,12 @@ steps:
     owner: Governance
     schedule: weekly
     command: python scripts/apply_output_routing_policy.py
-    input: &id081
+    input:
     - governance/output_routing_policy.yaml
     - Output/current/
     - Output/state/sandbox/
     - Output/research/
-    produces: &id082
+    produces:
     - Output/system_learning/latest/output_routing_report.json
     - Output/system_learning/latest/output_routing_report.md
     artifact_path: Output/system_learning/latest/output_routing_report.json
@@ -1962,8 +2102,14 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id081
-      outputs: *id082
+      inputs:
+      - governance/output_routing_policy.yaml
+      - Output/current/
+      - Output/state/sandbox/
+      - Output/research/
+      outputs:
+      - Output/system_learning/latest/output_routing_report.json
+      - Output/system_learning/latest/output_routing_report.md
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1975,12 +2121,12 @@ steps:
     owner: Governance
     schedule: weekly
     command: python scripts/run_supervisor_check.py
-    input: &id083
+    input:
     - governance/
     - Output/current/
     - Output/system_learning/latest/monitoring_coverage.json
     - Output/system_learning/latest/output_routing_report.json
-    produces: &id084
+    produces:
     - Output/system_learning/latest/supervisor_check.json
     - Output/system_learning/latest/supervisor_check.md
     artifact_path: Output/system_learning/latest/supervisor_check.json
@@ -1995,8 +2141,14 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id083
-      outputs: *id084
+      inputs:
+      - governance/
+      - Output/current/
+      - Output/system_learning/latest/monitoring_coverage.json
+      - Output/system_learning/latest/output_routing_report.json
+      outputs:
+      - Output/system_learning/latest/supervisor_check.json
+      - Output/system_learning/latest/supervisor_check.md
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -2007,11 +2159,11 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/build_authority_graph.py
-    input: &id085
+    input:
     - governance/daily_pipeline_registry.yaml
     - governance/authority_graph_policy.yaml
     - governance/output_routing_policy.yaml
-    produces: &id086
+    produces:
     - Output/system_learning/latest/authority_graph.json
     artifact_path: Output/system_learning/latest/authority_graph.json
     ttl_hours: 168
@@ -2025,8 +2177,12 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id085
-      outputs: *id086
+      inputs:
+      - governance/daily_pipeline_registry.yaml
+      - governance/authority_graph_policy.yaml
+      - governance/output_routing_policy.yaml
+      outputs:
+      - Output/system_learning/latest/authority_graph.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -2038,7 +2194,7 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/governance_status.py --exceptions-only
-    input: &id087
+    input:
     - Output/current/latest_run_id.txt
     - Output/runs/
     - Output/judgment/promotion_gate.json
@@ -2050,7 +2206,7 @@ steps:
     - governance/experimental_submission_registry.yaml
     - governance/authority_graph_policy.yaml
     - Output/system_learning/latest/authority_graph.json
-    produces: &id088
+    produces:
     - Output/system_learning/latest/governance_status.md
     - Output/system_learning/latest/governance_status.json
     artifact_path: Output/system_learning/latest/governance_status.md
@@ -2065,8 +2221,21 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id087
-      outputs: *id088
+      inputs:
+      - Output/current/latest_run_id.txt
+      - Output/runs/
+      - Output/judgment/promotion_gate.json
+      - Output/trade_decision/risk_gate.json
+      - Output/system_learning/latest/supervisor_check.json
+      - Output/system_learning/latest/architecture_reality_audit.json
+      - Output/system_learning/latest/output_routing_report.json
+      - governance/incentive_policy.yaml
+      - governance/experimental_submission_registry.yaml
+      - governance/authority_graph_policy.yaml
+      - Output/system_learning/latest/authority_graph.json
+      outputs:
+      - Output/system_learning/latest/governance_status.md
+      - Output/system_learning/latest/governance_status.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -2079,7 +2248,7 @@ steps:
     status: archived
     owner: Agent Routing
     command: python scripts/archive/daily_routing_decision.py
-    produces: &id089
+    produces:
     - Output/system_learning/routing_decisions/
     artifact_path: Output/system_learning/routing_decisions/
     ttl_hours: 168
@@ -2095,7 +2264,8 @@ steps:
       env_policy: inherited_minimal
     contracts:
       inputs: []
-      outputs: *id089
+      outputs:
+      - Output/system_learning/routing_decisions/
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -2220,7 +2390,6 @@ steps:
     contracts:
       inputs:
       - Output/judgment/
-      - Output/state/caselab/
       - Output/current/framework_output.json
       outputs:
       - Output/current/change_analysis.json
@@ -2275,7 +2444,6 @@ steps:
     schedule: weekly
     input:
     - Output/system_learning/latest/eval_log.jsonl
-    - Output/state/sandbox/structural_replay_v2/all_signals.parquet
     produces:
     - Output/system_learning/latest/judgment_accuracy_report.json
     ttl_hours: 168
@@ -2291,7 +2459,6 @@ steps:
     contracts:
       inputs:
       - Output/system_learning/latest/eval_log.jsonl
-      - Output/state/sandbox/structural_replay_v2/all_signals.parquet
       outputs:
       - Output/system_learning/latest/judgment_accuracy_report.json
       emits_run_event: true

@@ -46,9 +46,6 @@ items:
 - path: tests/test_task_router_operator.py
   class: operator_workspace
   reason: Writes system_index / refresh current / live deformation run tools
-- path: tests/test_workbench_nlp.py
-  class: hermetic
-  reason: NLP protocol schemas + import boundary only
 - path: tests/test_workbench_nlp_operator.py
   class: operator_workspace
   reason: sys refresh + grounded ask against live Output

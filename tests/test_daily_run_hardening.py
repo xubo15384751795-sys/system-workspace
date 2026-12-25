@@ -110,11 +110,11 @@ class TestSoftHardFailureNotify:
         hard, soft = classify_step_failures(
             [
                 {"step": "monitoring_coverage_audit", "status": "failed"},
-                {"step": "paper_portfolio", "status": "failed"},
+                {"step": "neutral_pressure_measurement", "status": "failed"},
                 {"step": "evidence_grade_report", "status": "blocked_upstream"},
             ]
         )
-        assert [s["step"] for s in hard] == ["paper_portfolio"]
+        assert [s["step"] for s in hard] == ["neutral_pressure_measurement"]
         assert [s["step"] for s in soft] == ["monitoring_coverage_audit"]
 
     def test_write_alert_soft_only_is_medium(self, tmp_path):
@@ -297,18 +297,3 @@ class TestDailyRunCallableImports:
             except Exception as exc:  # noqa: BLE001 — collect all import breaks
                 failures.append(f"{step_id}: {mod_name} -> {exc}")
         assert not failures, "callable-mode import failures:\n" + "\n".join(failures)
-
-    def test_paper_portfolio_package_imports_resolve(self):
-        """Regression: daily_run package path must see canonical Workbench helpers."""
-        from strategy_lab import paper_portfolio as pp
-        from workbench.measurement.public_residual_stress import (
-            build_public_residual_bundle,
-        )
-
-        from scripts.professional_methods import causal_pit, continuous_position
-
-        assert callable(causal_pit) and callable(continuous_position)
-        assert callable(build_public_residual_bundle)
-        source = Path(pp.__file__).read_text(encoding="utf-8")
-        assert "workbench.measurement.professional_methods" in source
-        assert "scripts.professional_methods" not in source

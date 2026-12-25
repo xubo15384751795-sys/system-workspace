@@ -41,9 +41,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 MAIN_CHAIN_STEPS = (
     "etf_refresh",
-    "structural_replay",
-    "k_measurement_gate",
-    "x_measurement_gate",
     "measurement_quality_report",
     "judgment_layer",
     "judgment_promotion_gate",
@@ -78,16 +75,12 @@ EXECUTABLE_POST_JUDGMENT_STEPS = (
     "freshness_validator",
 )
 
-# Measurement gates that need panel parquet fixtures (wave 5).
-EXECUTABLE_GATE_STEPS = (
-    "k_measurement_gate",
-    "x_measurement_gate",
-)
+# Measurement gates removed with framework_v1_archive.
+EXECUTABLE_GATE_STEPS: tuple[str, ...] = ()
 
-# Heavy / archived callables (wave 6).
+# Heavy callables.
 EXECUTABLE_HEAVY_STEPS = (
     "etf_refresh",
-    "structural_replay",
 )
 
 EXECUTABLE_ALL_STEPS = (
@@ -425,49 +418,8 @@ def test_freshness_validator_writes_sandbox_report(tmp_path: Path, monkeypatch) 
     assert "verdict" in payload or "overall" in payload or isinstance(payload, dict)
 
 
-@pytest.mark.parametrize("step_id", EXECUTABLE_GATE_STEPS)
-def test_measurement_gate_callable_executes(
-    step_id: str, tmp_path: Path, monkeypatch
-) -> None:
-    """P0-3 wave 5: k/x gates run on seeded panel fixtures (verdict may be FAIL)."""
-    sandbox = seed_callable_chain_workspace(tmp_path / "workspace")
-    patch_callable_chain_paths(monkeypatch, sandbox)
-
-    result = run_registry_step(step_id, mode="callable")
-    assert result["mode"] == "callable"
-    assert result["status"] in {"success", "failed", "error"}, result
-
-    if step_id == "k_measurement_gate":
-        report_path = sandbox / "Output" / "k_measurement" / "k_measurement_gate.json"
-    else:
-        report_path = sandbox / "Output" / "x_measurement" / "x_measurement_gate.json"
-    assert report_path.exists()
-    payload = json.loads(report_path.read_text(encoding="utf-8"))
-    assert "gate_verdict" in payload
-    assert "tests" in payload
-
-
-def test_measurement_gates_write_sandbox_only(tmp_path: Path, monkeypatch) -> None:
-    """k/x gates must not mutate operator Output/{k,x}_measurement trees."""
-    operator_k = ROOT / "Output" / "k_measurement"
-    operator_x = ROOT / "Output" / "x_measurement"
-    before_k = _fingerprint(operator_k)
-    before_x = _fingerprint(operator_x)
-
-    sandbox = seed_callable_chain_workspace(tmp_path / "workspace")
-    patch_callable_chain_paths(monkeypatch, sandbox)
-    for step_id in EXECUTABLE_GATE_STEPS:
-        result = run_registry_step(step_id, mode="callable")
-        assert result["status"] in {"success", "failed", "error"}
-
-    assert before_k == _fingerprint(operator_k)
-    assert before_x == _fingerprint(operator_x)
-    assert (sandbox / "Output" / "k_measurement" / "k_measurement_gate.json").exists()
-    assert (sandbox / "Output" / "x_measurement" / "x_measurement_gate.json").exists()
-
-
 def test_main_chain_executable_coverage_is_complete() -> None:
-    """P0-3 wave 6: every MAIN_CHAIN_STEPS id must belong to an execute set."""
+    """Every MAIN_CHAIN_STEPS id must belong to an execute set."""
     covered = set(EXECUTABLE_ALL_STEPS)
     missing = [step for step in MAIN_CHAIN_STEPS if step not in covered]
     assert not missing, f"main-chain steps lack execute coverage: {missing}"
@@ -475,7 +427,7 @@ def test_main_chain_executable_coverage_is_complete() -> None:
 
 
 def test_etf_refresh_callable_executes(tmp_path: Path, monkeypatch) -> None:
-    """P0-3 wave 6: etf_refresh boundary check runs under sandbox panel fixtures."""
+    """etf_refresh boundary check runs under sandbox panel fixtures."""
     sandbox = seed_callable_chain_workspace(tmp_path / "workspace")
     patch_callable_chain_paths(monkeypatch, sandbox)
 
@@ -484,60 +436,3 @@ def test_etf_refresh_callable_executes(tmp_path: Path, monkeypatch) -> None:
     assert result["status"] == "success", result
     assert result["returncode"] == 0
     assert (sandbox / "Data" / "panels" / "cross_asset_daily_panel.parquet").exists()
-
-
-def test_structural_replay_callable_executes(tmp_path: Path, monkeypatch) -> None:
-    """P0-3 wave 6: archived structural_replay runs in isolated sandbox reproduction."""
-    pytest.importorskip("omegaconf")
-
-    sandbox = seed_callable_chain_workspace(tmp_path / "workspace")
-    patch_callable_chain_paths(monkeypatch, sandbox)
-    # Archive guard forbids daily-bundle run ids; clear after path patch.
-    monkeypatch.delenv("ZCODE_BUNDLE_RUN_ID", raising=False)
-    monkeypatch.setenv("ALLOW_ARCHIVED_DEFORMATION_REPRODUCTION", "1")
-    monkeypatch.setenv("STRUCTURAL_PROJECT", str(sandbox))
-
-    panel = sandbox / "Data" / "fixtures" / "official_panel.parquet"
-    out = sandbox / "Output" / "state" / "sandbox" / "structural_replay_v2"
-    argv = [
-        f"panel.path={panel.as_posix()}",
-        f"output.dir={out.as_posix()}",
-        "panel.release_id=fixture",
-        "run.tag=p0_3_wave6",
-        "run.pre_event_warmup_days=30",
-    ]
-    result = run_registry_step("structural_replay", mode="callable", argv=argv)
-    assert result["mode"] == "callable"
-    assert result["status"] in {"success", "failed", "error"}, result
-    assert result["status"] != "error", result
-    assert (out / "config_snapshot.json").exists()
-    assert (out / "results.json").exists()
-    assert (out / "evaluation_report.md").exists()
-
-
-def test_structural_replay_writes_sandbox_only(tmp_path: Path, monkeypatch) -> None:
-    """structural_replay must not mutate operator Output/state/sandbox tree."""
-    pytest.importorskip("omegaconf")
-
-    operator_replay = ROOT / "Output" / "state" / "sandbox" / "structural_replay_v2"
-    before = _fingerprint(operator_replay)
-
-    sandbox = seed_callable_chain_workspace(tmp_path / "workspace")
-    patch_callable_chain_paths(monkeypatch, sandbox)
-    monkeypatch.delenv("ZCODE_BUNDLE_RUN_ID", raising=False)
-    monkeypatch.setenv("ALLOW_ARCHIVED_DEFORMATION_REPRODUCTION", "1")
-
-    panel = sandbox / "Data" / "fixtures" / "official_panel.parquet"
-    out = sandbox / "Output" / "state" / "sandbox" / "structural_replay_v2"
-    argv = [
-        f"panel.path={panel.as_posix()}",
-        f"output.dir={out.as_posix()}",
-        "panel.release_id=fixture",
-        "run.tag=p0_3_wave6_iso",
-        "run.pre_event_warmup_days=30",
-    ]
-    result = run_registry_step("structural_replay", mode="callable", argv=argv)
-    assert result["status"] in {"success", "failed"}
-
-    assert before == _fingerprint(operator_replay)
-    assert (out / "results.json").exists()

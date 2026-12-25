@@ -86,7 +86,7 @@ class TestFailurePropagation:
         assert "neutral_pressure_measurement" in executed
 
         # Declared descendants must be blocked, not executed.
-        for descendant in ("judgment_layer", "trade_decision", "paper_portfolio"):
+        for descendant in ("judgment_layer", "trade_decision"):
             assert status.get(descendant) == "blocked_upstream", (
                 f"{descendant} should be blocked_upstream, got {status.get(descendant)!r}"
             )
@@ -134,7 +134,6 @@ class TestFailurePropagation:
         assert _propagates_failure("hmm_stability_audit") is False
         # Propagating (block_* / hold_flat / decision_adjacent_block).
         assert _propagates_failure("neutral_pressure_measurement") is True
-        assert _propagates_failure("paper_portfolio") is True
 
 
 class TestPipelineDagEdges:
@@ -145,7 +144,3 @@ class TestPipelineDagEdges:
 
         assert "neutral_pressure_measurement" in upstream_of("judgment_layer")
         assert "judgment_layer" in upstream_of("trade_decision")
-        # paper_portfolio depends on both the trade decision and the neutral
-        # pressure snapshot used by its requalification-only velocity gate.
-        assert "trade_decision" in upstream_of("paper_portfolio")
-        assert "neutral_pressure_measurement" in upstream_of("paper_portfolio")

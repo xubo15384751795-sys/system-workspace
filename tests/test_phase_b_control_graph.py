@@ -64,7 +64,6 @@ class TestCompileDag:
         edges = compile_dag()["edges"]
         assert "neutral_pressure_measurement" in edges["judgment_layer"]
         assert "judgment_layer" in edges["trade_decision"]
-        assert "neutral_pressure_measurement" in edges["paper_portfolio"]
 
 
 # ── B2: failure_behavior interpreter ─────────────────────────────────────

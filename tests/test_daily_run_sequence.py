@@ -22,7 +22,6 @@ def test_daily_run_sequence_has_core_steps() -> None:
     ids = step_ids()
     for required in (
         "harvester",
-        "paper_sync",
         "neutral_pressure_measurement",
         "judgment_layer",
         "trade_decision",
@@ -30,7 +29,6 @@ def test_daily_run_sequence_has_core_steps() -> None:
         "freshness_validator",
         "archive_daily_snapshots",
         "backfill_judgment_calibration",
-        "mechanism_calibration",
         "evaluate_pending",
         "learning_hub_ingest",
         "system_index",

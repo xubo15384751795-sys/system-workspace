@@ -51,10 +51,7 @@ def test_stateful_classification_covers_ignored_suites() -> None:
         "tests/test_admission_gate.py",
         "tests/test_freshness_governance.py",
         "tests/test_home_page_consistency.py",
-        "tests/test_mechanism_tiers.py",
-        "tests/test_workbench_nlp.py",
         "tests/test_harvester_bundle_contract.py",
-        "tests/test_task_router.py",
         "tests/test_workbench_tools.py",
     ):
         assert path in hermetic, path

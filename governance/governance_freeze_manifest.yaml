@@ -56,7 +56,7 @@ baseline_hashes:
   canonical_proxy_spec.yaml: d8b9e84466b2dd2e
   capability_registry.schema.json: 27a6da6088423b3d
   capability_registry.yaml: 82a6a1f7665dd814
-  daily_pipeline_registry.yaml: 27ffab11a3206795
+  daily_pipeline_registry.yaml: 16ef8173e2ee99c7
   data_request_registry.yaml: 4a022aa7d9a526c8
   data_retention_policy.yaml: 436fb4becb9b8f4e
   deferred_work_register.yaml: baa2e255b97ef48f

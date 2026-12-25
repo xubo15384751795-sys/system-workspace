@@ -180,15 +180,11 @@ steps:
   measurement_quality_report:
     order: 15
     input:
-    - Output/k_measurement/k_measurement_gate.json
-    - Output/x_measurement/x_measurement_gate.json
     - Data/harvester/exports/latest/catalog.json
     produces:
     - Output/current/measurement_quality.json
     contracts:
       inputs:
-      - Output/k_measurement/k_measurement_gate.json
-      - Output/x_measurement/x_measurement_gate.json
       - Data/harvester/exports/latest/catalog.json
       outputs:
       - Output/current/measurement_quality.json
@@ -198,14 +194,12 @@ steps:
     order: 17
     input:
     - Output/current/neutral_pressure_snapshot.json
-    - Output/state/caselab/
     produces:
     - Output/judgment/latest.json
     - Output/judgment/latest.md
     contracts:
       inputs:
       - Output/current/neutral_pressure_snapshot.json
-      - Output/state/caselab/
       outputs:
       - Output/judgment/latest.json
       - Output/judgment/latest.md
@@ -360,7 +354,6 @@ steps:
   signal_monitor:
     order: 26
     input:
-    - Output/state/sandbox/structural_replay_v2/all_signals.parquet
     - Data/harvester/exports/latest/data/benchmark_panel.parquet
     produces:
     - Output/signal_monitor/latest.json
@@ -389,14 +382,12 @@ steps:
     order: 34
     input:
     - Output/judgment/latest.json
-    - Output/state/caselab/
     - Output/state/ml_signals/latest/regime_hmm.json
     produces:
     - Output/state/claim_ladder/progression.json
     contracts:
       inputs:
       - Output/judgment/latest.json
-      - Output/state/caselab/
       - Output/state/ml_signals/latest/regime_hmm.json
       outputs:
       - Output/state/claim_ladder/progression.json
@@ -407,7 +398,6 @@ steps:
     input:
     - Output/state/claim_ladder/
     - caselab_context/feedback_log.jsonl
-    - Output/state/caselab/causal/mechanism_calibration_gate.json
     produces:
     - Output/system_learning/latest/claim_ladder_feedback.json
     - Output/system_learning/latest/caselab_review_feedback.json
@@ -416,7 +406,6 @@ steps:
       inputs:
       - Output/state/claim_ladder/
       - caselab_context/feedback_log.jsonl
-      - Output/state/caselab/causal/mechanism_calibration_gate.json
       outputs:
       - Output/system_learning/latest/claim_ladder_feedback.json
       - Output/system_learning/latest/caselab_review_feedback.json
@@ -426,14 +415,12 @@ steps:
   proxy_lifecycle:
     order: 17.9
     input:
-    - Output/system_learning/latest/proxy_quality_report.json
     - governance/proxy_quality_rules.yaml
     produces:
     - Output/system_learning/latest/proxy_lifecycle_report.json
     - Output/system_learning/latest/proxy_lifecycle_report.md
     contracts:
       inputs:
-      - Output/system_learning/latest/proxy_quality_report.json
       - governance/proxy_quality_rules.yaml
       outputs:
       - Output/system_learning/latest/proxy_lifecycle_report.json
@@ -545,7 +532,6 @@ steps:
     - Output/trade_decision/latest.json
     - Output/quality/freshness_report.json
     - Data/harvester/exports/latest/catalog.json
-    - Data/paper_world_model/manifest.json
     produces:
     - Output/current/evidence_grade_report.json
     contracts:
@@ -555,7 +541,6 @@ steps:
       - Output/trade_decision/latest.json
       - Output/quality/freshness_report.json
       - Data/harvester/exports/latest/catalog.json
-      - Data/paper_world_model/manifest.json
       outputs:
       - Output/current/evidence_grade_report.json
       emits_run_event: true
@@ -754,9 +739,6 @@ steps:
     - Output/current/
     - Output/judgment/
     - Output/state/ml_signals/
-    - Output/k_measurement/
-    - Output/x_measurement/
-    - Output/state/caselab/
     - Output/probabilistic_context/
     produces:
     - Output/current/signal_consensus.json
@@ -766,9 +748,6 @@ steps:
       - Output/current/
       - Output/judgment/
       - Output/state/ml_signals/
-      - Output/k_measurement/
-      - Output/x_measurement/
-      - Output/state/caselab/
       - Output/probabilistic_context/
       outputs:
       - Output/current/signal_consensus.json
@@ -826,20 +805,14 @@ steps:
     input:
     - Output/judgment/latest.json
     - Output/judgment/promotion_gate.json
-    - Output/k_measurement/k_measurement_gate.json
-    - Output/x_measurement/x_measurement_gate.json
     - Output/state/hmm_stability/hmm_stability_audit.json
-    - Output/state/caselab/
     produces:
     - Output/current/status.json
     contracts:
       inputs:
       - Output/judgment/latest.json
       - Output/judgment/promotion_gate.json
-      - Output/k_measurement/k_measurement_gate.json
-      - Output/x_measurement/x_measurement_gate.json
       - Output/state/hmm_stability/hmm_stability_audit.json
-      - Output/state/caselab/
       outputs:
       - Output/current/status.json
       emits_run_event: true
@@ -1015,7 +988,6 @@ steps:
     contracts:
       inputs:
       - Output/judgment/
-      - Output/state/caselab/
       - Output/current/framework_output.json
       outputs:
       - Output/current/change_analysis.json
@@ -1044,13 +1016,11 @@ steps:
     order: 30
     input:
     - Output/system_learning/latest/eval_log.jsonl
-    - Output/state/sandbox/structural_replay_v2/all_signals.parquet
     produces:
     - Output/system_learning/latest/judgment_accuracy_report.json
     contracts:
       inputs:
       - Output/system_learning/latest/eval_log.jsonl
-      - Output/state/sandbox/structural_replay_v2/all_signals.parquet
       outputs:
       - Output/system_learning/latest/judgment_accuracy_report.json
       emits_run_event: true

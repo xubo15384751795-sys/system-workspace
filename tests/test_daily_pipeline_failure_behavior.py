@@ -62,15 +62,6 @@ def _steps_consuming(reg: dict, path_prefix: str) -> list[tuple[str, dict]]:
 class TestHarvesterReleaseMissing:
     """If the Harvester release is absent, core judgment must degrade."""
 
-    def test_structural_replay_blocks_on_harvester(self) -> None:
-        reg = _load_registry()
-        step = _steps(reg).get("structural_replay")
-        assert step is not None, "structural_replay not in registry"
-        fb = step.get("failure_behavior", "")
-        assert fb in BLOCKING_BEHAVIORS, (
-            f"structural_replay failure_behavior={fb!r} — must block when Harvester missing"
-        )
-
     def test_freshness_validator_blocks_on_harvester(self) -> None:
         reg = _load_registry()
         step = _steps(reg).get("freshness_validator")

@@ -37,9 +37,7 @@ def test_build_authority_graph_from_real_pipeline() -> None:
     assert graph["compiled_plan"]["available"] is True
     assert graph["metrics"]["pipeline_step_count"] > 20
     assert graph["metrics"]["edge_count"] > 0
-    assert "bridge" in graph["bridge_nodes"]
     core_steps = graph["metrics"]["core_capable_steps"]
-    assert "bridge" in core_steps
     assert "quality_validation" in core_steps
     assert "judgment_layer" in core_steps
     assert graph["metrics"]["drift_count"] == 0
@@ -70,7 +68,7 @@ def test_bridge_is_only_sandbox_to_current_writer() -> None:
         if consumes_sandbox:
             sandbox_writes.append(edge["from"])
 
-    assert set(sandbox_writes) == {"bridge"}
+    assert set(sandbox_writes) == set()
 
 
 def test_runtime_can_affect_core_requires_graph_and_gate() -> None:
@@ -149,5 +147,3 @@ def test_generated_entrypoint_registry_covers_pipeline_scripts() -> None:
     payload = module.build_generated_registry(ROOT)
     counts = payload["counts"]
     assert counts["merged_entries"] > 0
-    assert "bridge_replay_to_current" in payload["entries"]
-    assert payload["entries"]["bridge_replay_to_current"]["source"] == "daily_pipeline_registry"

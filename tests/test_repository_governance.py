@@ -119,10 +119,11 @@ def test_ci_header_describes_merge_gate_as_aggregate_authority() -> None:
 
 
 def test_justfile_required_gates_do_not_suppress_failures() -> None:
-    """The two case-variant entrypoints must remain fail-closed and identical."""
+    """The Justfile entrypoint (and lowercase alias if present) must remain fail-closed."""
     canonical = (ROOT / "Justfile").read_text(encoding="utf-8")
-    compatibility = (ROOT / "justfile").read_text(encoding="utf-8")
-    assert canonical == compatibility
+    compat_path = ROOT / "justfile"
+    if compat_path.exists():
+        assert canonical == compat_path.read_text(encoding="utf-8")
     assert "|| true" not in canonical
     assert "|| echo" not in canonical
 

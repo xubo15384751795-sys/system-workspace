@@ -150,7 +150,7 @@ def test_run_bundle_persists_scheduler_neutral_identity(tmp_path: Path) -> None:
 def test_active_production_surface_has_no_absolute_mac_paths() -> None:
     production_roots = [
         ROOT / "system_runtime",
-        ROOT / "system_cli",
+        ROOT / "verity" / "cli",
         ROOT / "verity",
         ROOT / "packages" / "harvester" / "src",
         ROOT / "packages" / "orchestration" / "orchestration",
@@ -168,7 +168,7 @@ def test_active_production_surface_has_no_absolute_mac_paths() -> None:
 
 def test_default_runtime_adapters_do_not_construct_pythonpath() -> None:
     paths = [
-        ROOT / "system_cli" / "app.py",
+        ROOT / "verity" / "cli" / "_application.py",
         ROOT / "scripts" / "run_daily_scheduled.sh",
         ROOT / "scripts" / "run_dagster_daily.sh",
         ROOT / "scripts" / "orchestrate.sh",
