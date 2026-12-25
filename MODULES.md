@@ -20,14 +20,14 @@ owner, paths, and allowed communication points.
 
 | Thread | Status | Owns | Primary location | Context file | Tests |
 |---|---|---|---|---|---|
-| Workbench | `CANONICAL` | User-facing commands, dashboards, current view, evidence views, Streamlit UI | `packages/workbench/`, domain entrypoints under `scripts/`, `Output/current/` | `module_contexts/workbench.md` | 14 |
-| Orchestration | `CANONICAL` | Pipeline compilation/execution, Dagster daily/refresh jobs, Pandera/GE quality adapters, DVC promote helpers, optional Sentry/Datadog notify sinks | `packages/orchestration/`, `scripts/daily_run.py` compatibility entrypoint, `system_runtime/observability.py` | `module_contexts/orchestration.md` | 8 |
+| Workbench | `CANONICAL` | User-facing commands, dashboards, current view, evidence views, Streamlit UI | `packages/workbench/`, domain entrypoints under `scripts/`, `Output/current/` | `packages/workbench/README.md` | 14 |
+| Orchestration | `CANONICAL` | Pipeline compilation/execution, Dagster daily/refresh jobs, Pandera/GE quality adapters, DVC promote helpers, optional Sentry/Datadog notify sinks | `packages/orchestration/`, `scripts/daily_run.py` compatibility entrypoint, `system_runtime/observability.py` | `docs/architecture.md` | 8 |
 | Deformation v1 evidence archive | `ARCHIVED_FALSIFIED` | Removed from workspace (preserved in git tag archive-pre-slim-2026-12-25) | — | — | archive-only |
-| Neutral Macro Pressure | `ACTIVE_PARTIAL` | Funding-mismatch and market-constraint gauges | `packages/workbench/src/workbench/measurement/neutral_pressure_measurement.py`, `docs/measurements/` | `module_contexts/workbench.md` | requalification |
-| Harvester | `CANONICAL` | Provider acquisition, provenance, data releases | `packages/harvester/`, `Data/harvester/exports/` | `module_contexts/harvester.md` | 12 |
-| Protocols | `CANONICAL` | Schemas and contracts between modules | `protocols/`, `packages/workbench/contracts/workbench/` | `module_contexts/protocols.md` | — |
-| Data and Output | `ACTIVE_PARTIAL` | Canonical truth, run artifacts, promotion boundary, DVC pointers | `Data/`, `Output/` | `module_contexts/data-output.md` | — |
-| Learning Hub | `ACTIVE_PARTIAL` | Governance memory, events, routing decisions, improvement queue | `packages/learning_hub/`, `Data/system_learning/`, `Output/system_learning/` | `module_contexts/learning-hub.md` | 7 |
+| Neutral Macro Pressure | `ACTIVE_PARTIAL` | Funding-mismatch and market-constraint gauges | `packages/workbench/src/workbench/measurement/neutral_pressure_measurement.py`, `docs/measurements/` | `packages/workbench/README.md` | requalification |
+| Harvester | `CANONICAL` | Provider acquisition, provenance, data releases | `packages/harvester/`, `Data/harvester/exports/` | `packages/harvester/README.md` | 12 |
+| Protocols | `CANONICAL` | Schemas and contracts between modules | `protocols/`, `packages/workbench/contracts/workbench/` | `protocols/README.md` | — |
+| Data and Output | `ACTIVE_PARTIAL` | Canonical truth, run artifacts, promotion boundary, DVC pointers | `Data/`, `Output/` | `docs/operations.md` | — |
+| Learning Hub | `ACTIVE_PARTIAL` | Governance memory, events, routing decisions, improvement queue | `packages/learning_hub/`, `Data/system_learning/`, `Output/system_learning/` | `packages/learning_hub/README.md` | 7 |
 | Agent Routing | `REMOVED` | Removed in workspace slim pass (preserved in git history) | — | — | — |
 | CaseLab Context | `REMOVED` | Removed in workspace slim pass (preserved in git history) | — | — | — |
 | NLP Pipeline | `REMOVED` | Removed in workspace slim pass (preserved in git history) | — | — | — |
@@ -94,7 +94,7 @@ Use this thread when the task mentions:
 
 Read first:
 
-- `module_contexts/workbench.md`
+- `packages/workbench/README.md`
 - `protocols/current_card.schema.json`
 - `protocols/framework_output.schema.json`
 - `protocols/evidence.schema.json`
@@ -102,9 +102,7 @@ Read first:
 
 ## Deformation v1 Evidence Archive
 
-This thread is not a live module. Open `module_contexts/framework.md` only
-when the task explicitly asks to reproduce v1 falsified evidence or to read
-the estate settlement.
+This thread is not a live module. It has been removed from the workspace and preserved in git history.
 
 When M / D / K / X appear as historical symbols, first reads are the estate
 record and current measurements, not archived implementation source:
@@ -132,7 +130,7 @@ Use this thread when the task mentions:
 
 Read first:
 
-- `module_contexts/harvester.md`
+- `packages/harvester/README.md`
 - `protocols/evidence.schema.json`
 - `configs/freshness_policy.yaml`
 - `packages/harvester/`
@@ -156,7 +154,6 @@ Use this thread when the task mentions:
 
 Read first:
 
-- `module_contexts/protocols.md`
 - `protocols/README.md`
 - `protocols/*.schema.json`
 - `packages/workbench/contracts/workbench/`
@@ -182,7 +179,7 @@ Use this thread when the task mentions:
 
 Read first:
 
-- `module_contexts/data-output.md`
+- `docs/operations.md`
 - `README.md`
 - `FOLDER_OWNERSHIP.md`
 - `scripts/list_latest.py`
@@ -202,7 +199,7 @@ Use this thread when the task mentions:
 
 Read first:
 
-- `module_contexts/learning-hub.md`
+- `packages/learning_hub/README.md`
 - `ROUTING_CONSTITUTION.md`
 - `routing_decision_record.template.yaml`
 - `packages/learning_hub/`
@@ -222,7 +219,8 @@ Use this thread when the task mentions:
 
 Read first:
 
-- `module_contexts/agent-routing.md`
+- `AGENTS.md`
+- `ROUTING_CONSTITUTION.md`
 
 External-tool permissions, legacy freezes, and cross-module escalation are
 compiled into registries, boundary tests, archive guards, and the task router.

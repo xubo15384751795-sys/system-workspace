@@ -206,10 +206,6 @@ shape_inventory:
     shape: precedent
     attention: on_demand
     role: migration_record
-  replacement_map_progress.md:
-    shape: precedent
-    attention: on_demand
-    role: migration_ledger
   restore_manifest.yaml:
     shape: feedback_loop
     attention: deviation_only
@@ -234,38 +230,14 @@ shape_inventory:
     shape: precedent
     attention: on_demand
     role: cleanup_step_contract
-  step2_closure_audit.md:
-    shape: precedent
-    attention: on_demand
-    role: migration_record
   step2_execution_spine.yaml:
     shape: precedent
     attention: on_demand
     role: cleanup_step_contract
-  step3_portable_runtime.md:
-    shape: precedent
-    attention: on_demand
-    role: migration_record
-  step4_model_tool_protocol.md:
-    shape: precedent
-    attention: on_demand
-    role: migration_record
   step4_model_tool_protocol.yaml:
     shape: precedent
     attention: on_demand
     role: cleanup_step_contract
-  step5_structural_cleanup.md:
-    shape: precedent
-    attention: on_demand
-    role: migration_record
-  step6_target_environment.md:
-    shape: precedent
-    attention: on_demand
-    role: migration_record
-  submodule_commit_plan.md:
-    shape: precedent
-    attention: on_demand
-    role: migration_record
   system_constitution.yaml:
     shape: executable_invariant
     attention: zero
@@ -290,10 +262,6 @@ sunset_queue:
   pipeline_schedule.md:
     property: historical schedule legibility
     reason: no machine producer or consumer; daily_pipeline_registry is live authority
-    disposition: archive_after_reference_audit
-  submodule_commit_plan.md:
-    property: monorepo migration provenance
-    reason: migration is complete; retain only as case evidence
     disposition: archive_after_reference_audit
   run_observability_summary.template.md:
     property: externalize run memory
@@ -329,4 +297,3 @@ knowledge_background:
   - architecture_cleanup_decisions.md
   - repo_layout_map.md
   - git_workspace_policy.md
-  - submodule_commit_plan.md

@@ -49,7 +49,6 @@ baseline_root_files:
 - run_mode_registry.yaml
 - run_observability_summary.template.md
 - semantic_registry.json
-- submodule_commit_plan.md
 - system_constitution.yaml
 baseline_hashes:
   architecture_cleanup_decisions.md: daae955ec8d5ce78
@@ -76,7 +75,6 @@ baseline_hashes:
   run_mode_registry.yaml: 632a01d0e19496fe
   run_observability_summary.template.md: 69bb81c0d223cf9e
   semantic_registry.json: 5b24fdeafa56fe1b
-  submodule_commit_plan.md: 208a2c35dc58b7f7
   system_constitution.yaml: b4387d8f65fb5d83
 baseline_revision_history:
 - approved_at: '2026-09-26'
@@ -108,7 +106,6 @@ baseline_revision_history:
   - operator_registry.yaml
   - output_routing_policy.yaml
   - redundancy_budget.yaml
-  - submodule_commit_plan.md
   - system_constitution.yaml
 - approved_at: '2026-09-05'
   approval: user_requested_deformation_v1_archive_directory_rename
@@ -393,11 +390,6 @@ baseline_updates:
   old_hash: 782106601619c97b
   new_hash: 45c81234ae0a728f
   reason: Repo layout map updates for deformation-framework rename
-- file: submodule_commit_plan.md
-  approved_at: '2026-06-20'
-  old_hash: 71a15104c9459142
-  new_hash: 164a0f9110fba6d5
-  reason: Submodule commit plan updates during consolidation prep
 - file: module_authority_registry.yaml
   approved_at: '2026-06-20'
   old_hash: 120ada48eab24c83
