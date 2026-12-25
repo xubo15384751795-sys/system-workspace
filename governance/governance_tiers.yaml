@@ -102,10 +102,6 @@ shape_inventory:
     shape: executable_invariant
     attention: zero
     role: execution_registry
-  execution_spine.md:
-    shape: precedent
-    attention: on_demand
-    role: migration_record
   experiment_registry.yaml:
     shape: executable_invariant
     attention: zero
@@ -218,26 +214,10 @@ shape_inventory:
     shape: executable_invariant
     attention: zero
     role: machine_registry
-  run_observability_summary.template.md:
-    shape: precedent
-    attention: on_demand
-    role: superseded_template
   semantic_registry.json:
     shape: executable_invariant
     attention: zero
     role: machine_registry
-  step0_release_boundary.yaml:
-    shape: precedent
-    attention: on_demand
-    role: cleanup_step_contract
-  step2_execution_spine.yaml:
-    shape: precedent
-    attention: on_demand
-    role: cleanup_step_contract
-  step4_model_tool_protocol.yaml:
-    shape: precedent
-    attention: on_demand
-    role: cleanup_step_contract
   system_constitution.yaml:
     shape: executable_invariant
     attention: zero
@@ -263,10 +243,6 @@ sunset_queue:
     property: historical schedule legibility
     reason: no machine producer or consumer; daily_pipeline_registry is live authority
     disposition: archive_after_reference_audit
-  run_observability_summary.template.md:
-    property: externalize run memory
-    reason: no registered invocation; structured run artifacts now carry the property
-    disposition: archive_if_no_consumer_by_next_review
 hard_rules:
   files:
   - entrypoint_registry.yaml

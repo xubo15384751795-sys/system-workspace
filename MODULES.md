@@ -107,7 +107,7 @@ This thread is not a live module. It has been removed from the workspace and pre
 When M / D / K / X appear as historical symbols, first reads are the estate
 record and current measurements, not archived implementation source:
 
-- `governance/routing_decisions/2026-07-18-deformation-v1-estate-settlement.yaml`
+- `governance/routing_decisions/HISTORY.md`
 - `docs/measurements/`
 
 Do not read first:
