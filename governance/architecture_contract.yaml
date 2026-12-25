@@ -44,14 +44,11 @@ layers:
     roots:
       - system_runtime
   archive:
-    roots:
-      - packages/framework_v1_archive
-      - verity/archive_compat
+    roots: []
 
 special_paths:
   excluded_from_production_scan:
     - tests
-    - packages/framework_v1_archive
     - build
     - dist
     - .venv

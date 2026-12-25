@@ -1,4 +1,0 @@
-# Historical pip compatibility input. The workspace authoritative resolver is
-# uv.lock at the repository root; package builds do not read this file.
-# Do not install this file directly; use `uv sync --locked --all-packages`.
--r requirements/lock.txt

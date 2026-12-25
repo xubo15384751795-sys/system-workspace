@@ -122,7 +122,7 @@ class TestUvLock:
                     for dep in dep_group
                     if dep.get("name")
                 )
-        assert {"torch", "jax", "openbb", "streamlit", "sentence-transformers"} <= optional_names
+        assert {"torch", "openbb", "streamlit", "sentence-transformers"} <= optional_names
         assert not (
             {"torch", "jax", "openbb", "streamlit", "sentence-transformers"} & default_names
         )
@@ -153,8 +153,6 @@ class TestUvLock:
         historical_files = (
             ROOT / "requirements.lock.txt",
             ROOT / "requirements-dev.txt",
-            ROOT / "packages" / "framework_v1_archive" / "requirements.txt",
-            ROOT / "packages" / "framework_v1_archive" / "requirements" / "lock.txt",
         )
         for path in historical_files:
             header = "\n".join(path.read_text(encoding="utf-8").splitlines()[:8]).lower()
@@ -191,21 +189,11 @@ class TestUvLock:
             if release_install:
                 assert "--no-deps" in text
 
-    def test_framework_dependencies_are_declared_in_project_metadata(self) -> None:
-        """The Framework build surface must not consume legacy lock inputs."""
-        project = (ROOT / "packages" / "framework_v1_archive" / "pyproject.toml").read_text(
-            encoding="utf-8"
-        )
-        assert "[project]" in project
-        assert "dependencies = [" in project
-        assert "dynamic = [\"dependencies\"]" not in project
-        assert "requirements/lock.txt" not in project
-
     def test_workspace_build_requirements_are_exact_and_hash_constrained(self) -> None:
         """PEP 517 build tools must not be freely re-resolved by CI."""
         expected = {"setuptools==84.0.0", "wheel==0.46.2"}
         projects = [ROOT / "pyproject.toml", *sorted((ROOT / "packages").glob("*/pyproject.toml"))]
-        assert len(projects) == 6
+        assert len(projects) == 5
         for path in projects:
             data = tomllib.loads(path.read_text(encoding="utf-8"))
             assert set(data["build-system"]["requires"]) == expected, path

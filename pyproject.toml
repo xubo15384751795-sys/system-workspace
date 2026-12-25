@@ -86,7 +86,6 @@ build-constraint-dependencies = ["setuptools==84.0.0", "wheel==0.46.2"]
 
 [tool.uv.workspace]
 members = [
-    "packages/framework_v1_archive",
     "packages/harvester",
     "packages/learning_hub",
     "packages/workbench",
@@ -117,7 +116,6 @@ norecursedirs = [
     "Data",
     "Output",
     "Workbench",
-    "packages/framework_v1_archive",
     "Structural Deformation Research System",
     "Structural Risk Harvester",
     "Structural Research Harness",

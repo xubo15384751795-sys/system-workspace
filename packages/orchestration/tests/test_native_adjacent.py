@@ -62,13 +62,11 @@ def _result(step_id: str, *, passed: bool = True) -> dict[str, object]:
 def test_live_registry_selects_only_adjacent_boundaries() -> None:
     assert NATIVE_ADJACENT_BOUNDARY_STEPS == {
         "record_trade_decision",
-        "paper_portfolio",
     }
     selected = select_native_adjacent_boundary_steps(
-        _registry("record_trade_decision", "paper_portfolio")
+        _registry("record_trade_decision")
     )
     assert [item["step_id"] for item in selected] == [
-        "paper_portfolio",
         "record_trade_decision",
     ]
 
@@ -77,15 +75,14 @@ def test_adjacent_pilot_is_stopped_and_respects_failure_behavior() -> None:
     assert native_adjacent_pilot_job in tuple(defs.jobs or ())
     assert native_adjacent_pilot_schedule in tuple(defs.schedules or ())
     assert native_adjacent_pilot_schedule.default_status.value == "STOPPED"
-    assert len(NATIVE_ADJACENT_ASSETS) == 2
-    assert len(NATIVE_ADJACENT_CHECKS) == 2
+    assert len(NATIVE_ADJACENT_ASSETS) == 1
+    assert len(NATIVE_ADJACENT_CHECKS) == 1
     blocking = {
         spec.name: spec.blocking
         for check in NATIVE_ADJACENT_CHECKS
         for spec in check.check_specs
     }
     assert blocking["native_adjacent_artifact_record_trade_decision"] is False
-    assert blocking["native_adjacent_artifact_paper_portfolio"] is True
 
 
 def test_adjacent_payload_is_shadow_only() -> None:

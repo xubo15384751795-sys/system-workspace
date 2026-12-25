@@ -1,127 +1,60 @@
-# P0-2 classification of scripts/verify_merge.py STATEFUL_ROOT_TESTS.
-# Categories:
-#   hermetic              — safe on clean checkout / sandbox fixtures
-#   split_candidate       — mix of source-independent + operator-stateful
-#   operator_workspace    — still requires initialized Data/Output / Paper / etc.
-#
-# Update this file when a suite is hermeticized and removed from STATEFUL_ROOT_TESTS.
-
 schema_version: stateful_test_classification.v1
-updated: "2026-07-30"
-
+updated: '2026-07-30'
 items:
-  - path: tests/test_admission_gate.py
-    class: hermetic
-    reason: tmp_path releases + stubbed content-level blockers; no live Data/
-
-  - path: tests/test_caselab_context.py
-    class: operator_workspace
-    reason: Requires CaseLab paper/context trees outside clean checkout
-
-  - path: tests/test_caselab_embeddings.py
-    class: operator_workspace
-    reason: Requires embedding models / CaseLab stores
-
-  - path: tests/test_caselab_graph.py
-    class: operator_workspace
-    reason: Requires CaseLab graph store
-
-  - path: tests/test_caselab_mcp.py
-    class: operator_workspace
-    reason: Requires MCP server + CaseLab runtime
-
-  - path: tests/test_caselab_state_machine.py
-    class: operator_workspace
-    reason: Requires CaseLab runtime state
-
-  - path: tests/test_caselab_world_model.py
-    class: operator_workspace
-    reason: Requires CaseLab world-model artifacts
-
-  - path: tests/test_current_artifact_chain.py
-    class: hermetic
-    reason: Uses committed tests/fixtures/current_chain unless live mode is explicitly requested
-
-  - path: tests/test_current_artifact_chain_operator.py
-    class: operator_workspace
-    reason: Explicitly validates generated Output/current and canonical external readout paths
-
-  - path: tests/test_current_refresh_bundle.py
-    class: hermetic
-    reason: Sandbox fixture bundle atomicity; no operator Output mutation
-
-  - path: tests/test_daily_pipeline_callable_e2e.py
-    class: hermetic
-    reason: Resolve all main-chain callables + execute light steps under tmp Output root
-
-  - path: tests/test_freshness_governance.py
-    class: hermetic
-    reason: classify_lag + tmp_path manifest + policy/constitution TTL contracts
-
-  - path: tests/test_freshness_governance_operator.py
-    class: operator_workspace
-    reason: Probes a live Harvester export under Data/harvester/exports
-
-  - path: tests/test_harvester_bundle_contract.py
-    class: hermetic
-    reason: Schema + synthetic sample only; export-tree check split to operator suite
-
-  - path: tests/test_harvester_bundle_operator.py
-    class: operator_workspace
-    reason: Requires Data/harvester/exports on initialized operator workspace
-
-  - path: tests/test_home_page_consistency.py
-    class: hermetic
-    reason: Fixture README dialect/freshness wording + CONTENT_FRESHNESS path shape
-
-  - path: tests/test_home_page_consistency_operator.py
-    class: operator_workspace
-    reason: Live Output/Data path existence and freshness_report false-missing check
-
-  - path: tests/test_golden_samples.py
-    class: operator_workspace
-    reason: Compares against local golden run artifacts / Paper index
-
-  - path: tests/test_mechanism_tiers.py
-    class: hermetic
-    reason: Pure evaluate_condition unit tests only
-
-  - path: tests/test_mechanism_tiers_operator.py
-    class: operator_workspace
-    reason: EventTriggerEngine/MechanismResolver need Data/nlp/caselab_training YAML
-
-  - path: tests/test_modules_paths_exist.py
-    class: hermetic
-    reason: Path existence only; gitignored Output/Data destinations explicitly allowed
-
-  - path: tests/test_output_current.py
-    class: hermetic
-    reason: Fixture/sandbox surfaces + refresh --dry-run; no operator Output mutation
-
-  - path: tests/test_sys_entrypoints.py
-    class: hermetic
-    reason: system_cli --workspace sandbox with seeded current/judgment fixtures
-
-  - path: tests/test_task_router.py
-    class: hermetic
-    reason: In-process routing/planning + CLI mode/contract checks without Output mutation
-
-  - path: tests/test_task_router_operator.py
-    class: operator_workspace
-    reason: Writes system_index / refresh current / live deformation run tools
-
-  - path: tests/test_workbench_nlp.py
-    class: hermetic
-    reason: NLP protocol schemas + import boundary only
-
-  - path: tests/test_workbench_nlp_operator.py
-    class: operator_workspace
-    reason: sys refresh + grounded ask against live Output
-
-  - path: tests/test_workbench_tools.py
-    class: hermetic
-    reason: Docs/wrappers/contract examples; refresh builds split to operator suite
-
-  - path: tests/test_workbench_tools_operator.py
-    class: operator_workspace
-    reason: sys refresh + live Output/workbench dashboard/navigator builds
+- path: tests/test_admission_gate.py
+  class: hermetic
+  reason: tmp_path releases + stubbed content-level blockers; no live Data/
+- path: tests/test_current_artifact_chain.py
+  class: hermetic
+  reason: Uses committed tests/fixtures/current_chain unless live mode is explicitly requested
+- path: tests/test_current_artifact_chain_operator.py
+  class: operator_workspace
+  reason: Explicitly validates generated Output/current and canonical external readout paths
+- path: tests/test_current_refresh_bundle.py
+  class: hermetic
+  reason: Sandbox fixture bundle atomicity; no operator Output mutation
+- path: tests/test_daily_pipeline_callable_e2e.py
+  class: hermetic
+  reason: Resolve all main-chain callables + execute light steps under tmp Output root
+- path: tests/test_freshness_governance.py
+  class: hermetic
+  reason: classify_lag + tmp_path manifest + policy/constitution TTL contracts
+- path: tests/test_freshness_governance_operator.py
+  class: operator_workspace
+  reason: Probes a live Harvester export under Data/harvester/exports
+- path: tests/test_harvester_bundle_contract.py
+  class: hermetic
+  reason: Schema + synthetic sample only; export-tree check split to operator suite
+- path: tests/test_harvester_bundle_operator.py
+  class: operator_workspace
+  reason: Requires Data/harvester/exports on initialized operator workspace
+- path: tests/test_home_page_consistency.py
+  class: hermetic
+  reason: Fixture README dialect/freshness wording + CONTENT_FRESHNESS path shape
+- path: tests/test_home_page_consistency_operator.py
+  class: operator_workspace
+  reason: Live Output/Data path existence and freshness_report false-missing check
+- path: tests/test_modules_paths_exist.py
+  class: hermetic
+  reason: Path existence only; gitignored Output/Data destinations explicitly allowed
+- path: tests/test_output_current.py
+  class: hermetic
+  reason: Fixture/sandbox surfaces + refresh --dry-run; no operator Output mutation
+- path: tests/test_sys_entrypoints.py
+  class: hermetic
+  reason: system_cli --workspace sandbox with seeded current/judgment fixtures
+- path: tests/test_task_router_operator.py
+  class: operator_workspace
+  reason: Writes system_index / refresh current / live deformation run tools
+- path: tests/test_workbench_nlp.py
+  class: hermetic
+  reason: NLP protocol schemas + import boundary only
+- path: tests/test_workbench_nlp_operator.py
+  class: operator_workspace
+  reason: sys refresh + grounded ask against live Output
+- path: tests/test_workbench_tools.py
+  class: hermetic
+  reason: Docs/wrappers/contract examples; refresh builds split to operator suite
+- path: tests/test_workbench_tools_operator.py
+  class: operator_workspace
+  reason: sys refresh + live Output/workbench dashboard/navigator builds

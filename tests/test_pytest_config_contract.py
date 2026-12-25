@@ -85,7 +85,6 @@ def test_root_pytest_does_not_collect_archived_framework_tests() -> None:
     root_project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     config = root_project["tool"]["pytest"]["ini_options"]
     assert config["testpaths"] == ["tests"]
-    assert "packages/framework_v1_archive" in set(config["norecursedirs"])
     assert "packages/framework" not in set(config["norecursedirs"])
 
     proc = subprocess.run(

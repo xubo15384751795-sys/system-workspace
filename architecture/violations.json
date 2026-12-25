@@ -7,40 +7,40 @@
     "violations": [
       {
         "debt_id": "DEBT-ARCH-006-PLAN-COMPAT",
-        "line": 100,
+        "line": 88,
         "message": "non-orchestration code constructs a compiled execution plan",
         "migration_target": "packages/orchestration/orchestration/plan.py",
         "module": "system_runtime.pipeline",
         "owner": "Orchestration",
-        "path": "system_cli/app.py",
+        "path": "verity/cli/_application.py",
         "registered": true,
         "rule_id": "ARCH-006"
       },
       {
         "debt_id": "DEBT-ARCH-006-PLAN-COMPAT",
-        "line": 320,
+        "line": 68,
         "message": "non-orchestration code constructs a compiled execution plan",
         "migration_target": "packages/orchestration/orchestration/plan.py",
         "module": "system_runtime.pipeline",
         "owner": "Orchestration",
-        "path": "verity/cli/daily_run.py",
+        "path": "verity/cli/run_coordinator.py",
         "registered": true,
         "rule_id": "ARCH-006"
       },
       {
         "debt_id": "DEBT-ARCH-006-PLAN-COMPAT",
-        "line": 288,
+        "line": 38,
         "message": "non-orchestration code constructs a compiled execution plan",
         "migration_target": "packages/orchestration/orchestration/plan.py",
         "module": "system_runtime.pipeline",
         "owner": "Orchestration",
-        "path": "verity/cli/daily_run.py",
+        "path": "verity/cli/run_coordinator.py",
         "registered": true,
         "rule_id": "ARCH-006"
       },
       {
         "debt_id": "DEBT-ARCH-006-PLAN-COMPAT",
-        "line": 104,
+        "line": 110,
         "message": "non-orchestration code constructs a compiled execution plan",
         "migration_target": "packages/orchestration/orchestration/plan.py",
         "module": "system_runtime.pipeline",
@@ -150,7 +150,7 @@
       },
       {
         "debt_id": "DEBT-ARCH-006-PLAN-COMPAT",
-        "line": 280,
+        "line": 291,
         "message": "non-orchestration code constructs a compiled execution plan",
         "migration_target": "packages/orchestration/orchestration/plan.py",
         "module": "system_runtime.pipeline",
@@ -161,7 +161,7 @@
       },
       {
         "debt_id": "DEBT-ARCH-006-PLAN-COMPAT",
-        "line": 157,
+        "line": 167,
         "message": "non-orchestration code constructs a compiled execution plan",
         "migration_target": "packages/orchestration/orchestration/plan.py",
         "module": "system_runtime.pipeline",
@@ -180,7 +180,8 @@
       ],
       "nodes": [
         "harvester.cross_asset_panel",
-        "harvester.official"
+        "harvester.official",
+        "harvester.release"
       ],
       "owner": "Architecture migration",
       "rationale": "The cycle crosses ownership boundaries without an approved callback or shared core contract."
@@ -213,7 +214,7 @@
   "focus_boundaries": [
     {
       "category": "application_callback",
-      "forward_edge_count": 16,
+      "forward_edge_count": 19,
       "has_bidirectional_dependency": true,
       "left_prefixes": [
         "verity"
@@ -221,7 +222,7 @@
       "name": "verity ↔ orchestration",
       "owner": "Orchestration",
       "rationale": "The application adapter triggers orchestration and must receive results through an explicit callback or protocol.",
-      "reverse_edge_count": 40,
+      "reverse_edge_count": 39,
       "right_prefixes": [
         "orchestration"
       ],
@@ -237,7 +238,7 @@
       "name": "verity ↔ workbench",
       "owner": "System runtime",
       "rationale": "Shared runtime/path and admission contracts must move down to system_runtime; an adapter import must not become domain ownership.",
-      "reverse_edge_count": 64,
+      "reverse_edge_count": 42,
       "right_prefixes": [
         "workbench",
         "strategy_lab"
@@ -255,7 +256,7 @@
       "name": "workbench ↔ orchestration",
       "owner": "Orchestration",
       "rationale": "Current reverse edges are registered ARCH-004 migration debt and must reduce as orchestration contracts replace implementation imports.",
-      "reverse_edge_count": 19,
+      "reverse_edge_count": 20,
       "right_prefixes": [
         "orchestration"
       ],
@@ -277,7 +278,7 @@
     "registered_debt_not_expanded": true,
     "status": "PASS"
   },
-  "generated_at": "2026-09-12T04:06:25.883253+00:00",
+  "generated_at": "2026-12-25T21:48:09.135186+00:00",
   "owner_counts": {
     "Orchestration": 15
   },

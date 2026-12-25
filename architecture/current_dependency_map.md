@@ -1,57 +1,52 @@
 # Current Architecture Dependency Map
 
-- Generated at: 2026-09-12T04:06:25.883253+00:00
-- Nodes: 1478; internal edges: 1716
+- Generated at: 2026-12-25T21:48:09.135186+00:00
+- Nodes: 853; internal edges: 1306
 - Gate: **PASS**
 
 ## Layer inventory
 
 | Layer | Python modules |
 |---|---:|
-| application | 13 |
-| application_runtime | 28 |
-| archive | 284 |
-| compatibility | 198 |
-| core | 23 |
-| domain | 369 |
+| application | 17 |
+| application_runtime | 29 |
+| compatibility | 136 |
+| core | 25 |
+| domain | 233 |
 | orchestration | 61 |
-| tests | 422 |
-| tools | 80 |
+| tests | 305 |
+| tools | 47 |
 
 ## Cross-layer edges
 
 | Source | Target | Edges |
 |---|---|---:|
-| application | application_runtime | 14 |
-| application | core | 22 |
+| application | application_runtime | 19 |
+| application | core | 31 |
 | application | domain | 7 |
-| application | orchestration | 8 |
-| application_runtime | core | 16 |
+| application | orchestration | 10 |
+| application_runtime | core | 18 |
 | application_runtime | domain | 3 |
 | application_runtime | orchestration | 9 |
-| archive | application_runtime | 35 |
-| archive | compatibility | 18 |
-| archive | core | 9 |
-| archive | domain | 12 |
 | compatibility | application_runtime | 24 |
 | compatibility | domain | 6 |
-| domain | application_runtime | 95 |
+| domain | application_runtime | 70 |
 | domain | core | 51 |
 | domain | orchestration | 8 |
 | orchestration | application | 2 |
-| orchestration | application_runtime | 38 |
-| orchestration | core | 34 |
-| orchestration | domain | 20 |
-| tests | application | 12 |
-| tests | application_runtime | 61 |
-| tests | compatibility | 37 |
-| tests | core | 72 |
-| tests | domain | 332 |
-| tests | orchestration | 64 |
-| tests | tools | 5 |
-| tools | application_runtime | 26 |
-| tools | core | 6 |
-| tools | domain | 10 |
+| orchestration | application_runtime | 37 |
+| orchestration | core | 41 |
+| orchestration | domain | 21 |
+| tests | application | 14 |
+| tests | application_runtime | 59 |
+| tests | compatibility | 30 |
+| tests | core | 73 |
+| tests | domain | 238 |
+| tests | orchestration | 65 |
+| tests | tools | 7 |
+| tools | application_runtime | 25 |
+| tools | core | 9 |
+| tools | domain | 6 |
 | tools | orchestration | 1 |
 
 ## Architecture violations
@@ -75,7 +70,7 @@ Detected strongly connected components: 3
 
 | Category | Owner | Nodes |
 |---|---|---:|
-| error_ownership | Architecture migration | 2 |
+| error_ownership | Architecture migration | 3 |
 | error_ownership | Architecture migration | 2 |
 | error_ownership | Architecture migration | 2 |
 
@@ -83,9 +78,9 @@ Detected strongly connected components: 3
 
 | Boundary | Direct forward edges | Direct reverse edges | SCCs | Category | Owner |
 |---|---:|---:|---:|---|---|
-| verity ↔ orchestration | 16 | 40 | 0 | application_callback | Orchestration |
-| verity ↔ workbench | 5 | 64 | 0 | shared_core_contract | System runtime |
-| workbench ↔ orchestration | 7 | 19 | 0 | temporary_compatibility | Orchestration |
+| verity ↔ orchestration | 19 | 39 | 0 | application_callback | Orchestration |
+| verity ↔ workbench | 5 | 42 | 0 | shared_core_contract | System runtime |
+| workbench ↔ orchestration | 7 | 20 | 0 | temporary_compatibility | Orchestration |
 
 ## Step 1 gate
 

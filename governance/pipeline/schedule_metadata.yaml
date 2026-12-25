@@ -8,13 +8,8 @@ defaults: {}
 steps:
   harvester: {}
   etf_refresh: {}
-  paper_sync: {}
   horizon_events: {}
   neutral_pressure_measurement: {}
-  structural_replay:
-    schedule: on_demand
-  bridge:
-    schedule: on_demand
   run_operator_detections:
     schedule: weekly
   validate_proxy_observation_catalog:
@@ -24,13 +19,8 @@ steps:
   archive_hmm_calibration_snapshot: {}
   hmm_stability_audit:
     schedule: weekly
-  k_measurement_gate:
-    schedule: on_demand
-  x_measurement_gate:
-    schedule: on_demand
   measurement_quality_report:
     schedule: daily
-  caselab_signal: {}
   judgment_layer: {}
   judgment_replay_audit:
     schedule: weekly
@@ -39,7 +29,6 @@ steps:
   trade_decision: {}
   risk_gate: {}
   record_trade_decision: {}
-  paper_portfolio: {}
   trade_decision_replay:
     schedule: weekly
   market_feedback: {}
@@ -52,8 +41,6 @@ steps:
   claim_ladder_tracker:
     schedule: weekly
   learning_hub_feedback:
-    schedule: weekly
-  proxy_quality_report:
     schedule: weekly
   proxy_lifecycle: {}
   learning_summary:
@@ -86,10 +73,6 @@ steps:
     schedule: weekly
   signal_card: {}
   signal_consensus: {}
-  strategy_lab_shadow: {}
-  shadow_outcomes_90d: {}
-  build_overlay_shadow_report:
-    schedule: weekly
   build_event_replay_factory:
     schedule: weekly
   build_feedback_sample_pool:
@@ -108,22 +91,9 @@ steps:
     schedule: weekly
   routing_decision:
     schedule: on_demand
-  caselab_index: {}
-  build_policy_from_paper:
-    schedule: weekly
   archive_daily_snapshots:
     schedule: weekly
   backfill_judgment_calibration:
-    schedule: weekly
-  mechanism_calibration:
-    schedule: weekly
-  export_feedback:
-    schedule: weekly
-  suggest_paper_updates:
-    schedule: weekly
-  promote_paper_inbox:
-    schedule: weekly
-  collect_reviews:
     schedule: weekly
   evaluate_pending: {}
   change_analysis:
@@ -131,14 +101,4 @@ steps:
   refresh_cross_asset_panel:
     schedule: daily
   judgment_accuracy_report:
-    schedule: weekly
-  asof_integrity_check:
-    schedule: weekly
-  baseline_comparison:
-    schedule: weekly
-  walk_forward_validation:
-    schedule: weekly
-  qlib_structural_bridge:
-    schedule: weekly
-  threshold_review_bridge:
     schedule: weekly

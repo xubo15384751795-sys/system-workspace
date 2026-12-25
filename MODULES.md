@@ -22,15 +22,15 @@ owner, paths, and allowed communication points.
 |---|---|---|---|---|---|
 | Workbench | `CANONICAL` | User-facing commands, dashboards, current view, evidence views, Streamlit UI | `packages/workbench/`, domain entrypoints under `scripts/`, `Output/current/` | `module_contexts/workbench.md` | 14 |
 | Orchestration | `CANONICAL` | Pipeline compilation/execution, Dagster daily/refresh jobs, Pandera/GE quality adapters, DVC promote helpers, optional Sentry/Datadog notify sinks | `packages/orchestration/`, `scripts/daily_run.py` compatibility entrypoint, `system_runtime/observability.py` | `module_contexts/orchestration.md` | 8 |
-| Deformation v1 evidence archive | `ARCHIVED_FALSIFIED` | Falsified host-theory evidence, reproducibility, postmortem | `packages/framework_v1_archive/` | `module_contexts/framework.md` | archive-only |
+| Deformation v1 evidence archive | `ARCHIVED_FALSIFIED` | Removed from workspace (preserved in git tag archive-pre-slim-2026-12-25) | — | — | archive-only |
 | Neutral Macro Pressure | `ACTIVE_PARTIAL` | Funding-mismatch and market-constraint gauges | `packages/workbench/src/workbench/measurement/neutral_pressure_measurement.py`, `docs/measurements/` | `module_contexts/workbench.md` | requalification |
 | Harvester | `CANONICAL` | Provider acquisition, provenance, data releases | `packages/harvester/`, `Data/harvester/exports/` | `module_contexts/harvester.md` | 12 |
 | Protocols | `CANONICAL` | Schemas and contracts between modules | `protocols/`, `packages/workbench/contracts/workbench/` | `module_contexts/protocols.md` | — |
 | Data and Output | `ACTIVE_PARTIAL` | Canonical truth, run artifacts, promotion boundary, DVC pointers | `Data/`, `Output/` | `module_contexts/data-output.md` | — |
 | Learning Hub | `ACTIVE_PARTIAL` | Governance memory, events, routing decisions, improvement queue | `packages/learning_hub/`, `Data/system_learning/`, `Output/system_learning/` | `module_contexts/learning-hub.md` | 7 |
-| Agent Routing | `ACTIVE_PARTIAL` | Sparse activation, expert routing, workflow guards; diagnostics only | `packages/workbench/agents/harness/`, `ROUTING_CONSTITUTION.md` | `module_contexts/agent-routing.md` | — |
-| CaseLab Context | `ACTIVE_PARTIAL` | Entity DNA, regime context, meaning resolver, note retrieval (LanceDB ANN) | `caselab_context/`, `caselab_runtime/`, Paper `/90_Admin/Context/` (external, under paper_root) | `module_contexts/caselab-context.md` | — |
-| NLP Pipeline | `ACTIVE_PARTIAL` | Event extraction, case similarity, narrative drift (top-level `nlp`; framework translator is `framework_nlp`) | `packages/workbench/src/nlp/` | — | 3 |
+| Agent Routing | `REMOVED` | Removed in workspace slim pass (preserved in git history) | — | — | — |
+| CaseLab Context | `REMOVED` | Removed in workspace slim pass (preserved in git history) | — | — | — |
+| NLP Pipeline | `REMOVED` | Removed in workspace slim pass (preserved in git history) | — | — | — |
 | ML Signals | `REAL_EXPERIMENTAL` | Regime detection, factor model, graph embeddings | `packages/workbench/src/ml/` | — | 3 |
 | Funding Endogenous Boundary v2 | `REAL_EXPERIMENTAL` | X stock, absorption capacity, non-commutativity candidates under preregistration | `scripts/`, `Output/state/validation/` | — | validation-only |
 | Backtest Lens | `REAL_EXPERIMENTAL` | Market feedback, historical replay evaluation | `ExternalTools/` | — | — |
@@ -40,7 +40,7 @@ owner, paths, and allowed communication points.
 
 `scripts/` is a compatibility shim surface, not an ownership thread. Canonical
 implementations live under `packages/workbench/`, `packages/harvester/`,
-`packages/learning_hub/`, `packages/framework_v1_archive/scripts/`,
+`packages/learning_hub/`,
 `verity/{runtime,cli}/`, and `tools/`. Shared pipeline mechanism belongs to
 `packages/orchestration/orchestration/`. `scripts/daily_run.py` remains the
 documented default entrypoint (shim to `verity.cli.daily_run`) until the
@@ -100,17 +100,6 @@ Read first:
 - `protocols/evidence.schema.json`
 - `packages/workbench/src/workbench/`
 
-For structural NLP (extraction, event cards, candidate ledger, promotion):
-
-- `packages/workbench/src/nlp/` — canonical implementation and NLP-domain protocol owner
-- root `protocols/nlp_*.schema.json` — compatibility mirrors only
-
-Do not read first:
-
-- `packages/framework_v1_archive/src/core/`
-- `packages/framework_v1_archive/src/dynamics/`
-- provider acquisition internals
-
 ## Deformation v1 Evidence Archive
 
 This thread is not a live module. Open `module_contexts/framework.md` only
@@ -125,9 +114,6 @@ record and current measurements, not archived implementation source:
 
 Do not read first:
 
-- `packages/framework_v1_archive/src/core/`
-- `packages/framework_v1_archive/src/dynamics/`
-- `packages/framework_v1_archive/src/operators/`
 - `packages/workbench/src/workbench/`
 - Harvester provider code
 - generic dashboard renderers

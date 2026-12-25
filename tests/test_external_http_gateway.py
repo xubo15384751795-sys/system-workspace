@@ -207,7 +207,6 @@ def test_non_data_sinks_do_not_own_raw_http_sinks() -> None:
     sources = (
         root / "system_runtime" / "observability.py",
         root / "verity" / "runtime" / "_notify.py",
-        root / "packages/workbench/src/nlp/extraction/llm_extractor.py",
     )
     forbidden = ("urlopen(", "urllib.request", "requests.get(", "httpx.post(")
     violations = [
@@ -225,7 +224,6 @@ def test_data_and_non_data_gateways_have_separate_transport_ownership() -> None:
 
     root = Path(__file__).resolve().parents[1]
     data_sources = (
-        root / "packages/framework_v1_archive/src/data_access/http_gateway.py",
         root / "packages/harvester/src/harvester/http_gateway.py",
     )
     non_data_sources = (

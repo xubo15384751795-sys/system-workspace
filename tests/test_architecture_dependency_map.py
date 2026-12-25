@@ -20,7 +20,6 @@ def test_import_graph_covers_declared_layers_and_gate() -> None:
         "domain",
         "compatibility",
         "tools",
-        "archive",
         "tests",
     } <= set(graph["layers"])
     assert graph["node_count"] > 0
@@ -28,9 +27,6 @@ def test_import_graph_covers_declared_layers_and_gate() -> None:
     assert graph["gate"]["status"] == "PASS"
     assert any(node["module"].startswith("benchmarks") for node in graph["nodes"])
     assert any(node["module"].startswith("ml") for node in graph["nodes"])
-    assert any(node["module"].startswith("nlp") for node in graph["nodes"])
-    assert any(node["module"].startswith("agents") for node in graph["nodes"])
-    assert any(node["module"].startswith("paper_interface") for node in graph["nodes"])
     assert {
         "verity ↔ orchestration",
         "verity ↔ workbench",

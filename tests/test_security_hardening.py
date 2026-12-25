@@ -113,17 +113,6 @@ def test_research_http_files_marked(file_path: Path) -> None:
     )
 
 
-def test_archived_replay_entrypoint_requires_admitted_release() -> None:
-    """The archived replay must not silently acquire a default provider frame."""
-    entrypoint = ROOT / "packages" / "framework_v1_archive" / "scripts" / "run_historical_replay.py"
-    source = entrypoint.read_text(encoding="utf-8")
-    assert "HarvesterAdapter" in source
-    assert "run_historical_replay(raw=raw)" in source
-    assert "run_historical_replay()" not in source
-    assert "Output" in source
-    assert "output/historical_replay" not in source
-
-
 # ---------------------------------------------------------------------------
 # 4. Data authority registry has research entries
 # ---------------------------------------------------------------------------
@@ -194,20 +183,6 @@ def test_audit_has_all_hardening_checks() -> None:
     assert not missing, (
         "architecture_reality_audit.py missing checks:\n" + "\n".join(missing)
     )
-
-
-# ---------------------------------------------------------------------------
-# 6. API security helpers
-# ---------------------------------------------------------------------------
-
-def test_api_security_module_exists() -> None:
-    """Terminal API security helpers must exist in deformation-framework."""
-    security = ROOT / "packages" / "framework_v1_archive" / "src" / "api" / "security.py"
-    assert security.exists(), "packages/framework_v1_archive/src/api/security.py missing"
-    source = security.read_text(encoding="utf-8")
-    assert "assert_bind_allowed" in source
-    assert "install_api_key_middleware" in source
-    assert "resolve_harvester_validation" in source
 
 
 # ---------------------------------------------------------------------------

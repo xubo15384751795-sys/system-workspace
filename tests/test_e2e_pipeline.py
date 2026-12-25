@@ -85,32 +85,6 @@ class TestPipelineSkeleton:
 class TestModuleIntegrity:
     """Verify key modules import and have expected structure."""
 
-    def test_replay_registry_imports(self):
-        """_replay_registry should export PROXY_REGISTRY and VARIABLES."""
-        if str(SCRIPTS) not in sys.path:
-            sys.path.insert(0, str(SCRIPTS))
-        import _replay_registry as mod
-        assert hasattr(mod, "PROXY_REGISTRY")
-        assert hasattr(mod, "VARIABLES")
-        assert len(mod.PROXY_REGISTRY) >= 10
-        assert "M" in mod.VARIABLES
-
-    def test_replay_transforms_imports(self):
-        """_replay_transforms should export transform functions."""
-        if str(SCRIPTS) not in sys.path:
-            sys.path.insert(0, str(SCRIPTS))
-        import _replay_transforms as mod
-        assert hasattr(mod, "_rolling_zscore")
-        assert hasattr(mod, "_freq_aware_zscore")
-
-    def test_proxy_aggregation_imports(self):
-        """_proxy_aggregation should export coupled_aggregate."""
-        if str(SCRIPTS) not in sys.path:
-            sys.path.insert(0, str(SCRIPTS))
-        import _proxy_aggregation as mod
-        assert hasattr(mod, "coupled_aggregate")
-        assert hasattr(mod, "DEFAULT_ALPHA")
-
     def test_runtime_io_exports(self):
         """_runtime_io should export canonical I/O functions."""
         if str(SCRIPTS) not in sys.path:

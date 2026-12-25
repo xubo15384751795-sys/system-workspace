@@ -53,20 +53,14 @@ metadata:
     default_timeout_seconds: 1800
     subprocess_justifications:
       harvester: real_process_isolation
-      bridge: archive_legacy_executable
       run_operator_detections: archive_legacy_executable
       regime_detection: real_process_isolation
       probabilistic_context: archive_legacy_executable
       signal_monitor: archive_legacy_executable
-      proxy_quality_report: archive_legacy_executable
       proxy_lifecycle: archive_legacy_executable
       position_sizing: archive_legacy_executable
-      build_overlay_shadow_report: archive_legacy_executable
       build_event_replay_factory: archive_legacy_executable
       routing_decision: archive_legacy_executable
-      asof_integrity_check: archive_legacy_executable
-      baseline_comparison: archive_legacy_executable
-      threshold_review_bridge: archive_legacy_executable
 defaults:
   failure_behavior: continue_with_warning
   execution:
@@ -92,15 +86,6 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     failure_behavior: research_only
-  paper_sync:
-    command: python scripts/sync_paper_world_model.py
-    execution:
-      mode: callable
-      current_command: python scripts/sync_paper_world_model.py
-      future_callable: harvester.operators.sync_paper_world_model:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: lower_claim_ceiling
   horizon_events:
     execution:
       mode: callable
@@ -116,24 +101,6 @@ steps:
       current_command: python scripts/neutral_pressure_measurement.py
       future_callable: workbench.plugins.neutral_pressure_md.cli:main
       native_core_boundary: shadow_pilot
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: block_current_readout
-  structural_replay:
-    command: python scripts/structural_replay_v2.py
-    execution:
-      mode: callable
-      current_command: python scripts/structural_replay_v2.py
-      future_callable: scripts.structural_replay_v2:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: block_current_readout
-  bridge:
-    command: python scripts/bridge_replay_to_current.py
-    execution:
-      mode: subprocess
-      current_command: python scripts/bridge_replay_to_current.py
-      future_callable: scripts.bridge_replay_to_current:main
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     failure_behavior: block_current_readout
@@ -192,24 +159,6 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     failure_behavior: continue_with_warning
-  k_measurement_gate:
-    command: python scripts/k_measurement_gate.py
-    execution:
-      mode: callable
-      current_command: python scripts/k_measurement_gate.py
-      future_callable: scripts.k_measurement_gate:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: research_only
-  x_measurement_gate:
-    command: python scripts/x_measurement_gate.py
-    execution:
-      mode: callable
-      current_command: python scripts/x_measurement_gate.py
-      future_callable: scripts.x_measurement_gate:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: research_only
   measurement_quality_report:
     command: python scripts/commands/weekly/build_measurement_quality_report.py
     execution:
@@ -223,15 +172,6 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     failure_behavior: continue_with_warning
-  caselab_signal:
-    command: python scripts/caselab_daily_signal.py --json
-    execution:
-      mode: callable
-      current_command: python scripts/caselab_daily_signal.py --json
-      future_callable: workbench.caselab.caselab_daily_signal:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: lower_claim_ceiling
   judgment_layer:
     command: python scripts/judgment_layer.py
     execution:
@@ -300,16 +240,6 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     failure_behavior: continue_with_warning
-  paper_portfolio:
-    command: python scripts/strategy_lab/paper_portfolio.py
-    execution:
-      mode: callable
-      current_command: python scripts/strategy_lab/paper_portfolio.py
-      future_callable: strategy_lab.paper_portfolio:main
-      native_adjacent_boundary: shadow_pilot
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: decision_adjacent_block
   trade_decision_replay:
     command: python scripts/commands/weekly/trade_decision_replay.py
     execution:
@@ -374,15 +304,6 @@ steps:
       mode: callable
       current_command: python scripts/commands/weekly/build_learning_hub_feedback.py
       future_callable: system_learning.operators.build_learning_hub_feedback:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
-  proxy_quality_report:
-    command: python scripts/commands/weekly/build_proxy_quality_report.py
-    execution:
-      mode: subprocess
-      current_command: python scripts/commands/weekly/build_proxy_quality_report.py
-      future_callable: scripts.commands.weekly.build_proxy_quality_report:main
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     failure_behavior: continue_with_warning
@@ -567,33 +488,6 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     failure_behavior: block_current_readout
-  strategy_lab_shadow:
-    command: python scripts/strategy_lab/run_backtest.py --shadow-card
-    execution:
-      mode: callable
-      current_command: python scripts/strategy_lab/run_backtest.py --shadow-card
-      future_callable: strategy_lab.run_backtest:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
-  shadow_outcomes_90d:
-    command: python scripts/build_shadow_outcomes_90d.py
-    execution:
-      mode: callable
-      current_command: python scripts/build_shadow_outcomes_90d.py
-      future_callable: strategy_lab.build_shadow_outcomes_90d:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
-  build_overlay_shadow_report:
-    command: python packages/framework_v1_archive/scripts/build_overlay_shadow_report.py
-    execution:
-      mode: subprocess
-      current_command: python packages/framework_v1_archive/scripts/build_overlay_shadow_report.py
-      future_callable: verity.archive_compat.build_overlay_shadow_report:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
   build_event_replay_factory:
     command: python scripts/archive/build_event_replay_factory.py
     execution:
@@ -607,8 +501,7 @@ steps:
     command: python scripts/commands/weekly/build_feedback_sample_pool.py --append
     execution:
       mode: callable
-      current_command: python scripts/commands/weekly/build_feedback_sample_pool.py
-        --append
+      current_command: python scripts/commands/weekly/build_feedback_sample_pool.py --append
       future_callable: system_learning.operators.build_feedback_sample_pool:main
       cwd_policy: workspace_root
       env_policy: inherited_minimal
@@ -687,24 +580,6 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     failure_behavior: continue_with_warning
-  caselab_index:
-    command: python scripts/sync_caselab_index.py
-    execution:
-      mode: callable
-      current_command: python scripts/sync_caselab_index.py
-      future_callable: workbench.caselab.sync_caselab_index:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
-  build_policy_from_paper:
-    command: python caselab_runtime/policies/build_policy_from_paper.py
-    execution:
-      mode: callable
-      current_command: python caselab_runtime/policies/build_policy_from_paper.py
-      future_callable: caselab_runtime.policies.build_policy_from_paper:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
   archive_daily_snapshots:
     command: python scripts/archive/archive_daily_snapshots.py
     execution:
@@ -720,51 +595,6 @@ steps:
       mode: callable
       current_command: python scripts/commands/weekly/backfill_judgment_calibration.py
       future_callable: workbench.judgment.backfill_judgment_calibration:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
-  mechanism_calibration:
-    command: python scripts/archive/run_mechanism_calibration.py
-    execution:
-      mode: callable
-      current_command: python scripts/archive/run_mechanism_calibration.py
-      future_callable: system_learning.operators.run_mechanism_calibration:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
-  export_feedback:
-    command: python scripts/commands/weekly/export_feedback_to_paper.py
-    execution:
-      mode: callable
-      current_command: python scripts/commands/weekly/export_feedback_to_paper.py
-      future_callable: workbench.caselab.export_feedback_to_paper:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
-  suggest_paper_updates:
-    command: python scripts/archive/suggest_paper_updates.py
-    execution:
-      mode: callable
-      current_command: python scripts/archive/suggest_paper_updates.py
-      future_callable: workbench.caselab.suggest_paper_updates:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
-  promote_paper_inbox:
-    command: python scripts/archive/promote_paper_inbox.py
-    execution:
-      mode: callable
-      current_command: python scripts/archive/promote_paper_inbox.py
-      future_callable: workbench.caselab.promote_paper_inbox:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
-  collect_reviews:
-    command: python -m caselab_runtime.feedback.collect_reviews --json
-    execution:
-      mode: callable
-      current_command: python -m caselab_runtime.feedback.collect_reviews --json
-      future_callable: caselab_runtime.feedback.collect_reviews:main
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     failure_behavior: continue_with_warning
@@ -804,51 +634,6 @@ steps:
       mode: callable
       current_command: python scripts/archive/judgment_accuracy_report.py
       future_callable: system_learning.operators.judgment_accuracy_report:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
-  asof_integrity_check:
-    command: python scripts/commands/weekly/asof_integrity_checker.py
-    execution:
-      mode: subprocess
-      current_command: python scripts/commands/weekly/asof_integrity_checker.py
-      future_callable: scripts.commands.weekly.asof_integrity_checker:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
-  baseline_comparison:
-    command: python scripts/commands/weekly/baseline_comparison.py
-    execution:
-      mode: subprocess
-      current_command: python scripts/commands/weekly/baseline_comparison.py
-      future_callable: scripts.commands.weekly.baseline_comparison:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
-  walk_forward_validation:
-    command: python scripts/commands/weekly/weekly_walk_forward_validation.py
-    execution:
-      mode: callable
-      current_command: python scripts/commands/weekly/weekly_walk_forward_validation.py
-      future_callable: strategy_lab.weekly_walk_forward_validation:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
-  qlib_structural_bridge:
-    command: python scripts/commands/weekly/build_qlib_structural_bridge.py
-    execution:
-      mode: callable
-      current_command: python scripts/commands/weekly/build_qlib_structural_bridge.py
-      future_callable: strategy_lab.build_qlib_structural_bridge:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    failure_behavior: continue_with_warning
-  threshold_review_bridge:
-    command: python scripts/commands/weekly/threshold_review_bridge.py
-    execution:
-      mode: subprocess
-      current_command: python scripts/commands/weekly/threshold_review_bridge.py
-      future_callable: scripts.commands.weekly.threshold_review_bridge:main
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     failure_behavior: continue_with_warning

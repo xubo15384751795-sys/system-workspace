@@ -56,7 +56,6 @@ def test_codeowners_covers_high_risk_runtime_and_egress_paths() -> None:
         "/governance/",
         "/system_runtime/",
         "/scripts/daily_run.py",
-        "/packages/framework_v1_archive/src/data_access/",
         "/packages/harvester/src/harvester/providers/",
     ):
         assert marker in text

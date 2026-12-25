@@ -238,25 +238,17 @@ steps:
     requires_harvester_evidence: true
   etf_refresh:
     requires_harvester_evidence: true
-  paper_sync:
-    requires_harvester_evidence: true
   horizon_events:
     requires_harvester_evidence: true
   neutral_pressure_measurement:
     requires_harvester_evidence: true
-  structural_replay:
-    requires_harvester_evidence: true
-  bridge: {}
   run_operator_detections: {}
   validate_proxy_observation_catalog: {}
   quality_validation: {}
   regime_detection: {}
   archive_hmm_calibration_snapshot: {}
   hmm_stability_audit: {}
-  k_measurement_gate: {}
-  x_measurement_gate: {}
   measurement_quality_report: {}
-  caselab_signal: {}
   judgment_layer: {}
   judgment_replay_audit: {}
   judgment_promotion_gate: {}
@@ -264,7 +256,6 @@ steps:
   trade_decision: {}
   risk_gate: {}
   record_trade_decision: {}
-  paper_portfolio: {}
   trade_decision_replay: {}
   market_feedback: {}
   build_data_gaps: {}
@@ -272,7 +263,6 @@ steps:
   claim_evaluator: {}
   claim_ladder_tracker: {}
   learning_hub_feedback: {}
-  proxy_quality_report: {}
   proxy_lifecycle: {}
   learning_summary: {}
   judgment_calibration_event: {}
@@ -292,9 +282,6 @@ steps:
   architecture_reality_audit: {}
   signal_card: {}
   signal_consensus: {}
-  strategy_lab_shadow: {}
-  shadow_outcomes_90d: {}
-  build_overlay_shadow_report: {}
   build_event_replay_factory: {}
   build_feedback_sample_pool: {}
   evaluate_feedback_samples: {}
@@ -305,21 +292,9 @@ steps:
   build_authority_graph: {}
   governance_status: {}
   routing_decision: {}
-  caselab_index: {}
-  build_policy_from_paper: {}
   archive_daily_snapshots: {}
   backfill_judgment_calibration: {}
-  mechanism_calibration: {}
-  export_feedback: {}
-  suggest_paper_updates: {}
-  promote_paper_inbox: {}
-  collect_reviews: {}
   evaluate_pending: {}
   change_analysis: {}
   refresh_cross_asset_panel: {}
   judgment_accuracy_report: {}
-  asof_integrity_check: {}
-  baseline_comparison: {}
-  walk_forward_validation: {}
-  qlib_structural_bridge: {}
-  threshold_review_bridge: {}

@@ -62,18 +62,10 @@ SURFACES = (
     SourceSurface(Path("scripts"), "scripts", "compatibility", "compatibility"),
     SourceSurface(Path("tools"), "tools", "tools", "tools"),
     SourceSurface(Path("ExternalTools/qlib_benchmark_runner"), "qlib_benchmark_runner", "tools", "tools"),
-    SourceSurface(Path("packages/framework_v1_archive/src"), "archive", "archive", "archive"),
-    SourceSurface(Path("packages/framework_v1_archive/scripts"), "archive_scripts", "archive", "archive"),
     SourceSurface(Path("tests"), "tests", "tests", "tests"),
     SourceSurface(
         Path("ExternalTools/qlib_benchmark_runner/tests"),
         "tests.qlib_benchmark_runner",
-        "tests",
-        "tests",
-    ),
-    SourceSurface(
-        Path("packages/framework_v1_archive/tests"),
-        "tests.framework_archive",
         "tests",
         "tests",
     ),

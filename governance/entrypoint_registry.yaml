@@ -56,7 +56,8 @@ verify_duckdb_default_path:
   script: packages/harvester/src/harvester/operators/verify_duckdb_default_path.py
   status: shadow_active
   owner: Harvester
-  description: Isolated evidence run for the default DuckDB writer, Parquet compatibility consumer, and no-clobber contract
+  description: Isolated evidence run for the default DuckDB writer, Parquet compatibility consumer, and
+    no-clobber contract
   allowed_use:
   - duckdb_default_path_validation
   - canonical_storage_observation
@@ -82,7 +83,8 @@ cross_asset_data_contract_replay:
   script: scripts/validate_data_contract_replay.py
   status: active
   owner: Harvester
-  description: Read-only replay of the cross-asset structural contract on the workspace mirror and latest release
+  description: Read-only replay of the cross-asset structural contract on the workspace mirror and latest
+    release
   allowed_use:
   - pre_push_contract_gate
   - read_only_data_validation
@@ -151,7 +153,8 @@ run_native_daily_plan_shadow:
   script: packages/orchestration/orchestration/operators/run_native_daily_plan_shadow.py
   status: shadow_active
   owner: Orchestration
-  description: Dry-run parity of the full compiled daily plan between native assets and generated Dagster ops
+  description: Dry-run parity of the full compiled daily plan between native assets and generated Dagster
+    ops
   allowed_use:
   - dagster_native_shadow_validation
   - orchestration_migration_observation
@@ -164,7 +167,8 @@ compare_daily_run_parity:
   script: packages/orchestration/orchestration/operators/compare_daily_run_parity.py
   status: shadow_active
   owner: Orchestration
-  description: Read-only comparison of two isolated daily bundles across steps.jsonl, lineage, release/vintage identity, and generation surfaces
+  description: Read-only comparison of two isolated daily bundles across steps.jsonl, lineage, release/vintage
+    identity, and generation surfaces
   allowed_use:
   - dagster_native_shadow_validation
   - orchestration_migration_observation
@@ -176,7 +180,8 @@ run_daily_dual_track:
   script: packages/orchestration/orchestration/operators/run_daily_dual_track.py
   status: shadow_active
   owner: Orchestration
-  description: Explicitly preflight or execute one isolated legacy/native daily pair and invoke the read-only parity comparator
+  description: Explicitly preflight or execute one isolated legacy/native daily pair and invoke the read-only
+    parity comparator
   allowed_use:
   - isolated_dual_track_observation
   - dagster_native_shadow_validation
@@ -224,7 +229,8 @@ run_native_decision_shadow:
   script: packages/orchestration/orchestration/operators/run_native_decision_shadow.py
   status: shadow_active
   owner: Orchestration
-  description: Health-only native judgment-to-risk pilot with blocking artifact checks and shared-surface fingerprint evidence
+  description: Health-only native judgment-to-risk pilot with blocking artifact checks and shared-surface
+    fingerprint evidence
   allowed_use:
   - dagster_native_shadow_validation
   - decision_boundary_observation
@@ -236,7 +242,8 @@ run_native_adjacent_shadow:
   script: packages/orchestration/orchestration/operators/run_native_adjacent_shadow.py
   status: shadow_active
   owner: Orchestration
-  description: Health-only native ledger and paper-position pilot with generation-local state and admission/path-rebase evidence
+  description: Health-only native ledger and paper-position pilot with generation-local state and admission/path-rebase
+    evidence
   allowed_use:
   - dagster_native_shadow_validation
   - decision_adjacent_observation
@@ -266,36 +273,6 @@ repair_cross_asset_panel:
   forbidden_use:
   - daily_pipeline
   - unvalidated_panel_write
-structural_replay_v2:
-  script: scripts/structural_replay_v2.py
-  status: archived_falsified
-  owner: Deformation v1 Evidence Archive
-  target_location: packages/framework_v1_archive/scripts/
-  immutable_archive: true
-  allowed_use:
-  - legacy_replay
-  forbidden_use:
-  - current_output_generation
-  - core_judgment
-  - promotion
-  replacement:
-  - scripts/daily_run.py
-  note: retained as evidence, no retirement-by-deletion
-bridge_replay_to_current:
-  script: scripts/bridge_replay_to_current.py
-  status: archived_falsified
-  owner: Workbench
-  target_location: packages/workbench/scripts/
-  immutable_archive: true
-  allowed_use:
-  - historical_reproduction_only
-  forbidden_use:
-  - current_output_generation
-  - core_judgment
-  - promotion
-  replacement:
-  - scripts/refresh_output_current.py
-  note: retained as evidence, no retirement-by-deletion
 neutral_pressure_measurement:
   script: scripts/neutral_pressure_measurement.py
   status: active
@@ -328,14 +305,6 @@ learning_hub_trade_calibration:
   target_location: packages/learning_hub/scripts/
   allowed_use:
   - trade_calibration
-historical_validation_suite:
-  script: scripts/archive/historical_validation_suite.py
-  status: experimental
-  owner: Deformation Framework
-  description: Historical backtest suite for M/D/K/X channel signals
-  allowed_use:
-  - backtesting
-  - signal_validation
 professional_methods:
   script: scripts/professional_methods.py
   status: experimental
@@ -359,45 +328,11 @@ run_professional_methodology:
   forbidden_use:
   - current_output_generation
   - production_signal_generation
-run_capability_board:
-  script: scripts/run_capability_board.py
-  status: experimental
-  owner: Deformation Framework
-  description: Weekly capability board — residual vs public, paper NAV compare, event sensitivity
-  allowed_use:
-  - shadow_method_validation
-  - signal_validation
-  - weekly_capability_review
-  forbidden_use:
-  - current_output_generation
-  - production_signal_generation
 public_residual_stress:
   script: scripts/public_residual_stress.py
   status: experimental
   owner: Deformation Framework
   description: Public-index residual onset library (research/shadow only)
-  allowed_use:
-  - shadow_method_validation
-  - signal_validation
-  forbidden_use:
-  - current_output_generation
-  - production_signal_generation
-run_public_index_contrast:
-  script: scripts/run_public_index_contrast.py
-  status: experimental
-  owner: Deformation Framework
-  description: Public index contrast touchstone (OFR/NFCI/CISS vs ours); includes G1 interaction gate
-  allowed_use:
-  - shadow_method_validation
-  - signal_validation
-  forbidden_use:
-  - current_output_generation
-  - production_signal_generation
-run_framework_validation_protocol:
-  script: scripts/run_framework_validation_protocol.py
-  status: experimental
-  owner: Deformation Framework
-  description: Nonlinear-framework T6 event battery / baselines / ablations (research only)
   allowed_use:
   - shadow_method_validation
   - signal_validation
@@ -415,17 +350,6 @@ shadow_mass_model:
   forbidden_use:
   - current_output_generation
   - production_signal_generation
-absorption_capacity:
-  script: scripts/absorption_capacity.py
-  status: experimental
-  owner: Deformation Framework
-  description: WP-T2 absorption capacity A_t candidate (research only)
-  allowed_use:
-  - shadow_method_validation
-  - signal_validation
-  forbidden_use:
-  - current_output_generation
-  - production_signal_generation
 stability_diagnostics:
   script: scripts/stability_diagnostics.py
   status: experimental
@@ -437,33 +361,6 @@ stability_diagnostics:
   forbidden_use:
   - current_output_generation
   - production_signal_generation
-noncommutativity_probe:
-  script: scripts/noncommutativity_probe.py
-  status: experimental
-  owner: Deformation Framework
-  description: WP-T4 non-commutativity probe (research report only; no promotion path)
-  allowed_use:
-  - shadow_method_validation
-  forbidden_use:
-  - current_output_generation
-  - production_signal_generation
-regime_router:
-  script: scripts/archive/regime_router.py
-  status: active
-  owner: Deformation Framework
-  description: Structural state interpretation and action gating (replaces 4-channel average)
-  allowed_use:
-  - regime_classification
-  - action_gating
-  - risk_routing
-signal_monitor:
-  script: scripts/archive/signal_monitor.py
-  status: active
-  owner: Deformation Framework
-  description: Daily tracking of M+K prediction accuracy vs SPX
-  allowed_use:
-  - signal_validation
-  - prediction_monitoring
 claim_evaluator:
   script: scripts/commands/weekly/claim_evaluator.py
   status: active
@@ -473,16 +370,6 @@ claim_evaluator:
   allowed_use:
   - claim_evaluation
   - forward_outcome_tracking
-legacy_data_sources:
-  script: packages/framework_v1_archive/src/_legacy/data/data_sources.py
-  status: legacy_sealed
-  owner: Deformation Framework
-  allowed_use:
-  - legacy_replay
-  - migration_validation
-  - dual_path_compare
-  retire_after: '2026-07-15'
-  note: LEGACY_COMPATIBILITY_ONLY — moved to _legacy 2026-06-29, must not be used by production pipeline
 refresh_etf_panel:
   script: scripts/refresh_etf_panel.py
   status: active
@@ -503,40 +390,12 @@ archive_hmm_calibration_snapshot:
   description: Archive dated HMM regime JSON for rolling calibration history
   allowed_use:
   - hmm_calibration_history
-caselab_daily_signal:
-  script: scripts/caselab_daily_signal.py
-  status: active
-  owner: CaseLab Context
-  target_location: caselab_context/scripts/
-  allowed_use:
-  - daily_signal_generation
 record_trade_decision:
   script: scripts/record_trade_decision.py
   status: active
   owner: Learning Hub
   allowed_use:
   - trade_decision_recording
-paper_portfolio:
-  script: scripts/strategy_lab/paper_portfolio.py
-  status: active
-  owner: Strategy Lab
-  description: Shadow paper NAV with public-level × residual-onset continuous sizing; level/onset alerts via _notify
-  allowed_use:
-  - paper_portfolio_nav
-  - shadow_calibration
-  forbidden_use:
-  - live_execution
-  - affect_core_judgment
-routing_cli:
-  script: packages/workbench/agents/harness/entrypoints/routing_cli.py
-  status: shadow_active
-  owner: Agent Routing
-  allowed_use:
-  - public_shadow_routing_api
-  - routing_diagnostics
-  forbidden_use:
-  - execute_routed_task
-  - affect_core_judgment
 quality_field_validator:
   script: scripts/quality_field_validator.py
   status: active
@@ -562,12 +421,6 @@ architecture_reality_audit:
   allowed_use:
   - architecture_reality_audit
   - governance_drift_detection
-proxy_quality_scorer:
-  script: scripts/commands/weekly/build_proxy_quality_report.py
-  status: active
-  owner: Deformation Framework
-  allowed_use:
-  - proxy_quality_scoring
 trade_decision_layer:
   script: scripts/trade_decision_layer.py
   status: active
@@ -607,20 +460,6 @@ build_readme_first:
   description: Build 00_READ_ME_FIRST.md from system index
   allowed_use:
   - current_artifact_generation
-k_measurement_gate:
-  script: scripts/k_measurement_gate.py
-  status: experimental
-  owner: ML Signals
-  description: Independent K proxy requalification diagnostics; inherited_theory_authority false
-  allowed_use:
-  - k_gate_diagnostics
-x_measurement_gate:
-  script: scripts/x_measurement_gate.py
-  status: experimental
-  owner: ML Signals
-  description: Independent X proxy requalification diagnostics; inherited_theory_authority false; background-only
-  allowed_use:
-  - x_gate_diagnostics
 market_feedback:
   script: scripts/market_feedback.py
   status: experimental
@@ -642,26 +481,6 @@ judgment_replay_audit:
   description: Audit judgment replay consistency
   allowed_use:
   - governance_audit
-sync_paper_world_model:
-  script: scripts/sync_paper_world_model.py
-  status: active
-  owner: Workbench
-  description: Sync paper world model data
-  allowed_use:
-  - paper_model_sync
-export_feedback_to_paper:
-  script: scripts/commands/weekly/export_feedback_to_paper.py
-  status: active
-  owner: CaseLab Context
-  description: Export System feedback drafts to Paper review inbox
-  allowed_use:
-  - feedback_export
-trace_artifact:
-  script: scripts/trace_artifact.py
-  status: archived
-  owner: CaseLab Context
-  description: Moved to archive 2026-06-20
-  allowed_use: []
 install_paper_sync_hook:
   script: scripts/install_paper_sync_hook.sh
   status: active
@@ -723,7 +542,8 @@ build_evidence_grade_report:
   script: scripts/commands/weekly/build_evidence_grade_report.py
   status: active
   owner: Workbench
-  description: Build structured evidence grade report with contributor details, blockers, and upgrade path
+  description: Build structured evidence grade report with contributor details, blockers, and upgrade
+    path
   allowed_use:
   - evidence_grade_reporting
   - freshness_reporting
@@ -740,29 +560,12 @@ record_daily_run_event:
   script: scripts/record_daily_run_event.py
   status: active
   owner: Learning Hub
-  description: Record daily pipeline run event to Learning Hub with evidence grade, blockers, git SHA, submodule pins
+  description: Record daily pipeline run event to Learning Hub with evidence grade, blockers, git SHA,
+    submodule pins
   allowed_use:
   - learning_hub_ingestion
   - run_event_recording
   - recurrence_detection
-walk_forward_validation:
-  script: scripts/commands/weekly/weekly_walk_forward_validation.py
-  status: active
-  schedule: weekly
-  owner: ML Signals
-  description: Rolling-origin OOS validation — review-only, never feeds core judgment
-  allowed_use:
-  - validation_only
-  can_affect_core_judgment: false
-build_shadow_outcomes_90d:
-  script: scripts/build_shadow_outcomes_90d.py
-  status: active
-  schedule: daily
-  owner: Strategy Lab
-  description: Aggregate shadow card outcomes (daily after ETF panel restore)
-  allowed_use:
-  - validation_only
-  can_affect_core_judgment: false
 trade_decision_replay:
   script: scripts/commands/weekly/trade_decision_replay.py
   status: active
@@ -771,15 +574,6 @@ trade_decision_replay:
   allowed_use:
   - decision_replay
   - calibration
-build_qlib_structural_bridge:
-  script: scripts/commands/weekly/build_qlib_structural_bridge.py
-  status: active
-  schedule: weekly
-  owner: Strategy Lab
-  description: Qlib experiment vs structural backtest bridge report
-  allowed_use:
-  - validation_only
-  can_affect_core_judgment: false
 build_measurement_quality_report:
   script: scripts/commands/weekly/build_measurement_quality_report.py
   status: active
@@ -788,17 +582,12 @@ build_measurement_quality_report:
   allowed_use:
   - measurement_quality
   can_affect_core_judgment: false
-promotion_gate:
-  script: scripts/promotion_gate.py
-  status: archived
-  owner: Governance
-  description: Moved to archive 2026-06-20 — replaced by judgment_promotion_gate.py
-  allowed_use: []
 apply_data_retention_policy:
   script: scripts/apply_data_retention_policy.py
   status: active
   owner: Governance
-  description: Retention executor — dry-run lists reclaimable Harvester releases; --apply packs then deletes them and archives eligible Output/runs
+  description: Retention executor — dry-run lists reclaimable Harvester releases; --apply packs then deletes
+    them and archives eligible Output/runs
   allowed_use:
   - data_retention_enforcement
 apply_output_routing_policy:
@@ -877,14 +666,16 @@ pending_evaluation:
   script: scripts/pending_evaluation.py
   status: active
   owner: Learning Hub
-  description: Write pending evaluation records for feedback loop — tracks judgment/trade decisions for future calibration
+  description: Write pending evaluation records for feedback loop — tracks judgment/trade decisions for
+    future calibration
   allowed_use:
   - pending_evaluation_management
 evaluate_pending:
   script: scripts/evaluate_pending.py
   status: active
   owner: Learning Hub
-  description: 1d/1w/1m window evaluator — pending records + WATCH/NO_TRADE counterfactual SPY/HYG/TLT returns
+  description: 1d/1w/1m window evaluator — pending records + WATCH/NO_TRADE counterfactual SPY/HYG/TLT
+    returns
   allowed_use:
   - pending_evaluation_execution
 orchestrate:
@@ -894,13 +685,6 @@ orchestrate:
   description: Cross-repo orchestration entry (daily, horizon, paper-sync, install-automation)
   allowed_use:
   - pipeline_orchestration
-sync_caselab_index:
-  script: scripts/sync_caselab_index.py
-  status: active
-  owner: CaseLab Context
-  description: Reindex Paper notes when world-model hash changes
-  allowed_use:
-  - caselab_index_sync
 install_daily_run_launchd:
   script: scripts/install_daily_run_launchd.sh
   status: active
@@ -914,26 +698,27 @@ install_daily_run_deadman_launchd:
   owner: Runtime
   description: Install independent launchd dead-man checker for daily_run
   allowed_use:
-    - pipeline_health_monitoring
+  - pipeline_health_monitoring
 install_caffeinate_launchd:
   script: scripts/install_caffeinate_launchd.sh
   status: active
   owner: Runtime
   description: Install KeepAlive caffeinate -s so 07:00 launchd runs are not missed on AC power
   allowed_use:
-    - pipeline_health_monitoring
+  - pipeline_health_monitoring
 install_external_source_monthly_launchd:
   script: scripts/install_external_source_monthly_launchd.sh
   status: active
   owner: Harvester
   description: Install monthly no-redirect endpoint and schema probe for repaired external sources
   allowed_use:
-    - external_source_monitoring
+  - external_source_monitoring
 claim_ladder_tracker:
   script: scripts/commands/weekly/claim_ladder_tracker.py
   status: active
   owner: Learning Hub
-  description: Cross-run claim ladder progression — evaluates M/D persistence, CaseLab improvement, HMM conflict, invalidation
+  description: Cross-run claim ladder progression — evaluates M/D persistence, CaseLab improvement, HMM
+    conflict, invalidation
   allowed_use:
   - claim_ladder_tracking
 signal_consensus:
@@ -955,7 +740,8 @@ _market_data:
   script: scripts/_market_data.py
   status: active
   owner: Engineering
-  description: Shared market data loading utilities — panel loading, close-matrix construction, FRED CSV parsing
+  description: Shared market data loading utilities — panel loading, close-matrix construction, FRED CSV
+    parsing
   allowed_use:
   - shared_utility
   - feedback_replay_import
@@ -1007,13 +793,6 @@ run_pipeline_step:
   allowed_use:
   - pipeline_execution
   - single_step_run
-check_retire_after:
-  script: scripts/archive/check_retire_after.py
-  status: active
-  owner: Governance
-  description: Check for entrypoints past their retire_after date
-  allowed_use:
-  - governance_audit
 archive_daily_snapshots:
   script: scripts/archive/archive_daily_snapshots.py
   status: active
@@ -1028,27 +807,6 @@ backfill_judgment_calibration:
   description: Backfill judgment calibration data from historical runs
   allowed_use:
   - calibration_backfill
-mechanism_calibration:
-  script: scripts/archive/run_mechanism_calibration.py
-  status: active
-  owner: Learning Hub
-  description: Run mechanism calibration gate (weekly)
-  allowed_use:
-  - mechanism_calibration
-suggest_paper_updates:
-  script: scripts/archive/suggest_paper_updates.py
-  status: active
-  owner: CaseLab
-  description: Suggest paper world model updates based on CaseLab signals
-  allowed_use:
-  - paper_update_suggestion
-promote_paper_inbox:
-  script: scripts/archive/promote_paper_inbox.py
-  status: active
-  owner: CaseLab
-  description: Promote approved paper inbox items to world model
-  allowed_use:
-  - paper_promotion
 change_analysis:
   script: scripts/commands/weekly/build_change_analysis.py
   status: active
@@ -1056,13 +814,6 @@ change_analysis:
   description: Build change analysis comparing current vs previous run
   allowed_use:
   - change_analysis
-build_policy_from_paper:
-  script: caselab_runtime/policies/build_policy_from_paper.py
-  status: active
-  owner: CaseLab
-  description: Build agent policy from paper world model
-  allowed_use:
-  - policy_generation
 check_governance_freeze:
   script: scripts/check_governance_freeze.py
   status: active
@@ -1070,12 +821,6 @@ check_governance_freeze:
   description: Machine-checkable governance freeze enforcement
   allowed_use:
   - governance_freeze_check
-lint_paper_frontmatter:
-  script: scripts/lint_paper_frontmatter.py
-  status: archived
-  owner: CaseLab
-  description: Moved to archive 2026-06-20
-  allowed_use: []
 paper_freshness:
   script: scripts/paper_freshness.py
   status: active
@@ -1084,36 +829,6 @@ paper_freshness:
   allowed_use:
   - freshness_check
   - main_chain_import
-refresh_etf_from_harvester:
-  script: scripts/refresh_etf_from_harvester.py
-  status: archived
-  owner: Harvester
-  description: Moved to archive 2026-06-20
-  allowed_use: []
-submit_experiment:
-  script: scripts/submit_experiment.py
-  status: archived
-  owner: Governance
-  description: Moved to archive 2026-06-20
-  allowed_use: []
-check_pipeline_watchdog:
-  script: scripts/check_pipeline_watchdog.py
-  status: archived
-  owner: Engineering
-  description: Moved to archive 2026-06-20
-  allowed_use: []
-build_context_review_queue:
-  script: scripts/build_context_review_queue.py
-  status: archived
-  owner: CaseLab
-  description: Moved to archive 2026-06-20
-  allowed_use: []
-promote_context_reviews:
-  script: scripts/promote_context_reviews.py
-  status: archived
-  owner: CaseLab
-  description: Moved to archive 2026-06-20
-  allowed_use: []
 build_learning_hub_feedback:
   script: scripts/commands/weekly/build_learning_hub_feedback.py
   status: active
@@ -1121,12 +836,6 @@ build_learning_hub_feedback:
   description: Summarize claim ladder and CaseLab review results for Learning Hub
   allowed_use:
   - learning_hub_feedback
-evaluate_proxy_lifecycle:
-  script: scripts/evaluate_proxy_lifecycle.py
-  status: archived
-  owner: ML Signals
-  description: Moved to archive 2026-06-20
-  allowed_use: []
 _authority_graph:
   script: scripts/_authority_graph.py
   status: active
@@ -1175,37 +884,6 @@ _notify:
   allowed_use:
   - shared_utility
   - runtime_notification
-_paper_paths:
-  script: scripts/_paper_paths.py
-  status: archived
-  owner: CaseLab
-  description: Deleted 2026-06-20 — dead file, no importers
-  allowed_use:
-  - shared_utility
-_replay_registry:
-  script: scripts/_replay_registry.py
-  status: active
-  owner: system
-  description: Data definitions for structural replay — type aliases, stress events, state variables, proxy registry
-  allowed_use:
-  - shared_utility
-  - data_definition
-_replay_transforms:
-  script: scripts/_replay_transforms.py
-  status: active
-  owner: system
-  description: Pure transform functions for proxy computation — z-score, spread, butterfly, activation scores
-  allowed_use:
-  - shared_utility
-  - transform_computation
-_proxy_aggregation:
-  script: scripts/_proxy_aggregation.py
-  status: active
-  owner: system
-  description: Coupled iterative proxy aggregation for M/D/K/X channels — ODE drift coupling
-  allowed_use:
-  - shared_utility
-  - proxy_aggregation
 build_feedback_sample_pool:
   script: scripts/commands/weekly/build_feedback_sample_pool.py
   status: active
@@ -1214,14 +892,6 @@ build_feedback_sample_pool:
   allowed_use:
   - feedback_sampling
   - calibration
-run_operator_detections:
-  script: scripts/archive/run_operator_detections.py
-  status: active
-  owner: Deformation Framework
-  description: Run mechanism operator detectors (research-only)
-  allowed_use:
-  - operator_detection
-  - research_overlay
 validate_proxy_observation_catalog:
   script: scripts/archive/validate_proxy_observation_catalog.py
   status: active
@@ -1230,28 +900,6 @@ validate_proxy_observation_catalog:
   allowed_use:
   - proxy_validation
   - data_quality
-build_event_replay_factory:
-  script: scripts/archive/build_event_replay_factory.py
-  status: active
-  owner: Deformation Framework
-  description: Historical event-window operator replay factory
-  allowed_use:
-  - event_replay
-  - operator_calibration
-build_overlay_shadow_report:
-  script: scripts/archive/build_overlay_shadow_report.py
-  status: active
-  owner: Strategy Lab
-  description: Base strategy vs System overlay shadow metrics
-  allowed_use:
-  - shadow_trading
-  - overlay_evaluation
-build_incentive_review:
-  script: scripts/build_incentive_review.py
-  status: archived
-  owner: Governance
-  description: Moved to archive 2026-06-20
-  allowed_use: []
 check_output_freshness:
   script: scripts/check_output_freshness.py
   status: active
@@ -1267,42 +915,6 @@ evaluate_feedback_samples:
   allowed_use:
   - feedback_calibration
   - learning_hub_ingest
-feedback_daily_cron:
-  script: scripts/feedback_daily_cron.py
-  status: archived
-  owner: Learning Hub
-  description: Moved to archive 2026-06-20
-  allowed_use: []
-ingest_feedback_to_learning_hub:
-  script: scripts/ingest_feedback_to_learning_hub.py
-  status: archived
-  owner: Learning Hub
-  description: Moved to archive 2026-06-20
-  allowed_use: []
-ingest_real_judgments:
-  script: scripts/ingest_real_judgments.py
-  status: archived
-  owner: Learning Hub
-  description: Moved to archive 2026-06-20
-  allowed_use: []
-review_feedback_samples:
-  script: scripts/review_feedback_samples.py
-  status: archived
-  owner: Learning Hub
-  description: Moved to archive 2026-06-20
-  allowed_use: []
-run_feedback_replay_batch:
-  script: scripts/run_feedback_replay_batch.py
-  status: archived
-  owner: Learning Hub
-  description: Moved to archive 2026-06-20
-  allowed_use: []
-run_feedback_replay_v2:
-  script: scripts/run_feedback_replay_v2.py
-  status: archived
-  owner: Learning Hub
-  description: Moved to archive 2026-06-20
-  allowed_use: []
 verify_experiment_core_judgment:
   script: scripts/verify_experiment_core_judgment.py
   status: active
@@ -1310,26 +922,14 @@ verify_experiment_core_judgment:
   description: Verify experimental outputs do not leak unclassified into core judgment
   allowed_use:
   - experiment_core_boundary_check
-verify_agent_work_protocol:
-  script: scripts/verify_agent_work_protocol.py
-  status: archived
-  owner: Governance
-  description: Moved to archive 2026-06-20
-  allowed_use: []
 refresh_cross_asset_panel:
   script: scripts/refresh_cross_asset_panel.py
   status: active
   owner: Harvester
-  description: Mirror the accepted Harvester cross-asset release and expose its provider outcome; acquisition belongs to harvester daily-release
+  description: Mirror the accepted Harvester cross-asset release and expose its provider outcome; acquisition
+    belongs to harvester daily-release
   allowed_use:
   - data_refresh
-re_evaluate_outcomes:
-  script: scripts/archive/re_evaluate_outcomes.py
-  status: active
-  owner: Learning Hub
-  description: Re-evaluate past judgment outcomes with updated market data
-  allowed_use:
-  - calibration_repair
 judgment_accuracy_report:
   script: scripts/archive/judgment_accuracy_report.py
   status: active
@@ -1337,27 +937,6 @@ judgment_accuracy_report:
   description: Aggregate judgment accuracy statistics from evaluation log
   allowed_use:
   - calibration_report
-asof_integrity_checker:
-  script: scripts/commands/weekly/asof_integrity_checker.py
-  status: active
-  owner: Framework
-  description: Check as-of date integrity in calibration outputs
-  allowed_use:
-  - data_integrity
-baseline_comparison:
-  script: scripts/commands/weekly/baseline_comparison.py
-  status: active
-  owner: Framework
-  description: Compare system judgment against naive baselines
-  allowed_use:
-  - baseline_validation
-threshold_review_bridge:
-  script: scripts/commands/weekly/threshold_review_bridge.py
-  status: active
-  owner: Framework
-  description: Bridge threshold review candidates from claim evaluation to actionable reports
-  allowed_use:
-  - threshold_review
 build_governance_drag_report:
   script: scripts/build_governance_drag_report.py
   status: active
@@ -1390,29 +969,13 @@ backward_pass:
   forbidden_use:
   - authority_granting
   - canonical_decision_generation
-build_paper_figures:
-  script: scripts/build_paper_figures.py
-  status: experimental
-  owner: Research
-  description: Render preregistered research figures without promotion authority
-  allowed_use:
-  - research_figure_generation
-run_e3_three_replication:
-  script: scripts/run_e3_three_replication.py
-  status: experimental
-  owner: Research
-  description: Execute the preregistered three-replication E3 protocol
-  allowed_use:
-  - preregistered_replication
 generate_dependency_lock:
   script: scripts/commands/ci/generate_dependency_lock.py
   status: deprecated
   owner: Governance
-  description: >-
-    Historical compatibility-lock audit only. The workspace authority is
-    uv.lock; this entrypoint never replaces the uv resolver. --write is
-    allowed only for explicit migration/reference maintenance of the legacy
-    requirements.lock.txt.
+  description: Historical compatibility-lock audit only. The workspace authority is uv.lock; this entrypoint
+    never replaces the uv resolver. --write is allowed only for explicit migration/reference maintenance
+    of the legacy requirements.lock.txt.
   allowed_use:
   - historical_dependency_lock_audit
   forbidden_use:
@@ -1422,7 +985,8 @@ run_operator_tests:
   script: scripts/run_operator_tests.py
   status: governance_active
   owner: Governance
-  description: Run the stateful operator suite inside a temporary isolated workspace with source Data/Output fingerprint verification
+  description: Run the stateful operator suite inside a temporary isolated workspace with source Data/Output
+    fingerprint verification
   allowed_use:
   - operator_test_isolation
   - hermetic_operator_validation
@@ -1432,27 +996,25 @@ check_main_ci_status:
   script: scripts/commands/ci/check_main_ci_status.py
   status: governance_active
   owner: Governance
-  description: >-
-    Notify when the default branch's CI is red. Branch protection is
-    unavailable on this repo (private, free plan), so nothing server-side
-    keeps a red commit off main; read-only GitHub Actions query via gh.
+  description: Notify when the default branch's CI is red. Branch protection is unavailable on this repo
+    (private, free plan), so nothing server-side keeps a red commit off main; read-only GitHub Actions
+    query via gh.
   allowed_use:
   - default_branch_ci_visibility
 check_pace_routing:
   script: scripts/commands/ci/check_pace_routing.py
   status: governance_active
   owner: Governance
-  description: >-
-    Enforce PACE routing declarations for staged changes. An active epoch
-    decision may cover later in-scope L3 commits so they do not each need
-    a new routing-decision file.
+  description: Enforce PACE routing declarations for staged changes. An active epoch decision may cover
+    later in-scope L3 commits so they do not each need a new routing-decision file.
   allowed_use:
   - commit_routing_validation
 validate_current_schemas:
   script: scripts/commands/ci/validate_current_schemas.py
   status: governance_active
   owner: Governance
-  description: Validate Output/current against schema contracts with clean-checkout and require-artifacts modes
+  description: Validate Output/current against schema contracts with clean-checkout and require-artifacts
+    modes
   allowed_use:
   - ci_schema_check
   - scheduled_depth_check
@@ -1478,19 +1040,6 @@ verify_merge:
   description: Run merge-readiness verification
   allowed_use:
   - merge_verification
-daily_routing_decision:
-  script: scripts/archive/daily_routing_decision.py
-  status: archived
-  owner: Learning Hub
-  description: Historical routing decision command; implementation removed
-  allowed_use: []
-strategy_lab_run_backtest:
-  script: scripts/strategy_lab/run_backtest.py
-  status: shadow_active
-  owner: Strategy Lab
-  description: Registered Strategy Lab shadow backtest entrypoint
-  allowed_use:
-  - shadow_research
 build_release_evidence:
   script: scripts/build_release_evidence.py
   status: governance_active
@@ -1523,14 +1072,6 @@ check_daily_run_heartbeat:
   - dead_man_switch
   forbidden_use:
   - run_pipeline
-audit_launchd_reconciliation:
-  script: scripts/audit_launchd_reconciliation.py
-  status: governance_active
-  owner: Governance
-  description: Read-only reconciliation of the six scheduled records and the dead-man monitor
-  allowed_use:
-  - launchd_reconciliation
-  - schedule_boundary_audit
 test_sentry_event:
   script: scripts/test_sentry_event.py
   status: tool_active
@@ -1538,15 +1079,6 @@ test_sentry_event:
   description: Deliberate sanitized Sentry connectivity test; never part of daily execution
   allowed_use:
   - observability_connectivity_test
-  forbidden_use:
-  - daily_pipeline
-test_notification_sink:
-  script: scripts/test_notification_sink.py
-  status: tool_active
-  owner: Runtime
-  description: Deliberate primary notification connectivity test; never part of daily execution
-  allowed_use:
-  - notification_connectivity_test
   forbidden_use:
   - daily_pipeline
 run_with_runtime_secrets:
@@ -1589,13 +1121,6 @@ migrate_feedback_eligibility:
   allowed_use:
   - feedback_lifecycle_migration_review
   - feedback_lifecycle_migration_apply_after_approval
-migrate_caselab_embeddings_to_lancedb:
-  script: scripts/migrate_caselab_embeddings_to_lancedb.py
-  status: blocked
-  owner: Workbench
-  description: One-shot manual migration of legacy CaseLab embeddings to LanceDB
-  allowed_use:
-  - explicit_manual_migration
 migrate_output_to_generations:
   script: scripts/migrate_output_to_generations.py
   status: blocked

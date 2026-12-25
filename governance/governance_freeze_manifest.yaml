@@ -3,18 +3,17 @@ updated_at: '2026-09-26'
 freeze_commit: 06e91e906d0f8ce6562240b27db556366edb3e2b
 freeze_date: '2026-06-17'
 review_after: '2026-12-26'
-purpose: 'Machine-checkable governance freeze baseline. Root-level admission is
-  shape_inventory plus consumers. baseline_root_files and approved_additions are
-  historical ledger. Generated overlays and historical snapshots are exempt.
-  Authority-lock hashes cover constitution, authority_registry, output_routing_policy,
+purpose: 'Machine-checkable governance freeze baseline. Root-level admission is shape_inventory plus consumers.
+  baseline_root_files and approved_additions are historical ledger. Generated overlays and historical
+  snapshots are exempt. Authority-lock hashes cover constitution, authority_registry, output_routing_policy,
   and incentive_policy.
 
   '
 approved_additions_budget:
   max_files: 22
   enforcement: advisory
-  reason: Historical ledger inventory only. Admission is shape classification
-    plus consumers; this count is not a freeze gate.
+  reason: Historical ledger inventory only. Admission is shape classification plus consumers; this count
+    is not a freeze gate.
 blocking_hash_files:
 - authority_registry.yaml
 - incentive_policy.yaml
@@ -45,7 +44,6 @@ baseline_root_files:
 - operator_registry.yaml
 - output_routing_policy.yaml
 - pipeline_test_baseline.yaml
-- proxy_quality_rules.yaml
 - redundancy_budget.yaml
 - repo_layout_map.md
 - run_mode_registry.yaml
@@ -60,11 +58,11 @@ baseline_hashes:
   canonical_proxy_spec.yaml: d8b9e84466b2dd2e
   capability_registry.schema.json: 27a6da6088423b3d
   capability_registry.yaml: 82a6a1f7665dd814
-  daily_pipeline_registry.yaml: fa3d9b7385ce54c2
+  daily_pipeline_registry.yaml: 27ffab11a3206795
   data_request_registry.yaml: 4a022aa7d9a526c8
   data_retention_policy.yaml: 436fb4becb9b8f4e
   deferred_work_register.yaml: baa2e255b97ef48f
-  entrypoint_registry.yaml: e3cd923ac9fc9e73
+  entrypoint_registry.yaml: c61a0cd33832da38
   experimental_submission_registry.yaml: e362f89e927c1957
   framework_output.schema.json: eb2fd3e2abf0f85a
   git_workspace_policy.md: 9b3db7b686bfa029
@@ -73,7 +71,6 @@ baseline_hashes:
   operator_registry.yaml: 849ebdd0f40d823e
   output_routing_policy.yaml: 70b22fbacb9a880a
   pipeline_test_baseline.yaml: d476abebd64035a6
-  proxy_quality_rules.yaml: 9398c8068f839cbf
   redundancy_budget.yaml: d5c99238057b7852
   repo_layout_map.md: d3000c9c6ef69077
   run_mode_registry.yaml: 632a01d0e19496fe
@@ -84,12 +81,12 @@ baseline_hashes:
 baseline_revision_history:
 - approved_at: '2026-09-26'
   approval: user_requested_structural_cleanup_land
-  reason: >
-    Renew freeze review_after after cleanup steps 2–6 land, classify new
-    step/layout contracts in shape_inventory, refresh hashes for
-    architecture_reality_decisions and daily_pipeline_registry after the
-    registry-authoring and layout retarget edits, and admit Output/logs as
-    a governed root entry used by launchd/runtime sinks.
+  reason: 'Renew freeze review_after after cleanup steps 2–6 land, classify new step/layout contracts
+    in shape_inventory, refresh hashes for architecture_reality_decisions and daily_pipeline_registry
+    after the registry-authoring and layout retarget edits, and admit Output/logs as a governed root entry
+    used by launchd/runtime sinks.
+
+    '
   files:
   - architecture_reality_decisions.md
   - daily_pipeline_registry.yaml
@@ -98,11 +95,11 @@ baseline_revision_history:
   - output_routing_policy.yaml
 - approved_at: '2026-09-09'
   approval: user_requested_output_state_and_legacy_layout
-  reason: >
-    Retarget live Output surfaces under state/ and archive/legacy_2026H1,
-    keep compatibility root symlinks, and make Output/live a relative
-    generations pointer. Refresh hashes for the path-identity files in
-    this layout change plus already-dirty retention/entrypoint maps.
+  reason: 'Retarget live Output surfaces under state/ and archive/legacy_2026H1, keep compatibility root
+    symlinks, and make Output/live a relative generations pointer. Refresh hashes for the path-identity
+    files in this layout change plus already-dirty retention/entrypoint maps.
+
+    '
   files:
   - daily_pipeline_registry.yaml
   - data_retention_policy.yaml
@@ -115,10 +112,10 @@ baseline_revision_history:
   - system_constitution.yaml
 - approved_at: '2026-09-05'
   approval: user_requested_deformation_v1_archive_directory_rename
-  reason: >
-    Point live governance maps at packages/framework_v1_archive after the
-    git-mv identity rename. Evidence stays in-repo; the tree is no longer a
-    live package path.
+  reason: 'Point live governance maps at packages/framework_v1_archive after the git-mv identity rename.
+    Evidence stays in-repo; the tree is no longer a live package path.
+
+    '
   files:
   - authority_registry.yaml
   - daily_pipeline_registry.yaml
@@ -128,24 +125,26 @@ baseline_revision_history:
   - repo_layout_map.md
 - approved_at: '2026-08-24'
   approval: user_requested_freeze_attention_admission
-  reason: Admission is shape_inventory; file-count additions budget is advisory;
-    operational registries leave the hash-blocking set.
+  reason: Admission is shape_inventory; file-count additions budget is advisory; operational registries
+    leave the hash-blocking set.
   files:
   - governance_freeze_manifest.yaml
 - approved_at: '2026-08-24'
   approval: user_requested_pipeline_boundary_repairs
-  reason: Record the explicit pipeline dependency seam and the single-writer/data-boundary repairs committed with the governed daily runtime.
+  reason: Record the explicit pipeline dependency seam and the single-writer/data-boundary repairs committed
+    with the governed daily runtime.
   files:
   - daily_pipeline_registry.yaml
 - approved_at: '2026-08-23'
   approval: user_requested_telegram_observability
-  reason: Consolidated the notification connectivity test entrypoint to preserve the existing root-script budget while Telegram became the preferred runtime sink.
+  reason: Consolidated the notification connectivity test entrypoint to preserve the existing root-script
+    budget while Telegram became the preferred runtime sink.
   files:
   - entrypoint_registry.yaml
 - approved_at: '2026-07-31'
   approval: user_requested_governance_closure
-  reason: 'Reconcile accumulated approved governance changes, then make critical authority
-    files and all missing baseline files blocking going forward.
+  reason: 'Reconcile accumulated approved governance changes, then make critical authority files and all
+    missing baseline files blocking going forward.
 
     '
   files:
@@ -161,7 +160,6 @@ baseline_revision_history:
   - incentive_policy.yaml
   - opencode_supervisor_policy.yaml
   - output_routing_policy.yaml
-  - proxy_quality_rules.yaml
   - redundancy_budget.yaml
   - repo_layout_map.md
   - semantic_registry.json
@@ -194,13 +192,11 @@ approved_additions:
 - file: claim_ladder_policy.yaml
   approved_at: '2026-06-18'
   commit: agent-quality-hardening
-  reason: Claim ladder lifecycle policy for judgment feedback; approved under freeze
-    budget
+  reason: Claim ladder lifecycle policy for judgment feedback; approved under freeze budget
 - file: feedback_sampling_policy.yaml
   approved_at: '2026-06-18'
   commit: agent-quality-hardening
-  reason: Feedback sample policy for sparse replay validation; approved under freeze
-    budget
+  reason: Feedback sample policy for sparse replay validation; approved under freeze budget
 - file: ml_validation_policy.yaml
   approved_at: '2026-06-20'
   commit: pipeline-slim-cut
@@ -218,50 +214,35 @@ approved_additions:
   approved_at: '2026-06-30'
   commit: paper-support-trade-grade
   reason: Governance-approved Paper cases for trade_decision approved_support
-- file: agent_routing_authority.yaml
-  approved_at: '2026-06-30'
-  commit: wave-4-workbench-ux
-  reason: Tiered execution authority for routing.execute_pipeline_step
 - file: proxy_observation_catalog.yaml
   approved_at: '2026-07-02'
   commit: capability-layers-1-5
   reason: Layer-1 proxy acceptance catalog (observes/fails_when/independence/replay_case)
-- file: event_replay_windows.yaml
-  approved_at: '2026-07-02'
-  commit: capability-layers-1-5
-  reason: Layer-3 historical event windows for operator replay factory
 - file: open_threads.yaml
   approved_at: '2026-07-12'
   commit: wb-d-next-actions
-  reason: 'WB-D: single allowed new governance file - live work-queue for real next-steps
-    surfaced in NEXT_ACTIONS.md (replaces ''watch hmm'' fallback). Not a rule file;
-    a work-queue consumed by build_next_actions.py.'
+  reason: 'WB-D: single allowed new governance file - live work-queue for real next-steps surfaced in
+    NEXT_ACTIONS.md (replaces ''watch hmm'' fallback). Not a rule file; a work-queue consumed by build_next_actions.py.'
 - file: runtime_status_contract.yaml
   approved_at: '2026-07-27'
   commit: hermetic-stateful-tests
-  reason: 'P0-2: single enum authority for framework_output.status and judgment.decision
-    (closes degraded_partial / ACTIVE_WATCH drift between producers, schemas, and
-    tests).'
-- file: external_route_inventory.yaml
-  approved_at: '2026-08-19'
-  commit: governance-unblock-2026-08-19
-  reason: 'P1-06: machine-readable inventory for public outbound route boundaries,
-    backed by strict DTO and SSRF negative tests.'
+  reason: 'P0-2: single enum authority for framework_output.status and judgment.decision (closes degraded_partial
+    / ACTIVE_WATCH drift between producers, schemas, and tests).'
 - file: restore_manifest.yaml
   approved_at: '2026-08-19'
   commit: governance-unblock-2026-08-19
-  reason: 'WS9: fail-closed restore readiness contract; metadata-only until an
-    off-device owner and clean-device drill are evidenced.'
+  reason: 'WS9: fail-closed restore readiness contract; metadata-only until an off-device owner and clean-device
+    drill are evidenced.'
 - file: vulnerability_exception_ledger.yaml
   approved_at: '2026-08-19'
   commit: governance-unblock-2026-08-19
-  reason: 'Security evidence boundary: records assessment and exceptions without
-    claiming that a scan has run.'
+  reason: 'Security evidence boundary: records assessment and exceptions without claiming that a scan
+    has run.'
 - file: monitoring_coverage_debt_baseline.yaml
   approved_at: '2026-08-03'
   commit: daily-run-false-alarm-eradication
-  reason: 'P0-4: known required_coverage_gaps accepted as monitoring debt so --strict
-    fails only on new gaps / contracts / unresolved blind spots / ledger lag.'
+  reason: 'P0-4: known required_coverage_gaps accepted as monitoring debt so --strict fails only on new
+    gaps / contracts / unresolved blind spots / ledger lag.'
 - file: external_source_monitoring.yaml
   approved_at: '2026-08-23'
   commit: stage0-5-operational-completion
@@ -337,11 +318,6 @@ baseline_updates:
   old_hash: 4350319aa22c5c2a
   new_hash: 09b172ce00ba13d5
   reason: Recorded output routing for feedback and diagnostic artifacts
-- file: proxy_quality_rules.yaml
-  approved_at: '2026-06-18'
-  old_hash: ed3daee1d86713af
-  new_hash: 49c1aa73ca880944
-  reason: Added proxy lifecycle quality rules used by diagnostic reports
 - file: redundancy_budget.yaml
   approved_at: '2026-06-18'
   old_hash: 31b7bfeafe50ccbc
@@ -372,11 +348,6 @@ baseline_updates:
   old_hash: 54c060b9413d9c48
   new_hash: 120ada48eab24c83
   reason: Module authority registry updates
-- file: proxy_quality_rules.yaml
-  approved_at: '2026-06-19'
-  old_hash: 49c1aa73ca880944
-  new_hash: 09bf85c19edc4c85
-  reason: Proxy quality rules updates
 - file: redundancy_budget.yaml
   approved_at: '2026-06-19'
   old_hash: b877f6469704c8c6
@@ -436,8 +407,7 @@ baseline_updates:
   approved_at: '2026-06-20'
   old_hash: 431400ffbe2e3d94
   new_hash: 3fafebcfbab2100a
-  reason: Fixed walk_forward_validation stale reference (archived→active) + added
-    can_affect_core_judgment:false
+  reason: Fixed walk_forward_validation stale reference (archived→active) + added can_affect_core_judgment:false
 - file: output_routing_policy.yaml
   approved_at: '2026-06-20'
   old_hash: 09b172ce00ba13d5
@@ -447,26 +417,26 @@ baseline_updates:
   approved_at: '2026-06-20'
   old_hash: 96cffb751e9bfc27
   new_hash: d1e6d6466c139306
-  reason: 'Governance compression: removed test_count, test_location, last_verified,
-    next_audit_due (zero Python readers)'
+  reason: 'Governance compression: removed test_count, test_location, last_verified, next_audit_due (zero
+    Python readers)'
 - file: position_sizing_policy.yaml
   approved_at: '2026-06-20'
   old_hash: 38c986ec89459328
   new_hash: _deleted_
-  reason: 'Governance compression: deleted — code (trade_decision_layer.py, trade_risk_gate.py)
-    already implements same logic independently'
+  reason: 'Governance compression: deleted — code (trade_decision_layer.py, trade_risk_gate.py) already
+    implements same logic independently'
 - file: module_contract_registry.yaml
   approved_at: '2026-06-20'
   old_hash: 6a9e39415463fcca
   new_hash: _deleted_
-  reason: 'Governance compression: deleted — protocols/*.schema.json enforce output
-    structure; module import boundaries enforced by directory isolation'
+  reason: 'Governance compression: deleted — protocols/*.schema.json enforce output structure; module
+    import boundaries enforced by directory isolation'
 - file: decay_policy.yaml
   approved_at: '2026-06-20'
   old_hash: _none_
   new_hash: _deleted_
-  reason: 'Governance compression: deleted — zero Python readers, pure documentation,
-    governance freeze already prevents unbounded growth'
+  reason: 'Governance compression: deleted — zero Python readers, pure documentation, governance freeze
+    already prevents unbounded growth'
 - file: data_request_registry.yaml
   approved_at: '2026-06-30'
   old_hash: 0931a083d1de99ca
@@ -476,8 +446,7 @@ baseline_updates:
   approved_at: '2026-06-30'
   old_hash: d73bff276d99f078
   new_hash: d364708de5039033
-  reason: Harvester canonical path for cross_asset_daily_panel + workspace mirror
-    authority
+  reason: Harvester canonical path for cross_asset_daily_panel + workspace mirror authority
 - file: deferred_work_register.yaml
   approved_at: '2026-06-30'
   old_hash: fc26ef8b5a6d28cb
@@ -492,8 +461,7 @@ baseline_updates:
   approved_at: '2026-06-30'
   old_hash: 26e83a83ff3e38c0
   new_hash: da2346f09453072d
-  reason: cross_asset_confirmation fulfilled; claim_ceiling_lift via governance; K/X
-    in_progress
+  reason: cross_asset_confirmation fulfilled; claim_ceiling_lift via governance; K/X in_progress
 - file: capability_registry.yaml
   approved_at: '2026-06-30'
   old_hash: 3273727862cfb0f5
@@ -518,8 +486,7 @@ baseline_updates:
   approved_at: '2026-06-30'
   old_hash: 899f63c13c9d0166
   new_hash: b1af2446974129fe
-  reason: Main-chain callable + measurement_quality_report step; fix future_callable
-    specs
+  reason: Main-chain callable + measurement_quality_report step; fix future_callable specs
 - file: daily_run_sequence.yaml
   approved_at: '2026-06-30'
   old_hash: _unknown_
@@ -589,8 +556,7 @@ baseline_updates:
   approved_at: '2026-07-02'
   old_hash: 7ca79516bae9598c
   new_hash: fc31db21cc529a63
-  reason: Capability layers 1-5 research pipeline steps (operators, replay, overlay,
-    feedback)
+  reason: Capability layers 1-5 research pipeline steps (operators, replay, overlay, feedback)
 - file: daily_run_sequence.yaml
   approved_at: '2026-07-02'
   old_hash: a77f6460250594e8
@@ -680,20 +646,18 @@ baseline_updates:
   approved_at: '2026-07-07'
   old_hash: a970068f928a4821
   new_hash: 271f93d985606be1
-  reason: 'DuckDB snapshot store migration: status deferred -> in_progress; add migration_steps
-    + progress'
+  reason: 'DuckDB snapshot store migration: status deferred -> in_progress; add migration_steps + progress'
 - file: deferred_work_register.yaml
   approved_at: '2026-07-07'
   old_hash: 271f93d985606be1
   new_hash: d3c1f17971f07f2e
-  reason: 'DuckDB snapshot store migration: SEAL phase complete; move/seal steps +
-    progress log'
+  reason: 'DuckDB snapshot store migration: SEAL phase complete; move/seal steps + progress log'
 - file: capability_registry.yaml
   approved_at: '2026-07-07'
   old_hash: 9a5e0085e18f64a4
   new_hash: 77843d47b8a6f6fd
-  reason: Clear legacy_data_hub_and_bridge blocker; harvester_becomes_only_provider_owner
-    PARTIAL->COMPLETED (DuckDB SEAL)
+  reason: Clear legacy_data_hub_and_bridge blocker; harvester_becomes_only_provider_owner PARTIAL->COMPLETED
+    (DuckDB SEAL)
 - file: data_retention_policy.yaml
   approved_at: '2026-07-07'
   old_hash: ce516ccc7f87a904
@@ -723,83 +687,68 @@ baseline_updates:
   approved_at: '2026-07-31'
   old_hash: 14d45cbe7cc4eabc
   new_hash: f3a586a1690f758d
-  reason: refresh_cross_asset_panel on_demand -> daily. It is the declared owner_step
-    of the etf_panel content_freshness check (3 trading days, decision_critical);
-    commit 10acc44 added that check and set the step on_demand in the same change,
-    so the budget was unsatisfiable and the panel froze on 2026-07-20. Restores the
-    daily cadence already recorded in pipeline_schedule.md (2026-07-11). Operator-approved
+  reason: refresh_cross_asset_panel on_demand -> daily. It is the declared owner_step of the etf_panel
+    content_freshness check (3 trading days, decision_critical); commit 10acc44 added that check and set
+    the step on_demand in the same change, so the budget was unsatisfiable and the panel froze on 2026-07-20.
+    Restores the daily cadence already recorded in pipeline_schedule.md (2026-07-11). Operator-approved
     2026-07-31.
 - file: daily_pipeline_registry.yaml
   approved_at: '2026-07-31'
   old_hash: f3a586a1690f758d
   new_hash: ffdba9c41b149c58
-  reason: Declare Output/research/ as an external input. output_routing_audit (added
-    in 0e3b9c2) consumes it, but it is a routing destination declared in output_routing_policy.yaml
-    routes.research, not a pipeline product, so test_consumes_traceable_to_upstream
-    failed and merge-gate has been red on main since 3f022d2. Classified alongside
-    Output/runs/ and governance/.
+  reason: Declare Output/research/ as an external input. output_routing_audit (added in 0e3b9c2) consumes
+    it, but it is a routing destination declared in output_routing_policy.yaml routes.research, not a
+    pipeline product, so test_consumes_traceable_to_upstream failed and merge-gate has been red on main
+    since 3f022d2. Classified alongside Output/runs/ and governance/.
 - file: entrypoint_registry.yaml
   approved_at: '2026-07-31'
   old_hash: 754d701935f61519
   new_hash: a1f2f061b62cbbf5
-  reason: Register scripts/commands/ci/check_main_ci_status.py, which notifies when
-    the default branch's CI is red. Branch protection is unavailable on this repository
-    (private on a free plan; the API returns 403), so nothing server-side keeps a
-    red commit off main — merge-gate was red there for a day after 3f022d2. Read-only
-    gh query; placed under commands/ci beside check_pace_routing rather than at root,
+  reason: Register scripts/commands/ci/check_main_ci_status.py, which notifies when the default branch's
+    CI is red. Branch protection is unavailable on this repository (private on a free plan; the API returns
+    403), so nothing server-side keeps a red commit off main — merge-gate was red there for a day after
+    3f022d2. Read-only gh query; placed under commands/ci beside check_pace_routing rather than at root,
     so the root_scripts budget is untouched.
 - file: daily_pipeline_registry.yaml
   approved_at: '2026-08-01'
   old_hash: ffdba9c41b149c58
   new_hash: ef936cb5e6de5e81
-  reason: 'Register data_retention_audit (weekly, reporting only). The policy has
-    declared harvester_exports.keep_last_n_daily since 2026-06-17 but nothing evaluated
-    it, so Data/ reached 1038MB against a 300MB budget while the policy still recorded
-    current_size_mb: 205. The step never deletes; acting on findings stays an operator
+  reason: 'Register data_retention_audit (weekly, reporting only). The policy has declared harvester_exports.keep_last_n_daily
+    since 2026-06-17 but nothing evaluated it, so Data/ reached 1038MB against a 300MB budget while the
+    policy still recorded current_size_mb: 205. The step never deletes; acting on findings stays an operator
     decision because releases are finalized evidence.'
-- file: proxy_quality_rules.yaml
-  approved_at: '2026-08-01'
-  old_hash: 07de97481688210c
-  new_hash: 9398c8068f839cbf
-  reason: 'Comment-only: repoint the CONSUMERS section at tests/governance/test_proxy_quality_gate.py.
-    The referenced test_proxy_quality_scorer.py targeted a scorer archived in 7023b75
-    on 2026-06-18 and had been skipping silently since. No rule, criterion, threshold
-    or tier changed.'
 - file: entrypoint_registry.yaml
   approved_at: '2026-08-01'
   old_hash: a1f2f061b62cbbf5
   new_hash: 7624a54763831a62
-  reason: Register scripts/commands/ci/generate_dependency_lock.py. The lock was previously
-    a hand-written `pip freeze | grep` of eight names that missed omegaconf, mcp and
-    mypy — all declared in requirements-dev.txt — plus every transitive dependency.
-    Closes the dependency_locking deferred item (hard_deadline 2026-08-15) whose trigger
-    condition "when CI is set up" had already fired.
+  reason: Register scripts/commands/ci/generate_dependency_lock.py. The lock was previously a hand-written
+    `pip freeze | grep` of eight names that missed omegaconf, mcp and mypy — all declared in requirements-dev.txt
+    — plus every transitive dependency. Closes the dependency_locking deferred item (hard_deadline 2026-08-15)
+    whose trigger condition "when CI is set up" had already fired.
 - file: deferred_work_register.yaml
   approved_at: '2026-08-01'
   old_hash: f8de885dccaa8ba0
   new_hash: 1fde357f8e240193
-  reason: Record that dependency_locking's trigger condition ("when CI is set up")
-    had already fired, and that a single generated closure lock was delivered instead
-    of four per-module constraints files — the per-module split predates the packages/
-    consolidation, so those paths are now symlinks and would pin one shared interpreter
-    four times. The 30-day cross-environment evidence window remains open.
+  reason: Record that dependency_locking's trigger condition ("when CI is set up") had already fired,
+    and that a single generated closure lock was delivered instead of four per-module constraints files
+    — the per-module split predates the packages/ consolidation, so those paths are now symlinks and would
+    pin one shared interpreter four times. The 30-day cross-environment evidence window remains open.
 - file: daily_pipeline_registry.yaml
   approved_at: '2026-08-01'
   old_hash: ef936cb5e6de5e81
   new_hash: f653df283d9a43b0
-  reason: Correct etf_refresh's blocker text and record artifact_status. The text
-    said the root script "may recompute features only", implying feature recomputation
-    worked; scripts/k_features_from_etf.py was archived in 878bca4 and is not in scripts/archive/,
-    so update_k_features() returns False every run and the declared artifact has been
-    frozen since 2026-06-17. Documentation only — no schedule, authority or output
-    changed.
+  reason: Correct etf_refresh's blocker text and record artifact_status. The text said the root script
+    "may recompute features only", implying feature recomputation worked; scripts/k_features_from_etf.py
+    was archived in 878bca4 and is not in scripts/archive/, so update_k_features() returns False every
+    run and the declared artifact has been frozen since 2026-06-17. Documentation only — no schedule,
+    authority or output changed.
 - file: daily_pipeline_registry.yaml
   approved_at: '2026-08-10'
   old_hash: f653df283d9a43b0
   new_hash: 6ef4e5dfd4e5bb31
-  reason: Reorder system_index / current_status / work_brief / readme_first before
-    freshness_validator so the CURRENT closure chain is closed in-run; drop --strict
-    from monitoring_coverage_audit to match continue_with_warning.
+  reason: Reorder system_index / current_status / work_brief / readme_first before freshness_validator
+    so the CURRENT closure chain is closed in-run; drop --strict from monitoring_coverage_audit to match
+    continue_with_warning.
 - file: architecture_reality_decisions.md
   approved_at: '2026-08-19'
   old_hash: eb49fbd165f8cdc2
@@ -814,8 +763,8 @@ baseline_updates:
   approved_at: '2026-08-19'
   old_hash: eb778a88ab491147
   new_hash: 86733d68b6fa3d4b
-  reason: Register execution profiles, monitoring contracts, calendars, and current
-    package paths for the canonical scheduled runtime.
+  reason: Register execution profiles, monitoring contracts, calendars, and current package paths for
+    the canonical scheduled runtime.
 - file: deferred_work_register.yaml
   approved_at: '2026-08-19'
   old_hash: 1fde357f8e240193
@@ -845,8 +794,7 @@ baseline_updates:
   approved_at: '2026-08-19'
   old_hash: a0aa12f41ec3f33a
   new_hash: 632a01d0e19496fe
-  reason: Reconcile run-mode ownership with the canonical scheduled and work-cycle
-    paths.
+  reason: Reconcile run-mode ownership with the canonical scheduled and work-cycle paths.
 work_support_budget:
   max_files: 17
   source: governance/governance_tiers.yaml

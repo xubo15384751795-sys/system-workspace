@@ -1,7 +1,5 @@
 schema_version: daily_pipeline_registry.v3
 updated_at: '2026-09-06'
-# DERIVED compatibility view.  Runtime compilation uses governance/pipeline/;
-# this file is retained for legacy readers and parity inspection only.
 registry_view:
   view_kind: DERIVED
   runtime_input: false
@@ -10,94 +8,79 @@ registry_view:
   source_digest: 10abca243aa4f843f4e9d146a0aa89d0ed811f1f2c59dc803e0826f6103d9714
   semantic_digest: cf2af89804855100ebf2230fef5e0e70b7ec0e1b34a384b5d4097b829bdb34dd
   source_files:
-    - governance/pipeline/topology.yaml
-    - governance/pipeline/execution_profiles.yaml
-    - governance/pipeline/monitoring.yaml
-    - governance/pipeline/freshness.yaml
-    - governance/pipeline/ownership.yaml
-    - governance/pipeline/schedule_metadata.yaml
+  - governance/pipeline/topology.yaml
+  - governance/pipeline/execution_profiles.yaml
+  - governance/pipeline/monitoring.yaml
+  - governance/pipeline/freshness.yaml
+  - governance/pipeline/ownership.yaml
+  - governance/pipeline/schedule_metadata.yaml
 generated_views:
-  - governance/daily_run_sequence.yaml
-# Known external inputs — paths consumed by steps but not produced by any
-# prior step.  These are sourced from Harvester, CaseLab, or manual imports.
+- governance/daily_run_sequence.yaml
 external_inputs:
-  - external_providers
-  - Data/panels/cross_asset_daily_panel.parquet
-  - caselab_context/
-  - caselab_runtime/
-  - governance/operator_registry.yaml
-  - governance/
-  - scripts/
-  - "packages/framework_v1_archive/src/"
-  - Output/runs/
-  - Output/current/latest_run_id.txt
-  - Output/system_learning/latest/supervisor_check.json
-  - Output/system_learning/latest/output_routing_report.json
-  - Output/system_learning/runtime/
-  - .cursor/checkpoints/
-  - Paper/90_Admin/
-  - Output/system_learning/latest/threshold_review_candidates.json
-  - Output/state/strategy_lab/qlib_experiment/lightgbm_experiment.json
-  - Output/state/strategy_lab/backtest_result.json
-  # Routing destination declared in governance/output_routing_policy.yaml
-  # (routes.research). output_routing_audit scans it; no pipeline step
-  # produces it, so it is a root input like Output/runs/ above.
-  - Output/research/
-
-# Execution-mode projections are part of the same authority registry.  They
-# are compiled and validated with the daily graph; callers must not maintain
-# another producer list for refresh or work-cycle modes.
+- external_providers
+- Data/panels/cross_asset_daily_panel.parquet
+- caselab_context/
+- caselab_runtime/
+- governance/operator_registry.yaml
+- governance/
+- scripts/
+- packages/framework_v1_archive/src/
+- Output/runs/
+- Output/current/latest_run_id.txt
+- Output/system_learning/latest/supervisor_check.json
+- Output/system_learning/latest/output_routing_report.json
+- Output/system_learning/runtime/
+- .cursor/checkpoints/
+- Paper/90_Admin/
+- Output/system_learning/latest/threshold_review_candidates.json
+- Output/state/strategy_lab/qlib_experiment/lightgbm_experiment.json
+- Output/state/strategy_lab/backtest_result.json
+- Output/research/
 execution_profiles:
   refresh_current:
-    - neutral_pressure_measurement
-    - quality_validation
-    - measurement_quality_report
-    - judgment_layer
-    - judgment_promotion_gate
-    - trade_decision
-    - risk_gate
-    - record_trade_decision
-    - signal_card
-    - signal_consensus
-    - current_status
-    - system_index
-    - work_brief
-    - next_actions
-    - evidence_grade_report
-    - build_artifact_registry
-    - record_daily_run_event
-    - readme_first
-    - freshness_validator
+  - neutral_pressure_measurement
+  - quality_validation
+  - measurement_quality_report
+  - judgment_layer
+  - judgment_promotion_gate
+  - trade_decision
+  - risk_gate
+  - record_trade_decision
+  - signal_card
+  - signal_consensus
+  - current_status
+  - system_index
+  - work_brief
+  - next_actions
+  - evidence_grade_report
+  - build_artifact_registry
+  - record_daily_run_event
+  - readme_first
+  - freshness_validator
   work_cycle_quick_render:
-    - signal_card
-    - signal_consensus
-    - work_brief
-    - build_data_gaps
+  - signal_card
+  - signal_consensus
+  - work_brief
+  - build_data_gaps
   work_cycle_standard_core:
-    - quality_validation
-    - judgment_layer
-    - judgment_promotion_gate
-    - trade_decision
-    - risk_gate
-    - record_trade_decision
-    - market_feedback
-    - claim_evaluator
-    - claim_ladder_tracker
-    - learning_hub_feedback
-    - learning_summary
-    - system_index
-    - readme_first
-    - next_actions
+  - quality_validation
+  - judgment_layer
+  - judgment_promotion_gate
+  - trade_decision
+  - risk_gate
+  - record_trade_decision
+  - market_feedback
+  - claim_evaluator
+  - claim_ladder_tracker
+  - learning_hub_feedback
+  - learning_summary
+  - system_index
+  - readme_first
+  - next_actions
   work_cycle_always:
-    - change_analysis
-    - supervisor_check
-    - governance_status
-
-# Runtime execution policy is compiled together with the topology.  A
-# subprocess is an explicit boundary, not a historical default: every entry
-# below must name the allowed reason that justifies keeping a process boundary.
-# Internal tools with a canonical callable are migrated to ``mode: callable``;
-# this map covers only the residual isolation/archive/external boundaries.
+  - change_analysis
+  - supervisor_check
+  - governance_status
 execution_policy:
   default_timeout_seconds: 1800
   subprocess_justifications:
@@ -116,11 +99,6 @@ execution_policy:
     asof_integrity_check: archive_legacy_executable
     baseline_comparison: archive_legacy_executable
     threshold_review_bridge: archive_legacy_executable
-
-# Step defaults — individual steps override only when they differ.
-# NOTE: This block is documentation for human readers. The merge logic
-# lives in scripts/daily_run.py (or _daily_run_sequence.py) which reads
-# _defaults and applies them as fallback values for each step.
 _defaults:
   ttl_hours: 48
   failure_behavior: continue_with_warning
@@ -133,11 +111,6 @@ _defaults:
     mode: subprocess
     cwd_policy: workspace_root
     env_policy: inherited_minimal
-
-# Content-level clocks live beside the runtime registry so a path change cannot
-# update the producer without also updating the monitor.  freshness_validator
-# and artifact_monitoring_audit both compile this table; neither keeps a second
-# hand-written path list.
 content_freshness:
   etf_panel:
     path: Data/panels/cross_asset_daily_panel.parquet
@@ -167,11 +140,6 @@ content_freshness:
     max_trading_days_behind: 5
     owner_step: harvester
     decision_critical: true
-
-# Coverage contracts for durable inputs and compatibility pointers that are
-# not themselves produced by a scheduled registry step.  These are presence
-# and ownership contracts, not freshness PASS claims; the owning path still
-# has to satisfy its own content/authority checks.
 monitoring_contracts:
   current_run_pointer:
     path: Output/current/latest_run_id.txt
@@ -209,206 +177,194 @@ monitoring_contracts:
     owner: Learning Hub
     mode: version_controlled_input
     reason: improvement verification evidence policy
-
-# P0-4 wave 2: every monitoring blind spot must land in one class with an owner.
-# authoritative + decision_adjacent_shadow cannot remain uncovered.
-# First matching rule wins — keep specific prefixes above catch-alls.
 monitoring_classification:
   required_coverage_classes:
-    - authoritative
-    - decision_adjacent_shadow
+  - authoritative
+  - decision_adjacent_shadow
   classes:
-    - authoritative
-    - decision_adjacent_shadow
-    - research
-    - manual_on_demand
-    - archived_retire
+  - authoritative
+  - decision_adjacent_shadow
+  - research
+  - manual_on_demand
+  - archived_retire
   rules:
-    # These files are convenience views produced only by explicit Workbench
-    # tools.  Their presence under Output/current does not make them part of
-    # the authoritative daily readout.
-    - pattern: Output/current/artifact_navigator.*
-      class: manual_on_demand
-      owner: Workbench
-    - pattern: Output/current/benchmark_evidence_dashboard.*
-      class: manual_on_demand
-      owner: Workbench
-    # These are retained compatibility artifacts from producers that are no
-    # longer on the default refresh path.
-    - pattern: Output/current/latest_summary.md
-      class: archived_retire
-      owner: Workbench
-    - pattern: Output/current/model_run.json
-      class: manual_on_demand
-      owner: Workbench
-    - pattern: Output/current/operator_activations.json
-      class: archived_retire
-      owner: ML Signals
-    # Explicitly retired/reclassified historical surfaces.  Keep these
-    # specific rules before the broad current/quality/system-learning rules.
-    - pattern: Data/panels/benchmark_panel_5yr.parquet
-      class: archived_retire
-      owner: Data/Output
-    - pattern: Data/panels/cross_asset_daily_panel.csv.gz
-      class: archived_retire
-      owner: Workbench Signals
-    - pattern: Data/panels/cross_asset_features.parquet
-      class: archived_retire
-      owner: Workbench Signals
-    - pattern: Data/system_learning/ledgers/provenance_gap_ledger.jsonl
-      class: archived_retire
-      owner: Learning Hub
-    - pattern: Data/system_learning/structural_lab/codebase_metrics/history.parquet
-      class: archived_retire
-      owner: Learning Hub
-    - pattern: Output/quality/PIPELINE_TRIAGE_PLAN.md
-      class: archived_retire
-      owner: Data/Output
-    - pattern: Output/quality/PROJECT_REFACTOR_AUDIT.json
-      class: archived_retire
-      owner: Data/Output
-    - pattern: Output/quality/PROJECT_REFACTOR_AUDIT.md
-      class: archived_retire
-      owner: Data/Output
-    - pattern: Output/quality/ge_content_freshness.json
-      class: archived_retire
-      owner: Framework
-    - pattern: Output/quality/quality_content_freshness.json
-      class: decision_adjacent_shadow
-      owner: Framework
-    - pattern: Output/quality/governance_yield_report.json
-      class: archived_retire
-      owner: Governance
-    - pattern: Output/quality/governance_yield_report.md
-      class: archived_retire
-      owner: Governance
-    - pattern: Output/quality/freshness_report.md
-      class: decision_adjacent_shadow
-      owner: Workbench
-    - pattern: Output/system_learning/latest/proxy_quality_report.*
-      class: archived_retire
-      owner: ML Signals
-    - pattern: Output/system_learning/governance_audit/*
-      class: manual_on_demand
-      owner: Learning Hub
-    - pattern: Output/system_learning/research_posture/*
-      class: manual_on_demand
-      owner: Learning Hub
-    - pattern: Output/system_learning/latest/abandoned_work_report.md
-      class: archived_retire
-      owner: Learning Hub
-    - pattern: Output/system_learning/latest/experiment_core_judgment_audit.*
-      class: archived_retire
-      owner: Workbench
-    - pattern: Output/system_learning/latest/feedback_improvement_queue.md
-      class: archived_retire
-      owner: Learning Hub
-    - pattern: Output/system_learning/latest/governance_drag_report.json
-      class: manual_on_demand
-      owner: Governance
-    - pattern: Output/system_learning/latest/hypothesis_inflow.json
-      class: manual_on_demand
-      owner: Learning Hub
-    - pattern: Output/system_learning/latest/judgment_calibration_summary.json
-      class: archived_retire
-      owner: Learning Hub
-    - pattern: Output/system_learning/latest/module_activity_distribution.*
-      class: archived_retire
-      owner: Learning Hub
-    - pattern: Output/system_learning/latest/scripts.commands.weekly.architecture_reality_audit.*
-      class: archived_retire
-      owner: Learning Hub
-    - pattern: Output/system_learning/latest/scripts.commands.weekly.governance_status.*
-      class: archived_retire
-      owner: Learning Hub
-    - pattern: Output/system_learning/latest/trade_decision_calibration_summary.json
-      class: archived_retire
-      owner: Learning Hub
-    - pattern: Output/current/*
-      class: authoritative
-      owner: Workbench
-    - pattern: Data/harvester/exports/*
-      class: authoritative
-      owner: Harvester
-    - pattern: Data/panels/*
-      class: authoritative
-      owner: Harvester
-    - pattern: Data/features/*
-      class: decision_adjacent_shadow
-      owner: Workbench
-    - pattern: Output/k_measurement/*
-      class: decision_adjacent_shadow
-      owner: Workbench
-    - pattern: Output/x_measurement/*
-      class: decision_adjacent_shadow
-      owner: Workbench
-    - pattern: Output/judgment/*
-      class: decision_adjacent_shadow
-      owner: Workbench
-    - pattern: Output/quality/*
-      class: decision_adjacent_shadow
-      owner: Workbench
-    - pattern: Output/system_learning/*
-      class: decision_adjacent_shadow
-      owner: Learning Hub
-    - pattern: Data/system_learning/*
-      class: decision_adjacent_shadow
-      owner: Learning Hub
-    - pattern: Data/paper_world_model/*
-      class: decision_adjacent_shadow
-      owner: Harvester
-    - pattern: Output/runs/*
-      class: decision_adjacent_shadow
-      owner: Workbench
-    - pattern: Output/state/sandbox/*
-      class: research
-      owner: Workbench
-    - pattern: Output/research/*
-      class: research
-      owner: Workbench
-    - pattern: Output/state/validation/*
-      class: research
-      owner: ML Signals
-    - pattern: Output/state/strategy_lab/*
-      class: research
-      owner: ML Signals
-    - pattern: Output/state/benchmarks/*
-      class: research
-      owner: Workbench
-    - pattern: Output/state/caselab/*
-      class: research
-      owner: CaseLab
-    - pattern: Output/workbench/*
-      class: research
-      owner: Workbench
-    - pattern: Data/fixtures/*
-      class: research
-      owner: Workbench
-    - pattern: Output/archive/*
-      class: archived_retire
-      owner: Workbench
-    - pattern: Data/archive/*
-      class: archived_retire
-      owner: Harvester
-    - pattern: Data/structural_lab/*
-      class: archived_retire
-      owner: Framework
-    - pattern: Data/merged_data/*
-      class: archived_retire
-      owner: Harvester
-    - pattern: Output/deformation_runs/*
-      class: archived_retire
-      owner: Framework
-    - pattern: Output/reports/*
-      class: archived_retire
-      owner: ML Signals
-    - pattern: Output/*
-      class: research
-      owner: Workbench
-    - pattern: Data/*
-      class: manual_on_demand
-      owner: System
-
+  - pattern: Output/current/artifact_navigator.*
+    class: manual_on_demand
+    owner: Workbench
+  - pattern: Output/current/benchmark_evidence_dashboard.*
+    class: manual_on_demand
+    owner: Workbench
+  - pattern: Output/current/latest_summary.md
+    class: archived_retire
+    owner: Workbench
+  - pattern: Output/current/model_run.json
+    class: manual_on_demand
+    owner: Workbench
+  - pattern: Output/current/operator_activations.json
+    class: archived_retire
+    owner: ML Signals
+  - pattern: Data/panels/benchmark_panel_5yr.parquet
+    class: archived_retire
+    owner: Data/Output
+  - pattern: Data/panels/cross_asset_daily_panel.csv.gz
+    class: archived_retire
+    owner: Workbench Signals
+  - pattern: Data/panels/cross_asset_features.parquet
+    class: archived_retire
+    owner: Workbench Signals
+  - pattern: Data/system_learning/ledgers/provenance_gap_ledger.jsonl
+    class: archived_retire
+    owner: Learning Hub
+  - pattern: Data/system_learning/structural_lab/codebase_metrics/history.parquet
+    class: archived_retire
+    owner: Learning Hub
+  - pattern: Output/quality/PIPELINE_TRIAGE_PLAN.md
+    class: archived_retire
+    owner: Data/Output
+  - pattern: Output/quality/PROJECT_REFACTOR_AUDIT.json
+    class: archived_retire
+    owner: Data/Output
+  - pattern: Output/quality/PROJECT_REFACTOR_AUDIT.md
+    class: archived_retire
+    owner: Data/Output
+  - pattern: Output/quality/ge_content_freshness.json
+    class: archived_retire
+    owner: Framework
+  - pattern: Output/quality/quality_content_freshness.json
+    class: decision_adjacent_shadow
+    owner: Framework
+  - pattern: Output/quality/governance_yield_report.json
+    class: archived_retire
+    owner: Governance
+  - pattern: Output/quality/governance_yield_report.md
+    class: archived_retire
+    owner: Governance
+  - pattern: Output/quality/freshness_report.md
+    class: decision_adjacent_shadow
+    owner: Workbench
+  - pattern: Output/system_learning/latest/proxy_quality_report.*
+    class: archived_retire
+    owner: ML Signals
+  - pattern: Output/system_learning/governance_audit/*
+    class: manual_on_demand
+    owner: Learning Hub
+  - pattern: Output/system_learning/research_posture/*
+    class: manual_on_demand
+    owner: Learning Hub
+  - pattern: Output/system_learning/latest/abandoned_work_report.md
+    class: archived_retire
+    owner: Learning Hub
+  - pattern: Output/system_learning/latest/experiment_core_judgment_audit.*
+    class: archived_retire
+    owner: Workbench
+  - pattern: Output/system_learning/latest/feedback_improvement_queue.md
+    class: archived_retire
+    owner: Learning Hub
+  - pattern: Output/system_learning/latest/governance_drag_report.json
+    class: manual_on_demand
+    owner: Governance
+  - pattern: Output/system_learning/latest/hypothesis_inflow.json
+    class: manual_on_demand
+    owner: Learning Hub
+  - pattern: Output/system_learning/latest/judgment_calibration_summary.json
+    class: archived_retire
+    owner: Learning Hub
+  - pattern: Output/system_learning/latest/module_activity_distribution.*
+    class: archived_retire
+    owner: Learning Hub
+  - pattern: Output/system_learning/latest/scripts.commands.weekly.architecture_reality_audit.*
+    class: archived_retire
+    owner: Learning Hub
+  - pattern: Output/system_learning/latest/scripts.commands.weekly.governance_status.*
+    class: archived_retire
+    owner: Learning Hub
+  - pattern: Output/system_learning/latest/trade_decision_calibration_summary.json
+    class: archived_retire
+    owner: Learning Hub
+  - pattern: Output/current/*
+    class: authoritative
+    owner: Workbench
+  - pattern: Data/harvester/exports/*
+    class: authoritative
+    owner: Harvester
+  - pattern: Data/panels/*
+    class: authoritative
+    owner: Harvester
+  - pattern: Data/features/*
+    class: decision_adjacent_shadow
+    owner: Workbench
+  - pattern: Output/k_measurement/*
+    class: decision_adjacent_shadow
+    owner: Workbench
+  - pattern: Output/x_measurement/*
+    class: decision_adjacent_shadow
+    owner: Workbench
+  - pattern: Output/judgment/*
+    class: decision_adjacent_shadow
+    owner: Workbench
+  - pattern: Output/quality/*
+    class: decision_adjacent_shadow
+    owner: Workbench
+  - pattern: Output/system_learning/*
+    class: decision_adjacent_shadow
+    owner: Learning Hub
+  - pattern: Data/system_learning/*
+    class: decision_adjacent_shadow
+    owner: Learning Hub
+  - pattern: Data/paper_world_model/*
+    class: decision_adjacent_shadow
+    owner: Harvester
+  - pattern: Output/runs/*
+    class: decision_adjacent_shadow
+    owner: Workbench
+  - pattern: Output/state/sandbox/*
+    class: research
+    owner: Workbench
+  - pattern: Output/research/*
+    class: research
+    owner: Workbench
+  - pattern: Output/state/validation/*
+    class: research
+    owner: ML Signals
+  - pattern: Output/state/strategy_lab/*
+    class: research
+    owner: ML Signals
+  - pattern: Output/state/benchmarks/*
+    class: research
+    owner: Workbench
+  - pattern: Output/state/caselab/*
+    class: research
+    owner: CaseLab
+  - pattern: Output/workbench/*
+    class: research
+    owner: Workbench
+  - pattern: Data/fixtures/*
+    class: research
+    owner: Workbench
+  - pattern: Output/archive/*
+    class: archived_retire
+    owner: Workbench
+  - pattern: Data/archive/*
+    class: archived_retire
+    owner: Harvester
+  - pattern: Data/structural_lab/*
+    class: archived_retire
+    owner: Framework
+  - pattern: Data/merged_data/*
+    class: archived_retire
+    owner: Harvester
+  - pattern: Output/deformation_runs/*
+    class: archived_retire
+    owner: Framework
+  - pattern: Output/reports/*
+    class: archived_retire
+    owner: ML Signals
+  - pattern: Output/*
+    class: research
+    owner: Workbench
+  - pattern: Data/*
+    class: manual_on_demand
+    owner: System
 steps:
   harvester:
     order: 1
@@ -447,7 +403,7 @@ steps:
     status: active
     owner: Harvester
     depends_on:
-      - refresh_cross_asset_panel
+    - refresh_cross_asset_panel
     command: python scripts/refresh_etf_panel.py
     input: &id003
     - Data/panels/cross_asset_daily_panel.parquet
@@ -462,19 +418,12 @@ steps:
     allowed_to_affect_core_judgment: false
     core_judgment_dependency: false
     failure_behavior: research_only
-    # Both halves of this step are blocked, not just acquisition. The
-    # previous text said the script "may recompute features only", which
-    # implied feature recomputation worked; it does not. Corrected 2026-08-01.
-    blocker: >-
-      Two independent gaps. (1) ETF acquisition is not yet published as a
-      Harvester evidence release. (2) Feature recomputation cannot run:
-      scripts/k_features_from_etf.py was archived in 878bca4 as an
-      experimental/archive_candidate script and is not in scripts/archive/
-      either, so update_k_features() logs and returns False on every run.
-      The declared artifact Data/features/k_features_daily.csv is therefore
-      unmaintained — frozen at 2026-06-17 — and this step currently produces
-      nothing. Panel freshness is covered separately by
-      refresh_cross_asset_panel, which owns the etf_panel content check.
+    blocker: 'Two independent gaps. (1) ETF acquisition is not yet published as a Harvester evidence release.
+      (2) Feature recomputation cannot run: scripts/k_features_from_etf.py was archived in 878bca4 as
+      an experimental/archive_candidate script and is not in scripts/archive/ either, so update_k_features()
+      logs and returns False on every run. The declared artifact Data/features/k_features_daily.csv is
+      therefore unmaintained — frozen at 2026-06-17 — and this step currently produces nothing. Panel
+      freshness is covered separately by refresh_cross_asset_panel, which owns the etf_panel content check.'
     artifact_status: unmaintained_since_2026-06-17
     execution:
       mode: callable
@@ -491,45 +440,14 @@ steps:
       failure_behavior: research_only
       owner: Harvester
     skip_flag: skip_etf
-  paper_sync:
-    order: 3
-    status: active
-    owner: Harvester
-    command: python scripts/sync_paper_world_model.py
-    input: &id005
-    - Data/harvester/exports/latest/
-    produces: &id006
-    - Data/paper_world_model/
-    artifact_path: Data/paper_world_model/
-    ttl_hours: 72
-    requires_harvester_evidence: true
-    requires_provenance: true
-    allowed_to_affect_core_judgment: true
-    core_judgment_dependency: true
-    failure_behavior: lower_claim_ceiling
-    execution:
-      mode: callable
-      current_command: python scripts/sync_paper_world_model.py
-      future_callable: harvester.operators.sync_paper_world_model:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs: *id005
-      outputs: *id006
-      emits_run_event: true
-    authority:
-      affects_core_judgment: true
-      failure_behavior: lower_claim_ceiling
-      owner: Harvester
   horizon_events:
     order: 4
     status: archived
     owner: Harvester
-    archive_reason: "No data source — Horizon dormant since 2026-06-02"
-    # command: python scripts/horizon_event_adapter.py
-    input: &id007
+    archive_reason: No data source — Horizon dormant since 2026-06-02
+    input: &id005
     - Data/harvester/exports/latest/
-    produces: &id008
+    produces: &id006
     - Data/horizon_events/
     artifact_path: Data/horizon_events/
     ttl_hours: 48
@@ -545,8 +463,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id007
-      outputs: *id008
+      inputs: *id005
+      outputs: *id006
       emits_run_event: true
     authority:
       affects_core_judgment: true
@@ -557,11 +475,11 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/neutral_pressure_measurement.py
-    input: &neutral_pressure_inputs
+    input: &id007
     - Data/harvester/exports/latest/data/benchmark_panel.parquet
     consumes:
     - Data/harvester/exports/latest/data/benchmark_panel.parquet
-    produces: &neutral_pressure_outputs
+    produces: &id008
     - Output/current/neutral_pressure_snapshot.json
     - Output/current/framework_output.json
     artifact_path: Output/current/neutral_pressure_snapshot.json
@@ -579,72 +497,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *neutral_pressure_inputs
-      outputs: *neutral_pressure_outputs
-      emits_run_event: true
-    authority:
-      affects_core_judgment: true
-      failure_behavior: block_current_readout
-      owner: Workbench
-  structural_replay:
-    order: 6.1
-    status: archived
-    schedule: on_demand
-    owner: Deformation Framework
-    command: python scripts/structural_replay_v2.py
-    input: &id009
-    - Data/harvester/exports/latest/data/benchmark_panel.parquet
-    consumes:
-    - Data/harvester/exports/latest/data/benchmark_panel.parquet
-    produces: &id010
-    - Output/state/sandbox/structural_replay_v2/
-    artifact_path: Output/state/sandbox/structural_replay_v2/results.json
-    ttl_hours: 48
-    requires_harvester_evidence: true
-    requires_provenance: false
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: block_current_readout
-    execution:
-      mode: callable
-      current_command: python scripts/structural_replay_v2.py
-      future_callable: scripts.structural_replay_v2:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs: *id009
-      outputs: *id010
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: block_current_readout
-      owner: Deformation Framework
-  bridge:
-    order: 6.2
-    status: archived
-    schedule: on_demand
-    owner: Workbench
-    command: python scripts/bridge_replay_to_current.py
-    input: &id011
-    - Output/state/sandbox/structural_replay_v2/
-    consumes:
-    - Output/state/sandbox/structural_replay_v2/
-    produces: &id012
-    - Output/current/framework_output.json
-    artifact_path: Output/current/framework_output.json
-    ttl_hours: 48
-    allowed_to_affect_core_judgment: true
-    core_judgment_dependency: true
-    failure_behavior: block_current_readout
-    execution:
-      mode: subprocess
-      current_command: python scripts/bridge_replay_to_current.py
-      future_callable: scripts.bridge_replay_to_current:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs: *id011
-      outputs: *id012
+      inputs: *id007
+      outputs: *id008
       emits_run_event: true
     authority:
       affects_core_judgment: true
@@ -653,7 +507,7 @@ steps:
   run_operator_detections:
     order: 8
     status: archived
-    archive_reason: "Deformation v1 operator runtime retained as evidence only"
+    archive_reason: Deformation v1 operator runtime retained as evidence only
     owner: Deformation Framework
     command: python scripts/archive/run_operator_detections.py
     schedule: weekly
@@ -720,9 +574,9 @@ steps:
     status: active
     owner: Protocols
     command: python scripts/quality_field_validator.py
-    input: &id013
+    input: &id009
     - Output/current/framework_output.json
-    produces: &id014
+    produces: &id010
     - Output/current/quality_validation.json
     artifact_path: Output/current/quality_validation.json
     ttl_hours: 48
@@ -737,8 +591,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id013
-      outputs: *id014
+      inputs: *id009
+      outputs: *id010
       emits_run_event: true
     authority:
       affects_core_judgment: true
@@ -749,11 +603,11 @@ steps:
     status: experimental
     owner: ML Signals
     command: Workbench ml.regime_detector.detect_regime(...)
-    input: &id015
+    input: &id011
     - Data/harvester/exports/latest/data/benchmark_panel.parquet
     consumes:
     - Data/harvester/exports/latest/data/benchmark_panel.parquet
-    produces: &id016
+    produces: &id012
     - Output/state/ml_signals/
     artifact_path: Output/state/ml_signals/
     ttl_hours: 48
@@ -767,8 +621,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id015
-      outputs: *id016
+      inputs: *id011
+      outputs: *id012
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -808,9 +662,9 @@ steps:
     status: experimental
     owner: ML Signals
     command: python scripts/hmm_stability_audit.py
-    input: &id017
+    input: &id013
     - Output/state/ml_signals/
-    produces: &id018
+    produces: &id014
     - Output/state/hmm_stability/hmm_stability_audit.json
     - Output/state/hmm_stability/hmm_stability_audit.md
     artifact_path: Output/state/hmm_stability/hmm_stability_audit.json
@@ -825,87 +679,25 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id017
-      outputs: *id018
+      inputs: *id013
+      outputs: *id014
       emits_run_event: true
     authority:
       affects_core_judgment: false
       failure_behavior: continue_with_warning
       owner: ML Signals
     schedule: weekly
-  k_measurement_gate:
-    order: 13
-    status: experimental
-    schedule: on_demand
-    owner: ML Signals
-    description: Independent K proxy requalification diagnostics; inherited_theory_authority false
-    command: python scripts/k_measurement_gate.py
-    input: &id019
-    - Data/harvester/exports/latest/
-    artifact_path: Output/k_measurement/
-    ttl_hours: 48
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: research_only
-    execution:
-      mode: callable
-      current_command: python scripts/k_measurement_gate.py
-      future_callable: scripts.k_measurement_gate:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    produces: &id019p
-    - Output/k_measurement/k_measurement_gate.json
-    - Output/k_measurement/K_MEASUREMENT_GATE.md
-    contracts:
-      inputs: *id019
-      outputs: *id019p
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: research_only
-      owner: ML Signals
-  x_measurement_gate:
-    order: 14
-    status: experimental
-    schedule: on_demand
-    owner: ML Signals
-    description: Independent X proxy requalification diagnostics; inherited_theory_authority false
-    command: python scripts/x_measurement_gate.py
-    input: &id020
-    - Data/harvester/exports/latest/
-    artifact_path: Output/x_measurement/
-    ttl_hours: 48
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: research_only
-    produces: &id020p
-    - Output/x_measurement/x_measurement_gate.json
-    - Output/x_measurement/X_MEASUREMENT_GATE.md
-    execution:
-      mode: callable
-      current_command: python scripts/x_measurement_gate.py
-      future_callable: scripts.x_measurement_gate:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs: *id020
-      outputs: *id020p
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: research_only
-      owner: ML Signals
   measurement_quality_report:
     order: 15
     status: active
     owner: Workbench
     command: python scripts/commands/weekly/build_measurement_quality_report.py
     schedule: daily
-    input: &id020mq
+    input: &id015
     - Output/k_measurement/k_measurement_gate.json
     - Output/x_measurement/x_measurement_gate.json
     - Data/harvester/exports/latest/catalog.json
-    produces: &id020mqp
+    produces: &id016
     - Output/current/measurement_quality.json
     artifact_path: Output/current/measurement_quality.json
     ttl_hours: 48
@@ -923,51 +715,22 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id020mq
-      outputs: *id020mqp
+      inputs: *id015
+      outputs: *id016
       emits_run_event: true
     authority:
       affects_core_judgment: false
       failure_behavior: continue_with_warning
       owner: Workbench
-  caselab_signal:
-    order: 16
-    status: active
-    owner: CaseLab Context
-    command: python scripts/caselab_daily_signal.py --json
-    input: &id021
-    - caselab_context/
-    - caselab_runtime/
-    produces: &id022
-    - Output/state/caselab/
-    artifact_path: Output/state/caselab/
-    ttl_hours: 48
-    allowed_to_affect_core_judgment: true
-    core_judgment_dependency: false
-    failure_behavior: lower_claim_ceiling
-    execution:
-      mode: callable
-      current_command: python scripts/caselab_daily_signal.py --json
-      future_callable: workbench.caselab.caselab_daily_signal:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs: *id021
-      outputs: *id022
-      emits_run_event: true
-    authority:
-      affects_core_judgment: true
-      failure_behavior: lower_claim_ceiling
-      owner: CaseLab Context
   judgment_layer:
     order: 17
     status: active
     owner: Workbench
     command: python scripts/judgment_layer.py
-    input: &id023
+    input: &id017
     - Output/current/neutral_pressure_snapshot.json
     - Output/state/caselab/
-    produces: &id024
+    produces: &id018
     - Output/judgment/latest.json
     - Output/judgment/latest.md
     artifact_path: Output/judgment/latest.json
@@ -983,8 +746,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id023
-      outputs: *id024
+      inputs: *id017
+      outputs: *id018
       emits_run_event: true
     authority:
       affects_core_judgment: true
@@ -995,9 +758,9 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/commands/weekly/judgment_replay_audit.py
-    input: &id025
+    input: &id019
     - Output/judgment/latest.json
-    produces: &id_judgment_replay_audit_out
+    produces: &id020
     - Output/judgment/calibration_report.json
     - Output/judgment/calibration_report.md
     artifact_path: Output/judgment/calibration_report.json
@@ -1012,8 +775,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id025
-      outputs: *id_judgment_replay_audit_out
+      inputs: *id019
+      outputs: *id020
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1025,9 +788,9 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/judgment_promotion_gate.py
-    input: &id026
+    input: &id021
     - Output/judgment/latest.json
-    produces: &id027
+    produces: &id022
     - Output/judgment/promotion_gate.json
     - Output/judgment/promotion_gate.md
     artifact_path: Output/judgment/promotion_gate.json
@@ -1043,8 +806,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id026
-      outputs: *id027
+      inputs: *id021
+      outputs: *id022
       emits_run_event: true
     authority:
       affects_core_judgment: true
@@ -1054,11 +817,10 @@ steps:
     order: 13
     status: archived
     owner: ML Signals
-    archive_reason: "Misnamed — was historical quantile calculator, not GluonTS. No probabilistic model."
-    # command: python scripts/gluonts_probabilistic_context.py
-    input: &id028
+    archive_reason: Misnamed — was historical quantile calculator, not GluonTS. No probabilistic model.
+    input: &id023
     - Data/harvester/exports/latest/
-    produces: &id029
+    produces: &id024
     - Output/probabilistic_context/latest.json
     artifact_path: Output/probabilistic_context/latest.json
     ttl_hours: 48
@@ -1072,8 +834,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id028
-      outputs: *id029
+      inputs: *id023
+      outputs: *id024
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1084,10 +846,10 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/trade_decision_layer.py
-    input: &id030
+    input: &id025
     - Output/judgment/latest.json
     - Output/judgment/promotion_gate.json
-    produces: &id031
+    produces: &id026
     - Output/trade_decision/latest.json
     - Output/trade_decision/latest.md
     artifact_path: Output/trade_decision/latest.json
@@ -1104,8 +866,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id030
-      outputs: *id031
+      inputs: *id025
+      outputs: *id026
       emits_run_event: true
     authority:
       affects_core_judgment: true
@@ -1116,9 +878,9 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/trade_risk_gate.py
-    input: &id032
+    input: &id027
     - Output/trade_decision/latest.json
-    produces: &id032p
+    produces: &id028
     - Output/trade_decision/risk_gate.json
     - Output/trade_decision/risk_gate.md
     artifact_path: Output/trade_decision/risk_gate.json
@@ -1134,8 +896,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id032
-      outputs: *id032p
+      inputs: *id027
+      outputs: *id028
       emits_run_event: true
     authority:
       affects_core_judgment: true
@@ -1146,9 +908,9 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/record_trade_decision.py
-    input: &id033
+    input: &id029
     - Output/trade_decision/latest.json
-    produces: &id034
+    produces: &id030
     - Output/system_learning/decision_trace/
     - Output/trade_ledger/decisions.jsonl
     artifact_path: Output/system_learning/decision_trace/
@@ -1164,62 +926,26 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id033
-      outputs: *id034
+      inputs: *id029
+      outputs: *id030
       emits_run_event: true
     authority:
       affects_core_judgment: false
       failure_behavior: continue_with_warning
       owner: Learning Hub
-  paper_portfolio:
-    order: 22
-    status: active
-    owner: Strategy Lab
-    depends_on:
-      - neutral_pressure_measurement
-      - trade_decision
-    command: python scripts/strategy_lab/paper_portfolio.py
-    input: &id_paper_port_in
-    - Output/trade_decision/latest.json
-    - Data/panels/cross_asset_daily_panel.parquet
-    - Output/current/neutral_pressure_snapshot.json
-    produces: &id_paper_port_out
-    - Output/position/paper_portfolio.json
-    - Output/position/paper_portfolio_nav.jsonl
-    - Output/position/paper_portfolio_latest.md
-    artifact_path: Output/position/paper_portfolio.json
-    ttl_hours: 48
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: decision_adjacent_block
-    execution:
-      mode: callable
-      current_command: python scripts/strategy_lab/paper_portfolio.py
-      future_callable: strategy_lab.paper_portfolio:main
-      native_adjacent_boundary: shadow_pilot
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs: *id_paper_port_in
-      outputs: *id_paper_port_out
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: decision_adjacent_block
-      owner: Strategy Lab
   trade_decision_replay:
     order: 32
     status: active
     owner: Learning Hub
     depends_on:
-      - harvester
-      - record_trade_decision
+    - harvester
+    - record_trade_decision
     command: python scripts/commands/weekly/trade_decision_replay.py
-    input: &id_trade_replay_in
+    input: &id031
     - Output/trade_ledger/decisions.jsonl
     - Data/panels/cross_asset_daily_panel.parquet
     - Data/harvester/exports/latest/data/benchmark_panel.parquet
-    produces: &id_trade_replay_out
+    produces: &id032
     - Output/trade_ledger/calibration_report.json
     - Output/trade_ledger/calibration_report.md
     - Output/system_learning/latest/backward_pass.json
@@ -1236,8 +962,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id_trade_replay_in
-      outputs: *id_trade_replay_out
+      inputs: *id031
+      outputs: *id032
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1249,9 +975,9 @@ steps:
     status: experimental
     owner: Learning Hub
     command: python scripts/market_feedback.py
-    input: &id035
+    input: &id033
     - Output/trade_decision/
-    produces: &id036
+    produces: &id034
     - Output/state/market_feedback/
     artifact_path: Output/state/market_feedback/
     ttl_hours: 168
@@ -1265,8 +991,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id035
-      outputs: *id036
+      inputs: *id033
+      outputs: *id034
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1314,7 +1040,7 @@ steps:
   signal_monitor:
     order: 26
     status: archived
-    archive_reason: "Reads archived Deformation v1 signal history"
+    archive_reason: Reads archived Deformation v1 signal history
     owner: Deformation Framework
     command: python scripts/archive/signal_monitor.py --json
     input:
@@ -1345,10 +1071,10 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/claim_evaluator.py
-    input: &id_claim_eval_in
+    input: &id035
     - Output/trade_ledger/decisions.jsonl
     - Output/current/framework_output.json
-    produces: &id_claim_eval_out
+    produces: &id036
     - Output/system_learning/latest/claim_evaluation.json
     - Output/system_learning/latest/claim_failures_pending.json
     artifact_path: Output/system_learning/latest/claim_evaluation.json
@@ -1363,8 +1089,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id_claim_eval_in
-      outputs: *id_claim_eval_out
+      inputs: *id035
+      outputs: *id036
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1376,11 +1102,11 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/claim_ladder_tracker.py
-    input: &id_claim_ladder_in
+    input: &id037
     - Output/judgment/latest.json
     - Output/state/caselab/
     - Output/state/ml_signals/latest/regime_hmm.json
-    produces: &id_claim_ladder_out
+    produces: &id038
     - Output/state/claim_ladder/progression.json
     artifact_path: Output/state/claim_ladder/progression.json
     ttl_hours: 168
@@ -1394,8 +1120,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id_claim_ladder_in
-      outputs: *id_claim_ladder_out
+      inputs: *id037
+      outputs: *id038
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1407,11 +1133,11 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/build_learning_hub_feedback.py
-    input: &id_lh_feedback_in
+    input: &id039
     - Output/state/claim_ladder/
     - caselab_context/feedback_log.jsonl
     - Output/state/caselab/causal/mechanism_calibration_gate.json
-    produces: &id_lh_feedback_out
+    produces: &id040
     - Output/system_learning/latest/claim_ladder_feedback.json
     - Output/system_learning/latest/caselab_review_feedback.json
     - Output/system_learning/latest/pipeline_alert_feedback.json
@@ -1427,55 +1153,23 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id_lh_feedback_in
-      outputs: *id_lh_feedback_out
+      inputs: *id039
+      outputs: *id040
       emits_run_event: true
     authority:
       affects_core_judgment: false
       failure_behavior: continue_with_warning
       owner: Learning Hub
     schedule: weekly
-  proxy_quality_report:
-    order: 42
-    status: archived
-    archive_reason: "Audits archived Deformation proxy registry; available on demand only"
-    owner: ML Signals
-    command: python scripts/commands/weekly/build_proxy_quality_report.py
-    input: &id_proxy_quality_in
-    - scripts/structural_replay_v2.py
-    - governance/proxy_quality_rules.yaml
-    produces: &id_proxy_quality_out
-    - Output/system_learning/latest/proxy_quality_report.json
-    - Output/system_learning/latest/proxy_quality_report.md
-    artifact_path: Output/system_learning/latest/proxy_quality_report.json
-    ttl_hours: 168
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: subprocess
-      current_command: python scripts/commands/weekly/build_proxy_quality_report.py
-      future_callable: scripts.commands.weekly.build_proxy_quality_report:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs: *id_proxy_quality_in
-      outputs: *id_proxy_quality_out
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: ML Signals
-    schedule: weekly
   proxy_lifecycle:
     order: 17.9
     status: archived
     owner: ML Signals
     command: python scripts/evaluate_proxy_lifecycle.py
-    input: &id_proxy_lifecycle_in
+    input: &id041
     - Output/system_learning/latest/proxy_quality_report.json
     - governance/proxy_quality_rules.yaml
-    produces: &id_proxy_lifecycle_out
+    produces: &id042
     - Output/system_learning/latest/proxy_lifecycle_report.json
     - Output/system_learning/latest/proxy_lifecycle_report.md
     artifact_path: Output/system_learning/latest/proxy_lifecycle_report.json
@@ -1490,8 +1184,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id_proxy_lifecycle_in
-      outputs: *id_proxy_lifecycle_out
+      inputs: *id041
+      outputs: *id042
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1502,9 +1196,9 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/learning_hub_comprehensive_summary.py
-    input: &id037
+    input: &id043
     - Output/system_learning/
-    produces: &id038
+    produces: &id044
     - Output/system_learning/latest/comprehensive_summary.md
     - Output/system_learning/latest/comprehensive_summary.json
     artifact_path: Output/system_learning/latest/comprehensive_summary.md
@@ -1519,8 +1213,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id037
-      outputs: *id038
+      inputs: *id043
+      outputs: *id044
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1532,9 +1226,9 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/archive/learning_hub_judgment_calibration.py
-    input: &id039
+    input: &id045
     - Output/judgment/
-    produces: &id040
+    produces: &id046
     - Output/system_learning/events/judgment_calibration_*.jsonl
     artifact_path: Output/system_learning/events/
     ttl_hours: 168
@@ -1548,8 +1242,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id039
-      outputs: *id040
+      inputs: *id045
+      outputs: *id046
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1561,9 +1255,9 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/archive/learning_hub_trade_calibration.py
-    input: &id041
+    input: &id047
     - Output/trade_decision/
-    produces: &id042
+    produces: &id048
     - Output/system_learning/events/trade_decision_calibration_*.jsonl
     artifact_path: Output/system_learning/events/
     ttl_hours: 168
@@ -1577,8 +1271,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id041
-      outputs: *id042
+      inputs: *id047
+      outputs: *id048
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1590,9 +1284,9 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/operator_registry_audit.py
-    input: &id043
+    input: &id049
     - governance/operator_registry.yaml
-    produces: &id_operator_registry_audit_out
+    produces: &id050
     - Output/quality/operator_registry_audit.json
     - Output/quality/operator_registry_audit.md
     artifact_path: Output/quality/operator_registry_audit.json
@@ -1607,8 +1301,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id043
-      outputs: *id_operator_registry_audit_out
+      inputs: *id049
+      outputs: *id050
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1619,9 +1313,8 @@ steps:
     order: 20
     status: archived
     owner: Workbench
-    archive_reason: "Premature — zero live-mode capability, gated by 5+ blockers"
-    # command: python scripts/position_sizing_layer.py
-    input: &id044
+    archive_reason: Premature — zero live-mode capability, gated by 5+ blockers
+    input: &id051
     - Output/trade_decision/latest.json
     - Output/judgment/latest.json
     artifact_path: Output/trade_decision/position_intent.json
@@ -1636,7 +1329,7 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id044
+      inputs: *id051
       outputs:
       - Output/trade_decision/position_intent.json
       emits_run_event: true
@@ -1645,15 +1338,13 @@ steps:
       failure_behavior: hold_flat
       owner: Workbench
   system_index:
-    # Before freshness_validator (36): closure requires system_index in the same run window.
-    # order 34.1 (after claim_ladder_tracker=34, before current_status=34.5) - WP1B dedup.
     order: 34.1
     status: active
     owner: Data/Output
     command: python scripts/build_system_index.py
-    input: &id045
+    input: &id052
     - Output/current/
-    produces: &id046
+    produces: &id053
     - Data/system_index/latest.json
     artifact_path: Data/system_index/latest.json
     ttl_hours: 24
@@ -1667,23 +1358,22 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id045
-      outputs: *id046
+      inputs: *id052
+      outputs: *id053
       emits_run_event: true
     authority:
       affects_core_judgment: false
       failure_behavior: block_current_readout
       owner: Data/Output
   readme_first:
-    # Before freshness_validator so CURRENT chain artifacts are not MISSING at the gate.
     order: 35.5
     status: active
     owner: Workbench
     command: python scripts/commands/weekly/build_readme_first.py
-    input: &id047
+    input: &id054
     - Output/current/
     - Output/judgment/
-    produces: &id048
+    produces: &id055
     - Output/current/00_READ_ME_FIRST.md
     artifact_path: Output/current/00_READ_ME_FIRST.md
     ttl_hours: 24
@@ -1698,8 +1388,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id047
-      outputs: *id048
+      inputs: *id054
+      outputs: *id055
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1712,14 +1402,14 @@ steps:
     owner: Workbench
     command: python scripts/commands/weekly/build_evidence_grade_report.py
     schedule: daily
-    input: &id050_5
+    input: &id056
     - Output/judgment/latest.json
     - Output/judgment/promotion_gate.json
     - Output/trade_decision/latest.json
     - Output/quality/freshness_report.json
     - Data/harvester/exports/latest/catalog.json
     - Data/paper_world_model/manifest.json
-    produces: &id050_6
+    produces: &id057
     - Output/current/evidence_grade_report.json
     artifact_path: Output/current/evidence_grade_report.json
     ttl_hours: 24
@@ -1736,8 +1426,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id050_5
-      outputs: *id050_6
+      inputs: *id056
+      outputs: *id057
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1749,10 +1439,10 @@ steps:
     owner: Workbench
     command: python scripts/commands/weekly/build_artifact_registry.py
     schedule: daily
-    input: &id050_55
+    input: &id058
     - governance/output_routing_policy.yaml
     - governance/daily_pipeline_registry.yaml
-    produces: &id050_56
+    produces: &id059
     - Output/current/artifact_registry.json
     artifact_path: Output/current/artifact_registry.json
     ttl_hours: 24
@@ -1769,8 +1459,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id050_55
-      outputs: *id050_56
+      inputs: *id058
+      outputs: *id059
       emits_run_event: false
     authority:
       affects_core_judgment: false
@@ -1781,12 +1471,12 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/record_daily_run_event.py
-    input: &id050_7
+    input: &id060
     - Output/trade_decision/latest.json
     - Output/current/evidence_grade_report.json
     - Output/current/status.json
     - Output/judgment/promotion_gate.json
-    produces: &id050_8
+    produces: &id061
     - Output/system_learning/events/run_events_*.jsonl
     - <<KEEP_STATE_{name}>>_events/run_events_*.jsonl
     artifact_path: Output/system_learning/events/
@@ -1801,8 +1491,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id050_7
-      outputs: *id050_8
+      inputs: *id060
+      outputs: *id061
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1814,13 +1504,13 @@ steps:
     owner: Learning Hub
     schedule: weekly
     command: python scripts/run_learning_hub_ingest.py
-    input: &id_learning_hub_ingest_in
+    input: &id062
     - Output/system_learning/runtime/
     - Output/system_learning/events/
     - Output/system_learning/routing_decisions/
     - .cursor/checkpoints/
     - governance/open_threads.yaml
-    produces: &id_learning_hub_ingest_out
+    produces: &id063
     - Data/system_learning/ledgers/system_event_log.parquet
     - Data/system_learning/ledgers/system_event_ledger.parquet
     - Data/system_learning/ledgers/event_edges.parquet
@@ -1845,8 +1535,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id_learning_hub_ingest_in
-      outputs: *id_learning_hub_ingest_out
+      inputs: *id062
+      outputs: *id063
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1856,14 +1546,12 @@ steps:
     order: 75
     status: active
     owner: Learning Hub
-    # Report-only on the daily path (failure_behavior: continue_with_warning).
-    # Use --strict in CI/manual audits when hard-fail is intended.
     command: python scripts/artifact_monitoring_audit.py
-    input: &id_monitoring_coverage_in
+    input: &id064
     - governance/daily_pipeline_registry.yaml
     - Data/
     - Output/
-    produces: &id_monitoring_coverage_out
+    produces: &id065
     - Output/system_learning/latest/monitoring_coverage.json
     - Output/system_learning/latest/monitoring_coverage.md
     artifact_path: Output/system_learning/latest/monitoring_coverage.json
@@ -1878,8 +1566,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id_monitoring_coverage_in
-      outputs: *id_monitoring_coverage_out
+      inputs: *id064
+      outputs: *id065
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1891,10 +1579,10 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/build_next_actions.py
-    input: &id049
+    input: &id066
     - Output/system_learning/latest/
     - Output/current/status.json
-    produces: &id050
+    produces: &id067
     - Output/current/NEXT_ACTIONS.md
     artifact_path: Output/current/NEXT_ACTIONS.md
     ttl_hours: 24
@@ -1909,8 +1597,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id049
-      outputs: *id050
+      inputs: *id066
+      outputs: *id067
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1922,13 +1610,8 @@ steps:
     status: active
     owner: Data/Output
     command: python scripts/freshness_validator.py
-    input: &id051
+    input: &id068
     - Output/current/
-    # These exact artifacts are intentionally listed in addition to the
-    # directory-level read surface.  The compiled DAG derives edges from
-    # exact producer-output/path overlaps; without them freshness could run
-    # concurrently with judgment/trade writers and report false MISSING
-    # artifacts before the same run had produced them.
     - Output/current/signal_consensus.json
     - Output/judgment/latest.json
     - Output/judgment/promotion_gate.json
@@ -1947,7 +1630,7 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id051
+      inputs: *id068
       outputs:
       - Output/quality/freshness_report.json
       - Output/quality/freshness_report.md
@@ -1960,15 +1643,11 @@ steps:
     order: 36.5
     status: active
     owner: Data/Output
-    # --apply packs reclaimable Harvester releases (catalog+parquet, no JSONL)
-    # into Data/archive/harvester_releases_2026H1.tar.zst, deletes those
-    # directories and test-debug*, strips retained JSONL, and still moves
-    # eligible Output/runs into the recoverable run archive.
     schedule: weekly
     command: python scripts/apply_data_retention_policy.py --apply
-    input: &id_data_retention_in
+    input: &id069
     - governance/data_retention_policy.yaml
-    produces: &id_data_retention_out
+    produces: &id070
     - Output/system_learning/latest/data_retention_report.md
     - Output/system_learning/latest/data_retention_report.json
     artifact_path: Output/system_learning/latest/data_retention_report.md
@@ -1983,8 +1662,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id_data_retention_in
-      outputs: *id_data_retention_out
+      inputs: *id069
+      outputs: *id070
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -1995,11 +1674,11 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/architecture_reality_audit.py
-    input: &id052
+    input: &id071
     - governance/
     - scripts/
     - packages/framework_v1_archive/src/
-    produces: &id053
+    produces: &id072
     - Output/system_learning/latest/architecture_reality_audit.md
     - Output/system_learning/latest/architecture_reality_audit.json
     artifact_path: Output/system_learning/latest/architecture_reality_audit.md
@@ -2014,8 +1693,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id052
-      outputs: *id053
+      inputs: *id071
+      outputs: *id072
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -2027,10 +1706,10 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/build_signal_card.py
-    input: &id054
+    input: &id073
     - Output/current/
     - Output/judgment/
-    produces: &id055
+    produces: &id074
     - Output/current/signal_card.md
     - Output/current/signal_card.json
     artifact_path: Output/current/signal_card.md
@@ -2046,8 +1725,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id054
-      outputs: *id055
+      inputs: *id073
+      outputs: *id074
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -2058,7 +1737,7 @@ steps:
     status: active
     owner: Workbench
     command: python scripts/signal_consensus.py
-    input: &id080
+    input: &id075
     - Output/current/
     - Output/judgment/
     - Output/state/ml_signals/
@@ -2066,7 +1745,7 @@ steps:
     - Output/x_measurement/
     - Output/state/caselab/
     - Output/probabilistic_context/
-    produces: &id081
+    produces: &id076
     - Output/current/signal_consensus.json
     - Output/current/signal_consensus.md
     artifact_path: Output/current/signal_consensus.json
@@ -2083,126 +1762,18 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id080
-      outputs: *id081
+      inputs: *id075
+      outputs: *id076
       emits_run_event: true
     authority:
       affects_core_judgment: false
       failure_behavior: block_current_readout
       owner: Workbench
-  strategy_lab_shadow:
-    order: 65
-    status: active
-    owner: Strategy Lab
-    depends_on:
-      - neutral_pressure_measurement
-    command: python scripts/strategy_lab/run_backtest.py --shadow-card
-    input:
-    - Output/current/framework_output.json
-    - Output/current/neutral_pressure_snapshot.json
-    - Data/panels/cross_asset_daily_panel.parquet
-    - Output/state/sandbox/structural_replay_v2/all_signals.parquet
-    produces:
-    - Output/state/strategy_lab/shadow_cards/latest.json
-    - Output/state/strategy_lab/shadow_cards/
-    artifact_path: Output/state/strategy_lab/shadow_cards/latest.json
-    ttl_hours: 24
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: callable
-      current_command: python scripts/strategy_lab/run_backtest.py --shadow-card
-      future_callable: strategy_lab.run_backtest:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs:
-      - Output/current/framework_output.json
-      - Output/current/neutral_pressure_snapshot.json
-      - Data/panels/cross_asset_daily_panel.parquet
-      - Output/state/sandbox/structural_replay_v2/all_signals.parquet
-      outputs:
-      - Output/state/strategy_lab/shadow_cards/latest.json
-      - Output/state/strategy_lab/shadow_cards/
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: Strategy Lab
-  shadow_outcomes_90d:
-    order: 66
-    status: active
-    owner: Strategy Lab
-    command: python scripts/build_shadow_outcomes_90d.py
-    input:
-    - Output/state/strategy_lab/shadow_cards/
-    - Output/current/neutral_pressure_snapshot.json
-    produces:
-    - Output/state/strategy_lab/shadow_outcomes_90d.json
-    artifact_path: Output/state/strategy_lab/shadow_outcomes_90d.json
-    ttl_hours: 24
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: callable
-      current_command: python scripts/build_shadow_outcomes_90d.py
-      future_callable: strategy_lab.build_shadow_outcomes_90d:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs:
-      - Output/state/strategy_lab/shadow_cards/
-      - Output/current/neutral_pressure_snapshot.json
-      outputs:
-      - Output/state/strategy_lab/shadow_outcomes_90d.json
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: Strategy Lab
-  build_overlay_shadow_report:
-    order: 67
-    status: active
-    owner: Strategy Lab
-    depends_on:
-      - strategy_lab_shadow
-    command: python packages/framework_v1_archive/scripts/build_overlay_shadow_report.py
-    schedule: weekly
-    input:
-    - Output/state/strategy_lab/shadow_cards/
-    - Data/panels/cross_asset_daily_panel.parquet
-    produces:
-    - Output/state/strategy_lab/overlay_shadow_report.json
-    artifact_path: Output/state/strategy_lab/overlay_shadow_report.json
-    ttl_hours: 168
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: subprocess
-      current_command: python packages/framework_v1_archive/scripts/build_overlay_shadow_report.py
-      future_callable: verity.archive_compat.build_overlay_shadow_report:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: Strategy Lab
-    contracts:
-      inputs:
-      - Output/state/strategy_lab/shadow_cards/
-      - Data/panels/cross_asset_daily_panel.parquet
-      outputs:
-      - Output/state/strategy_lab/overlay_shadow_report.json
   build_event_replay_factory:
     order: 68
     status: archived
-    archive_reason: >-
-      Deformation v1 weekly replay factory; 4.8h Monday cost. Existing
-      Output/state/sandbox/event_replay/ files remain readable by
-      build_feedback_sample_pool; the factory no longer runs on the default path.
+    archive_reason: Deformation v1 weekly replay factory; 4.8h Monday cost. Existing Output/state/sandbox/event_replay/
+      files remain readable by build_feedback_sample_pool; the factory no longer runs on the default path.
     owner: Deformation Framework
     command: python scripts/archive/build_event_replay_factory.py
     schedule: weekly
@@ -2267,8 +1838,8 @@ steps:
     status: active
     owner: Learning Hub
     depends_on:
-      - harvester
-      - build_feedback_sample_pool
+    - harvester
+    - build_feedback_sample_pool
     command: python scripts/commands/weekly/evaluate_feedback_samples.py
     schedule: weekly
     input:
@@ -2301,20 +1872,18 @@ steps:
       - Output/state/feedback_samples/calibration_summary.json
       - Output/state/feedback_samples/evaluation_report.md
   current_status:
-    # order 35.2 (after hmm_stability_audit=35 which produces hmm_stability_audit.json
-    # consumed by current_status, and after work_brief=35.1) - WP1B edge-ordering fix.
     order: 35.2
     status: active
     owner: Workbench
     command: python scripts/build_current_status.py
-    input: &id_current_status_in
+    input: &id077
     - Output/judgment/latest.json
     - Output/judgment/promotion_gate.json
     - Output/k_measurement/k_measurement_gate.json
     - Output/x_measurement/x_measurement_gate.json
     - Output/state/hmm_stability/hmm_stability_audit.json
     - Output/state/caselab/
-    produces: &id_current_status_out
+    produces: &id078
     - Output/current/status.json
     artifact_path: Output/current/status.json
     ttl_hours: 24
@@ -2329,23 +1898,22 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id_current_status_in
-      outputs: *id_current_status_out
+      inputs: *id077
+      outputs: *id078
       emits_run_event: true
     authority:
       affects_core_judgment: false
       failure_behavior: continue_with_warning
       owner: Workbench
   work_brief:
-    # order 35.1 (after hmm_stability_audit=35, before readme_first=35.5) - WP1B dedup.
     order: 35.1
     status: active
     owner: Workbench
     command: python scripts/build_work_brief.py
-    input: &id056
+    input: &id079
     - Output/current/
     - Output/judgment/
-    produces: &id057
+    produces: &id080
     - Output/current/work_brief.md
     - Output/current/work_brief.json
     artifact_path: Output/current/work_brief.md
@@ -2361,8 +1929,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id056
-      outputs: *id057
+      inputs: *id079
+      outputs: *id080
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -2374,12 +1942,12 @@ steps:
     owner: Governance
     schedule: weekly
     command: python scripts/apply_output_routing_policy.py
-    input: &id_output_routing_audit_in
+    input: &id081
     - governance/output_routing_policy.yaml
     - Output/current/
     - Output/state/sandbox/
     - Output/research/
-    produces: &id_output_routing_audit_out
+    produces: &id082
     - Output/system_learning/latest/output_routing_report.json
     - Output/system_learning/latest/output_routing_report.md
     artifact_path: Output/system_learning/latest/output_routing_report.json
@@ -2394,8 +1962,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id_output_routing_audit_in
-      outputs: *id_output_routing_audit_out
+      inputs: *id081
+      outputs: *id082
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -2407,12 +1975,12 @@ steps:
     owner: Governance
     schedule: weekly
     command: python scripts/run_supervisor_check.py
-    input: &id_supervisor_check_in
+    input: &id083
     - governance/
     - Output/current/
     - Output/system_learning/latest/monitoring_coverage.json
     - Output/system_learning/latest/output_routing_report.json
-    produces: &id_supervisor_check_out
+    produces: &id084
     - Output/system_learning/latest/supervisor_check.json
     - Output/system_learning/latest/supervisor_check.md
     artifact_path: Output/system_learning/latest/supervisor_check.json
@@ -2427,8 +1995,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id_supervisor_check_in
-      outputs: *id_supervisor_check_out
+      inputs: *id083
+      outputs: *id084
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -2439,11 +2007,11 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/build_authority_graph.py
-    input: &id084
+    input: &id085
     - governance/daily_pipeline_registry.yaml
     - governance/authority_graph_policy.yaml
     - governance/output_routing_policy.yaml
-    produces: &id084_out
+    produces: &id086
     - Output/system_learning/latest/authority_graph.json
     artifact_path: Output/system_learning/latest/authority_graph.json
     ttl_hours: 168
@@ -2457,8 +2025,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id084
-      outputs: *id084_out
+      inputs: *id085
+      outputs: *id086
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -2470,7 +2038,7 @@ steps:
     status: active
     owner: Learning Hub
     command: python scripts/commands/weekly/governance_status.py --exceptions-only
-    input: &id082
+    input: &id087
     - Output/current/latest_run_id.txt
     - Output/runs/
     - Output/judgment/promotion_gate.json
@@ -2482,7 +2050,7 @@ steps:
     - governance/experimental_submission_registry.yaml
     - governance/authority_graph_policy.yaml
     - Output/system_learning/latest/authority_graph.json
-    produces: &id083
+    produces: &id088
     - Output/system_learning/latest/governance_status.md
     - Output/system_learning/latest/governance_status.json
     artifact_path: Output/system_learning/latest/governance_status.md
@@ -2497,8 +2065,8 @@ steps:
       cwd_policy: workspace_root
       env_policy: inherited_minimal
     contracts:
-      inputs: *id082
-      outputs: *id083
+      inputs: *id087
+      outputs: *id088
       emits_run_event: true
     authority:
       affects_core_judgment: false
@@ -2511,7 +2079,7 @@ steps:
     status: archived
     owner: Agent Routing
     command: python scripts/archive/daily_routing_decision.py
-    produces: &id058
+    produces: &id089
     - Output/system_learning/routing_decisions/
     artifact_path: Output/system_learning/routing_decisions/
     ttl_hours: 168
@@ -2527,74 +2095,12 @@ steps:
       env_policy: inherited_minimal
     contracts:
       inputs: []
-      outputs: *id058
+      outputs: *id089
       emits_run_event: true
     authority:
       affects_core_judgment: false
       failure_behavior: continue_with_warning
       owner: Agent Routing
-  caselab_index:
-    order: 4
-    status: active
-    owner: CaseLab Context
-    command: python scripts/sync_caselab_index.py
-    input:
-    - caselab_context/
-    produces:
-    - caselab_context/index/
-    artifact_path: caselab_context/index/
-    ttl_hours: 72
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: callable
-      current_command: python scripts/sync_caselab_index.py
-      future_callable: workbench.caselab.sync_caselab_index:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs:
-      - caselab_context/
-      outputs:
-      - caselab_context/index/
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: CaseLab Context
-  build_policy_from_paper:
-    order: 5
-    status: active
-    owner: CaseLab Runtime
-    command: python caselab_runtime/policies/build_policy_from_paper.py
-    schedule: weekly
-    input:
-    - Paper/90_Admin/Agent Rules.md
-    - Paper/90_Admin/Review-Target.md
-    produces:
-    - caselab_runtime/policies/agent_policy.yml
-    artifact_path: caselab_runtime/policies/agent_policy.yml
-    ttl_hours: 168
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: callable
-      current_command: python caselab_runtime/policies/build_policy_from_paper.py
-      future_callable: caselab_runtime.policies.build_policy_from_paper:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs:
-      - Paper/90_Admin/
-      outputs:
-      - caselab_runtime/policies/agent_policy.yml
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: CaseLab Runtime
   archive_daily_snapshots:
     order: 71
     status: active
@@ -2659,163 +2165,6 @@ steps:
       failure_behavior: continue_with_warning
       owner: Learning Hub
     schedule: weekly
-  mechanism_calibration:
-    order: 43
-    status: active
-    schedule: weekly
-    owner: Learning Hub
-    command: python scripts/archive/run_mechanism_calibration.py
-    input:
-    - Output/trade_ledger/
-    - Data/harvester/exports/latest/
-    produces:
-    - Output/system_learning/latest/mechanism_calibration.json
-    artifact_path: Output/system_learning/latest/mechanism_calibration.json
-    ttl_hours: 168
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: callable
-      current_command: python scripts/archive/run_mechanism_calibration.py
-      future_callable: system_learning.operators.run_mechanism_calibration:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs:
-      - Output/trade_ledger/
-      - Data/harvester/exports/latest/
-      outputs:
-      - Output/system_learning/latest/mechanism_calibration.json
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: Learning Hub
-  export_feedback:
-    order: 47
-    status: active
-    owner: CaseLab Context
-    command: python scripts/commands/weekly/export_feedback_to_paper.py
-    input:
-    - Output/system_learning/latest/
-    produces:
-    - Paper/40_Review/_inbox/
-    artifact_path: Paper/40_Review/_inbox/
-    ttl_hours: 168
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: callable
-      current_command: python scripts/commands/weekly/export_feedback_to_paper.py
-      future_callable: workbench.caselab.export_feedback_to_paper:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs:
-      - Output/system_learning/latest/
-      outputs:
-      - Paper/40_Review/_inbox/
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: CaseLab Context
-    schedule: weekly
-  suggest_paper_updates:
-    order: 48
-    status: active
-    schedule: weekly
-    owner: CaseLab Context
-    command: python scripts/archive/suggest_paper_updates.py
-    input:
-    - Output/system_learning/latest/
-    produces:
-    - Output/system_learning/latest/paper_update_suggestions.json
-    artifact_path: Output/system_learning/latest/paper_update_suggestions.json
-    ttl_hours: 168
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: callable
-      current_command: python scripts/archive/suggest_paper_updates.py
-      future_callable: workbench.caselab.suggest_paper_updates:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs:
-      - Output/system_learning/latest/
-      outputs:
-      - Output/system_learning/latest/paper_update_suggestions.json
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: CaseLab Context
-  promote_paper_inbox:
-    order: 49
-    status: active
-    owner: CaseLab Context
-    command: python scripts/archive/promote_paper_inbox.py
-    input:
-    - Paper/40_Review/_inbox/
-    produces:
-    - Paper/40_Review/
-    artifact_path: Paper/40_Review/
-    ttl_hours: 168
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: callable
-      current_command: python scripts/archive/promote_paper_inbox.py
-      future_callable: workbench.caselab.promote_paper_inbox:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs:
-      - Paper/40_Review/_inbox/
-      outputs:
-      - Paper/40_Review/
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: CaseLab Context
-    schedule: weekly
-  collect_reviews:
-    order: 50
-    status: active
-    owner: CaseLab Context
-    command: python -m caselab_runtime.feedback.collect_reviews --json
-    input:
-    - caselab_runtime/feedback/
-    produces:
-    - Output/state/caselab/reviews/
-    artifact_path: Output/state/caselab/reviews/
-    ttl_hours: 168
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: callable
-      current_command: python -m caselab_runtime.feedback.collect_reviews --json
-      future_callable: caselab_runtime.feedback.collect_reviews:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs:
-      - caselab_runtime/feedback/
-      outputs:
-      - Output/state/caselab/reviews/
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: CaseLab Context
-    schedule: weekly
   evaluate_pending:
     order: 29
     status: active
@@ -2852,8 +2201,8 @@ steps:
     owner: Analysis
     command: python scripts/commands/weekly/build_change_analysis.py
     produces:
-      - Output/current/change_analysis.json
-      - Output/current/change_analysis.md
+    - Output/current/change_analysis.json
+    - Output/current/change_analysis.md
     artifact_path: Output/current/change_analysis.json
     ttl_hours: 168
     allowed_to_affect_core_judgment: false
@@ -2870,39 +2219,32 @@ steps:
       env_policy: inherited_minimal
     contracts:
       inputs:
-        - Output/judgment/
-        - Output/state/caselab/
-        - Output/current/framework_output.json
+      - Output/judgment/
+      - Output/state/caselab/
+      - Output/current/framework_output.json
       outputs:
-        - Output/current/change_analysis.json
-        - Output/current/change_analysis.md
+      - Output/current/change_analysis.json
+      - Output/current/change_analysis.md
       emits_run_event: true
     authority:
       affects_core_judgment: false
       failure_behavior: continue_with_warning
       owner: Analysis
-
     schedule: weekly
   refresh_cross_asset_panel:
     order: 1.5
     status: active
     owner: Harvester
     depends_on:
-      - harvester
-    # Acquisition is owned by harvester.daily-release. This step only mirrors
-    # the accepted immutable release and records its provider outcome.
-    # Daily, not on_demand: this step is the declared owner_step of the
-    # etf_panel content_freshness check (budget 3 trading days,
-    # decision_critical). An on_demand owner can never satisfy a 3-day budget,
-    # so the alarm fired every run while the panel sat frozen.
+    - harvester
     schedule: daily
     command: python scripts/refresh_cross_asset_panel.py
     input:
-      - Data/panels/cross_asset_daily_panel.parquet
-      - Data/harvester/exports/latest/data/cross_asset_daily_panel.parquet
+    - Data/panels/cross_asset_daily_panel.parquet
+    - Data/harvester/exports/latest/data/cross_asset_daily_panel.parquet
     produces:
-      - Data/panels/cross_asset_daily_panel.parquet
-      - Data/canonical/panels.duckdb
+    - Data/panels/cross_asset_daily_panel.parquet
+    - Data/canonical/panels.duckdb
     ttl_hours: 24
     allowed_to_affect_core_judgment: false
     core_judgment_dependency: false
@@ -2915,17 +2257,16 @@ steps:
       env_policy: inherited_minimal
     contracts:
       inputs:
-        - Data/panels/cross_asset_daily_panel.parquet
-        - Data/harvester/exports/latest/data/cross_asset_daily_panel.parquet
+      - Data/panels/cross_asset_daily_panel.parquet
+      - Data/harvester/exports/latest/data/cross_asset_daily_panel.parquet
       outputs:
-        - Data/panels/cross_asset_daily_panel.parquet
-        - Data/canonical/panels.duckdb
+      - Data/panels/cross_asset_daily_panel.parquet
+      - Data/canonical/panels.duckdb
       emits_run_event: true
     authority:
       affects_core_judgment: false
       failure_behavior: continue_with_warning
       owner: Harvester
-
   judgment_accuracy_report:
     order: 30
     status: active
@@ -2933,10 +2274,10 @@ steps:
     command: python scripts/archive/judgment_accuracy_report.py
     schedule: weekly
     input:
-      - Output/system_learning/latest/eval_log.jsonl
-      - Output/state/sandbox/structural_replay_v2/all_signals.parquet
+    - Output/system_learning/latest/eval_log.jsonl
+    - Output/state/sandbox/structural_replay_v2/all_signals.parquet
     produces:
-      - Output/system_learning/latest/judgment_accuracy_report.json
+    - Output/system_learning/latest/judgment_accuracy_report.json
     ttl_hours: 168
     allowed_to_affect_core_judgment: false
     core_judgment_dependency: false
@@ -2949,184 +2290,12 @@ steps:
       env_policy: inherited_minimal
     contracts:
       inputs:
-        - Output/system_learning/latest/eval_log.jsonl
-        - Output/state/sandbox/structural_replay_v2/all_signals.parquet
+      - Output/system_learning/latest/eval_log.jsonl
+      - Output/state/sandbox/structural_replay_v2/all_signals.parquet
       outputs:
-        - Output/system_learning/latest/judgment_accuracy_report.json
+      - Output/system_learning/latest/judgment_accuracy_report.json
       emits_run_event: true
     authority:
       affects_core_judgment: false
       failure_behavior: continue_with_warning
       owner: Learning Hub
-
-  asof_integrity_check:
-    order: 51
-    status: archived
-    archive_reason: "Framework-owned weekly as-of leakage check; v1 structural_replay input, not on the live path"
-    owner: Framework
-    command: python scripts/commands/weekly/asof_integrity_checker.py
-    input:
-      - Output/state/sandbox/structural_replay_v2/
-    produces:
-      - Output/quality/asof_integrity_report.json
-    ttl_hours: 168
-    schedule: weekly
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: subprocess
-      current_command: python scripts/commands/weekly/asof_integrity_checker.py
-      future_callable: scripts.commands.weekly.asof_integrity_checker:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs:
-        - Output/state/sandbox/structural_replay_v2/
-      outputs:
-        - Output/quality/asof_integrity_report.json
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: Framework
-
-  baseline_comparison:
-    order: 52
-    status: archived
-    archive_reason: >-
-      Framework-owned review-only diagnostic. No live consumer of
-      Output/state/validation/baseline_comparison.json or the system_learning copy;
-      not retained as a Learning Hub weekly.
-    owner: Framework
-    depends_on:
-      - neutral_pressure_measurement
-    command: python scripts/commands/weekly/baseline_comparison.py
-    input:
-      - Output/current/framework_output.json
-      - Data/panels/cross_asset_daily_panel.parquet
-    produces:
-      - Output/system_learning/latest/baseline_comparison.json
-    ttl_hours: 168
-    schedule: weekly
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: subprocess
-      current_command: python scripts/commands/weekly/baseline_comparison.py
-      future_callable: scripts.commands.weekly.baseline_comparison:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs:
-        - Output/current/framework_output.json
-        - Data/panels/cross_asset_daily_panel.parquet
-      outputs:
-        - Output/system_learning/latest/baseline_comparison.json
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: Framework
-
-  walk_forward_validation:
-    order: 53
-    status: active
-    owner: Strategy Lab
-    command: python scripts/commands/weekly/weekly_walk_forward_validation.py
-    input:
-      - Data/panels/cross_asset_daily_panel.parquet
-      - Output/state/sandbox/structural_replay_v2/all_signals.parquet
-    produces:
-      - Output/system_learning/latest/walk_forward_report.json
-    ttl_hours: 168
-    schedule: weekly
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: callable
-      current_command: python scripts/commands/weekly/weekly_walk_forward_validation.py
-      future_callable: strategy_lab.weekly_walk_forward_validation:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs:
-        - Data/panels/cross_asset_daily_panel.parquet
-        - Output/state/sandbox/structural_replay_v2/all_signals.parquet
-      outputs:
-        - Output/system_learning/latest/walk_forward_report.json
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: Strategy Lab
-
-  qlib_structural_bridge:
-    order: 54
-    status: active
-    owner: Strategy Lab
-    command: python scripts/commands/weekly/build_qlib_structural_bridge.py
-    input:
-      - Output/state/strategy_lab/qlib_experiment/lightgbm_experiment.json
-      - Output/state/strategy_lab/backtest_result.json
-    produces:
-      - Output/state/validation/qlib_structural_bridge.json
-    artifact_path: Output/state/validation/qlib_structural_bridge.json
-    ttl_hours: 168
-    schedule: weekly
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: callable
-      current_command: python scripts/commands/weekly/build_qlib_structural_bridge.py
-      future_callable: strategy_lab.build_qlib_structural_bridge:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs:
-        - Output/state/strategy_lab/qlib_experiment/lightgbm_experiment.json
-        - Output/state/strategy_lab/backtest_result.json
-      outputs:
-        - Output/state/validation/qlib_structural_bridge.json
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: Strategy Lab
-
-  threshold_review_bridge:
-    order: 55
-    status: archived
-    archive_reason: "Framework-owned weekly threshold-review bridge; human-review-only, not on the live path"
-    owner: Framework
-    command: python scripts/commands/weekly/threshold_review_bridge.py
-    input:
-      - Output/state/feedback_samples/replay_runs/
-      - Output/system_learning/latest/claim_failures_pending.json
-    produces:
-      - Output/system_learning/latest/threshold_review_candidates.json
-    ttl_hours: 168
-    schedule: weekly
-    allowed_to_affect_core_judgment: false
-    core_judgment_dependency: false
-    failure_behavior: continue_with_warning
-    execution:
-      mode: subprocess
-      current_command: python scripts/commands/weekly/threshold_review_bridge.py
-      future_callable: scripts.commands.weekly.threshold_review_bridge:main
-      cwd_policy: workspace_root
-      env_policy: inherited_minimal
-    contracts:
-      inputs:
-        - Output/state/feedback_samples/replay_runs/
-        - Output/system_learning/latest/claim_failures_pending.json
-      outputs:
-        - Output/system_learning/latest/threshold_review_candidates.json
-      emits_run_event: true
-    authority:
-      affects_core_judgment: false
-      failure_behavior: continue_with_warning
-      owner: Framework

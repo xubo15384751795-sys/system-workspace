@@ -43,20 +43,12 @@ steps:
     ttl_hours: 48
     requires_provenance: true
     artifact_status: unmaintained_since_2026-06-17
-  paper_sync:
-    ttl_hours: 72
-    requires_provenance: true
   horizon_events:
     ttl_hours: 48
     requires_provenance: true
   neutral_pressure_measurement:
     ttl_hours: 48
     requires_provenance: true
-  structural_replay:
-    ttl_hours: 48
-    requires_provenance: false
-  bridge:
-    ttl_hours: 48
   run_operator_detections:
     ttl_hours: 48
   validate_proxy_observation_catalog:
@@ -69,13 +61,7 @@ steps:
     ttl_hours: 168
   hmm_stability_audit:
     ttl_hours: 168
-  k_measurement_gate:
-    ttl_hours: 48
-  x_measurement_gate:
-    ttl_hours: 48
   measurement_quality_report:
-    ttl_hours: 48
-  caselab_signal:
     ttl_hours: 48
   judgment_layer:
     ttl_hours: 48
@@ -91,8 +77,6 @@ steps:
     ttl_hours: 48
   record_trade_decision:
     ttl_hours: 168
-  paper_portfolio:
-    ttl_hours: 48
   trade_decision_replay:
     ttl_hours: 168
   market_feedback:
@@ -106,8 +90,6 @@ steps:
   claim_ladder_tracker:
     ttl_hours: 168
   learning_hub_feedback:
-    ttl_hours: 168
-  proxy_quality_report:
     ttl_hours: 168
   proxy_lifecycle:
     ttl_hours: 168
@@ -147,12 +129,6 @@ steps:
     ttl_hours: 24
   signal_consensus:
     ttl_hours: 24
-  strategy_lab_shadow:
-    ttl_hours: 24
-  shadow_outcomes_90d:
-    ttl_hours: 24
-  build_overlay_shadow_report:
-    ttl_hours: 168
   build_event_replay_factory:
     ttl_hours: 168
   build_feedback_sample_pool:
@@ -173,23 +149,9 @@ steps:
     ttl_hours: 168
   routing_decision:
     ttl_hours: 168
-  caselab_index:
-    ttl_hours: 72
-  build_policy_from_paper:
-    ttl_hours: 168
   archive_daily_snapshots:
     ttl_hours: 168
   backfill_judgment_calibration:
-    ttl_hours: 168
-  mechanism_calibration:
-    ttl_hours: 168
-  export_feedback:
-    ttl_hours: 168
-  suggest_paper_updates:
-    ttl_hours: 168
-  promote_paper_inbox:
-    ttl_hours: 168
-  collect_reviews:
     ttl_hours: 168
   evaluate_pending:
     ttl_hours: 24
@@ -198,14 +160,4 @@ steps:
   refresh_cross_asset_panel:
     ttl_hours: 24
   judgment_accuracy_report:
-    ttl_hours: 168
-  asof_integrity_check:
-    ttl_hours: 168
-  baseline_comparison:
-    ttl_hours: 168
-  walk_forward_validation:
-    ttl_hours: 168
-  qlib_structural_bridge:
-    ttl_hours: 168
-  threshold_review_bridge:
     ttl_hours: 168
