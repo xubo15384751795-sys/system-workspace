@@ -1,5 +1,7 @@
 # Verity v2
 
+English | [简体中文](README.zh-CN.md)
+
 Clean single-package rebuild of Verity's macro-risk pipeline, incubated inside
 `v2/` so agents can inspect legacy code and `Data/` in one workspace without
 importing any legacy module.
