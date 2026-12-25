@@ -28,7 +28,7 @@ def test_generation_inventory_step_exports_scripts_pythonpath() -> None:
 
 def test_lint_pipeline_docs_use_locked_workspace_interpreter() -> None:
     workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
-    assert "uv run --locked python -m system_cli pipeline docs --check" in workflow
+    assert "uv run --locked python -m verity.cli pipeline docs --check" in workflow
     lint = workflow.split("  lint:", 1)[1].split("  lock-integrity:", 1)[0]
     assert "python -m pip install \"pyyaml" not in lint
 

@@ -35,8 +35,6 @@ owner, paths, and allowed communication points.
 | Funding Endogenous Boundary v2 | `REAL_EXPERIMENTAL` | X stock, absorption capacity, non-commutativity candidates under preregistration | `scripts/`, `Output/state/validation/` | — | validation-only |
 | Backtest Lens | `REAL_EXPERIMENTAL` | Market feedback, historical replay evaluation | `ExternalTools/` | — | — |
 | Qlib Benchmark | `REAL_EXPERIMENTAL` | Isolated benchmark runner (workflow API), alpha metrics | `ExternalTools/qlib_benchmark_runner/` | — | 1 |
-| Research Terminal | `ARCHIVED` | Legacy HTML research terminal (replaced by Streamlit) | `governance/archive/research_terminal/` | — | — |
-| Visualization demos | `ARCHIVED` | Legacy Plotly/ECharts demos (replaced by Streamlit) | `governance/archive/Visualization/` | — | — |
 
 ### `scripts/` boundary
 

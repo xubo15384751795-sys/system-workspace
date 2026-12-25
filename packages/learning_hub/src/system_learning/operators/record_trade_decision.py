@@ -87,33 +87,14 @@ def _normalize_system_sources(raw: Any) -> list[dict[str, str]]:
 
 def _resolve_velocity_gate_state() -> dict[str, Any]:
     """Record-only velocity gate snapshot for the ledger (FULL / EXIT / UNKNOWN)."""
-    try:
-        from strategy_lab.risk_gate import latest_velocity_gate_state
-
-        return latest_velocity_gate_state()
-    except ModuleNotFoundError:
-        try:
-            from strategy_lab.risk_gate import latest_velocity_gate_state
-
-            return latest_velocity_gate_state()
-        except Exception as exc:  # noqa: BLE001 — ledger must still write
-            return {
-                "state": "UNKNOWN",
-                "position": None,
-                "trigger": None,
-                "trigger_reason": f"unavailable: {exc}",
-                "source": "error",
-                "as_of_date": None,
-            }
-    except Exception as exc:  # noqa: BLE001 — ledger must still write
-        return {
-            "state": "UNKNOWN",
-            "position": None,
-            "trigger": None,
-            "trigger_reason": f"unavailable: {exc}",
-            "source": "error",
-            "as_of_date": None,
-        }
+    return {
+        "state": "UNKNOWN",
+        "position": None,
+        "trigger": None,
+        "trigger_reason": "unavailable: strategy_lab removed",
+        "source": "disabled",
+        "as_of_date": None,
+    }
 
 
 def build_ledger_entry(

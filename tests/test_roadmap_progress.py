@@ -7,7 +7,7 @@ import pytest
 import yaml
 from workbench.surfaces import roadmap_progress as progress
 
-from system_cli.app import build_parser
+from verity.cli._application import build_parser
 
 ROOT = Path(__file__).resolve().parents[1]
 

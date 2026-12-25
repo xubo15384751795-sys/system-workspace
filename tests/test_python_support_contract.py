@@ -16,7 +16,6 @@ def _active_project_paths() -> list[Path]:
     return [
         ROOT / "pyproject.toml",
         *sorted((ROOT / "packages").glob("*/pyproject.toml")),
-        ROOT / "paper-empirical-interface" / "pyproject.toml",
     ]
 
 

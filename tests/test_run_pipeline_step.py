@@ -55,7 +55,8 @@ def test_system_run_list_via_harness() -> None:
     proc = subprocess.run(
         [
             sys.executable,
-            str(HARNESS_ROOT / "entrypoints" / "system.py"),
+            "-m",
+            "verity.cli",
             "run",
             "list",
             "--json",

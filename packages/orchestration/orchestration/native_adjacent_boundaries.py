@@ -320,29 +320,9 @@ def _record_boundary(generation_root: Path) -> tuple[dict[str, Any], list[str]]:
 
 
 def _paper_boundary(generation_root: Path) -> tuple[dict[str, Any], list[str]]:
-    from strategy_lab import paper_portfolio as paper
-
-    result = paper.run_paper_portfolio(backfill_days=0, dry_run=False, notify=False)
-    state = result.get("state") if isinstance(result, Mapping) else None
-    if not isinstance(state, Mapping):
-        raise RuntimeError("paper_portfolio did not return a state")
-    paths = result.get("paths") if isinstance(result, Mapping) else {}
-    output_paths = [
-        str(paths.get("state") or paper.STATE_PATH),
-        str(paths.get("nav_jsonl") or paper.NAV_JSONL_PATH),
-        str(paths.get("markdown") or paper.LATEST_MD_PATH),
-    ]
-    if not all(Path(path).is_file() for path in output_paths):
-        raise RuntimeError("paper_portfolio did not produce all shadow outputs")
-    return {
-        "as_of_date": state.get("as_of_date"),
-        "nav": state.get("nav"),
-        "position": state.get("position"),
-        "stance": state.get("stance"),
-        "effective_size": state.get("effective_size"),
-        "history_len": state.get("history_len"),
-        "generation_root": str(generation_root),
-    }, output_paths
+    raise RuntimeError(
+        f"strategy_lab.paper_portfolio has been removed (generation_root={generation_root})"
+    )
 
 
 def execute_native_adjacent_boundary(

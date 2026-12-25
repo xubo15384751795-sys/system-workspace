@@ -26,7 +26,6 @@ layers:
       - tools
   application_interface:
     roots:
-      - system_cli
       - verity/cli
   orchestration:
     roots:
@@ -36,13 +35,8 @@ layers:
       - packages/harvester/src/harvester
       - packages/learning_hub/src/system_learning
       - packages/workbench/src/workbench
-      - packages/workbench/src/strategy_lab
       - packages/workbench/src/benchmarks
       - packages/workbench/src/ml
-      - packages/workbench/src/nlp
-      - paper-empirical-interface/src/paper_interface
-      - caselab_context
-      - caselab_runtime
   application_runtime_adapter:
     roots:
       - verity/runtime
@@ -58,7 +52,6 @@ special_paths:
   excluded_from_production_scan:
     - tests
     - packages/framework_v1_archive
-    - packages/workbench/agents
     - build
     - dist
     - .venv
@@ -154,8 +147,6 @@ temporary_debt:
       paths:
         - packages/harvester/src/harvester
         - packages/workbench/src/workbench
-        - caselab_context
-        - caselab_runtime
       module_prefixes: []
       owner: System runtime
       migration_target: system_runtime/context.py

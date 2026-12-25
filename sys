@@ -12,4 +12,4 @@ if [ "$#" -eq 0 ]; then
   set -- check
 fi
 PYTHON="$(${ROOT}/scripts/resolve_system_python.sh)"
-exec "$PYTHON" -m system_cli "$@"
+exec "$PYTHON" -m verity.cli "$@"

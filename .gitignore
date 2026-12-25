@@ -38,10 +38,7 @@ ExternalTools/qlib_benchmark_runner/__pycache__/
 /Output/
 
 # Nested generated artifacts (keep similarly named source packages trackable)
-/governance/archive/Visualization/data/
-/governance/archive/Visualization/output/
 /packages/Output/
-/paper-empirical-interface/output/
 
 # DVC cache is local/generated, while DVC project config and pointer files are
 # source-controlled so a checkout knows which datasets belong to the baseline.

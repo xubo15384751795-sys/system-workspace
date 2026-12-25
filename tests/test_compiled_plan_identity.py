@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from system_cli.app import main
+from verity.cli import main
 from system_runtime.paths import WorkspacePaths
 from system_runtime.pipeline import load_pipeline
 from system_runtime.plan_apply import build_plan

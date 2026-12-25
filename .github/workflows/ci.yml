@@ -67,7 +67,6 @@ jobs:
           python -m py_compile scripts/hmm_stability_audit.py
           python -m py_compile scripts/build_signal_card.py
           python -m py_compile scripts/build_work_brief.py
-          python -m py_compile scripts/caselab_daily_signal.py
           python -m py_compile packages/workbench/src/workbench/judgment/claim_ladder.py
           python -m py_compile packages/workbench/src/workbench/judgment/layer.py
           python -m py_compile packages/workbench/src/workbench/judgment/promotion_gate.py
@@ -84,7 +83,7 @@ jobs:
           PYTHONPATH: ".:scripts"
         run: uv run --locked python scripts/check_generation_writer_inventory.py --json
       - name: Pipeline documentation authority check
-        run: uv run --locked python -m system_cli pipeline docs --check
+        run: uv run --locked python -m verity.cli pipeline docs --check
 
   lock-integrity:
     runs-on: ubuntu-latest

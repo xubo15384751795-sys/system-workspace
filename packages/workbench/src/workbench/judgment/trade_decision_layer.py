@@ -253,40 +253,16 @@ def _build_trade_thesis(
 
 
 def _resolve_velocity_gate_state() -> dict[str, Any]:
-    try:
-        from strategy_lab.risk_gate import latest_velocity_gate_state
-
-        return latest_velocity_gate_state()
-    except ModuleNotFoundError:
-        # Native package execution exposes the repository package as
-        # ``scripts.strategy_lab`` rather than adding ``scripts/`` itself to
-        # PYTHONPATH.  Keep the same velocity source on both entry paths.
-        try:
-            from strategy_lab.risk_gate import latest_velocity_gate_state
-
-            return latest_velocity_gate_state()
-        except Exception as exc:  # noqa: BLE001 - decision remains fail-closed
-            return {
-                "state": "UNKNOWN",
-                "position": None,
-                "trigger": None,
-                "trigger_reason": f"unavailable: {exc}",
-                "velocity_20d": None,
-                "n_deteriorating": None,
-                "source": "error",
-                "as_of_date": None,
-            }
-    except Exception as exc:  # noqa: BLE001 — decision must still emit
-        return {
-            "state": "UNKNOWN",
-            "position": None,
-            "trigger": None,
-            "trigger_reason": f"unavailable: {exc}",
-            "velocity_20d": None,
-            "n_deteriorating": None,
-            "source": "error",
-            "as_of_date": None,
-        }
+    return {
+        "state": "UNKNOWN",
+        "position": None,
+        "trigger": None,
+        "trigger_reason": "unavailable: strategy_lab removed",
+        "velocity_20d": None,
+        "n_deteriorating": None,
+        "source": "disabled",
+        "as_of_date": None,
+    }
 
 
 def _load_sigma_vector(

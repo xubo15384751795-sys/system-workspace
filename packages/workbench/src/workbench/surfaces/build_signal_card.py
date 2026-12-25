@@ -634,19 +634,14 @@ def _build_experimental_validation() -> dict[str, Any]:
 
 def _build_velocity_gate_section() -> dict[str, Any]:
     """Record-only velocity gate state (FULL / EXIT). Never gates the decision."""
-    try:
-        from strategy_lab.risk_gate import latest_velocity_gate_state
-
-        return latest_velocity_gate_state()
-    except Exception as exc:  # noqa: BLE001 — explanation layer must not fail the card
-        return {
-            "state": "UNKNOWN",
-            "position": None,
-            "trigger": None,
-            "trigger_reason": f"unavailable: {exc}",
-            "source": "error",
-            "as_of_date": None,
-        }
+    return {
+        "state": "UNKNOWN",
+        "position": None,
+        "trigger": None,
+        "trigger_reason": "unavailable: strategy_lab removed",
+        "source": "disabled",
+        "as_of_date": None,
+    }
 
 
 def build_signal_card(paths: Mapping[str, Path] | None = None) -> dict[str, Any]:

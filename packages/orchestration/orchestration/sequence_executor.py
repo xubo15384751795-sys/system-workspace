@@ -141,7 +141,11 @@ def _build_regime_detection_command(ctx: DailyRunContext) -> list[str]:
 
 
 def _build_collect_reviews_command() -> list[str]:
-    return [sys.executable, "-m", "caselab_runtime.feedback.collect_reviews", "--json"]
+    return [
+        sys.executable,
+        "-c",
+        'import json; print(json.dumps({"status": "skipped", "reason": "caselab_runtime removed"}))',
+    ]
 
 
 def _build_evaluate_pending_argv(ctx: DailyRunContext) -> list[str]:

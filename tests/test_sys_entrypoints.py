@@ -33,7 +33,7 @@ def _cli(sandbox: Path, *args: str, timeout: int = 60) -> subprocess.CompletedPr
         ),
     }
     return subprocess.run(
-        [sys.executable, "-m", "system_cli", "--workspace", str(sandbox), *args],
+        [sys.executable, "-m", "verity.cli", "--workspace", str(sandbox), *args],
         capture_output=True,
         text=True,
         timeout=timeout,

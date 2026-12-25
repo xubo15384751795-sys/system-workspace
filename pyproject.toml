@@ -25,7 +25,7 @@ dependencies = [
 [project.scripts]
 verity = "verity.cli:main"
 # Compatibility entrypoint retained for existing operators and launchd jobs.
-system = "system_cli.app:main"
+system = "verity.cli:main"
 
 [project.optional-dependencies]
 ml = [
@@ -71,10 +71,7 @@ dev = [
 [tool.setuptools.packages.find]
 where = ["."]
 include = [
-    "system_cli*",
     "system_runtime*",
-    "caselab_context*",
-    "caselab_runtime*",
     "scripts*",
     "verity*",
 ]

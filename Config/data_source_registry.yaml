@@ -1,9 +1,0 @@
-# DEPRECATED COMPATIBILITY BRIDGE — 2026-08-23
-#
-# This path is retained for one transition window.  Read it through
-# harvester.core.source_spec.load_source_registry(path=...) so the bridge
-# emits a deprecation warning and resolves to the canonical registry.
-# Do not add data here.
-schema_version: system.source_registry.bridge.v1
-canonical_path: ../configs/source_registry.yaml
-deprecated_since: "2026-08-23"
