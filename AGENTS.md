@@ -1,10 +1,23 @@
 # Agent Execution Guidelines for Verity
 
+## Scope Boundary
+
+- **Working inside `v2/` (Verity V2)**: Follow [`v2/AGENTS.md`](v2/AGENTS.md)
+  instead of the legacy rules below. Do not apply legacy Python 3.13,
+  `MODULES.md`, `ROUTING_CONSTITUTION.md`, `Output/current/`, or legacy
+  governance workflows to `v2/`.
+- **Working outside `v2/` (Original Verity)**: Follow the legacy rules below.
+
+## Repository-Wide Rules
+
 Default execution is **local** on this machine.
 
+- **Do not sync or SSH to `ai-box` unless the operator explicitly asks.** Remote compute stays deferred until explicitly requested (`./scripts/sync_to_ai_box.sh` remains opt-in).
+
+## Original Verity (Outside `v2/`)
+
 1. **Edit and run here**: tests, scripts, dry-runs, and pipelines use the local Python 3.13 environment (`.venv`, `uv run`, or `make test`).
-2. **Do not sync or SSH to `ai-box` unless the operator explicitly asks.** Remote compute stays deferred until the local daily path is stable (`./scripts/sync_to_ai_box.sh` remains opt-in).
-3. **Read the smallest sufficient context first**: start from `MODULES.md`, `ROUTING_CONSTITUTION.md`, and the owning package `README.md`. Live layers are `verity/`, `system_runtime/`, `packages/harvester/`, `packages/orchestration/`, `packages/workbench/`, and `packages/learning_hub/`.
+2. **Read the smallest sufficient context first**: start from `MODULES.md`, `ROUTING_CONSTITUTION.md`, and the owning package `README.md`. Live layers are `verity/`, `system_runtime/`, `packages/harvester/`, `packages/orchestration/`, `packages/workbench/`, and `packages/learning_hub/`.
 
 ## Working Principles
 

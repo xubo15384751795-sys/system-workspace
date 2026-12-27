@@ -1,60 +1,139 @@
-# Verity v2
+# Verity V2
 
 [English](README.md) | 简体中文
 
-Verity 宏观风险数据管道与研判引擎的极简单包重构版。当前先在 `v2/` 子目录下孵化，方便 Agent 在同一个工作区里对照老代码与 `Data/`，同时保证**零老仓依赖**（不 import 任何旧模块）。
+**可组合的金融机制引擎，用于对金融系统进行建模、求解与研究。**
 
-等 `v2/` 独立跑通后，随时可以拆成独立仓库：
+Verity 将金融机制表达为可独立定义、组合、求解与分析的数学模型。
+
+它的核心研究对象是**金融系统本身**，而不是报告、信号或发布状态。
+
+## 研究目标
+
+Verity 提供用于研究以下问题的计算环境：
+
+- 金融资产负债表与会计恒等式。
+- 融资、抵押品、杠杆与流动性约束。
+- 市场出清与价格形成。
+- 动态反馈与金融传染。
+- 参数辨识与隐状态估计。
+- 情景分析、敏感度与系统稳定性。
+
+## 计算模型
+
+```text
+金融观测与假设
+      ↓
+变量、参数与方程
+      ↓
+独立金融机制
+      ↓
+组合金融系统
+      ↓
+结构编译
+      ↓
+数值求解与分析
+      ↓
+研究结果
+```
+
+金融机制可以包含代数方程、会计恒等式、约束条件、微分方程与分段条件关系。
+
+不同机制可以组合成更大规模的系统，而无需将所有机制重写为单一扁平数值函数。
+
+## 系统架构
+
+| 层级 | 职责 | 位置 |
+| --- | --- | --- |
+| Julia | 符号建模、系统组合、结构编译与数值求解 | `engine/`（`VerityEngine`） |
+| Python | 金融数据、测量、统计分析、参数估计与独立数值模型 | `python/`（`python/src/verity/`） |
+| TypeScript | 实验配置、执行接口、SDK 与用户交互 | `runtime/` |
+| Research | 按金融研究专题组织的推导、实验与验证（与正式模块分离） | `research/` |
+| 数据与产物 | 观测数据、参数、实验输入与计算结果 | `data/`、`artifacts/` |
+
+每个计算层均保持独立可用。
+
+## 技术栈
+
+### Julia（`engine/Project.toml`）
+
+- **已安装（V01）**：`ModelingToolkit.jl`、`Symbolics.jl`、`OrdinaryDiffEq.jl`、`NonlinearSolve.jl`、`SparseArrays`、`Pkg`、`Test`。
+
+### Python（`python/pyproject.toml`，Python 3.12 + `uv`）
+
+- **已安装**：`NumPy`、`pandas`、`PyArrow`、`HTTPX`、`Tenacity`、`Pydantic`、`Pandera`、`Jinja2`、`pytest`、`Ruff`。
+- **选定基线（按需安装）**：`SciPy`、`SymPy`、`statsmodels`、`scikit-learn`、`hmmlearn`、`DuckDB`、`Pyright`、`Matplotlib`、`Plotly`、`lxml`、`openpyxl`、`exchange-calendars`、`Typer`、`Rich`。
+
+### TypeScript（`runtime/package.json`，Node 24）
+
+- **已安装**：`TypeScript`、`@types/node`、`node:test`。
+- **选定基线（按需安装）**：`pnpm`、`JSON Schema` / `Ajv`、`Biome`、`Vitest`、`React` / `Vite` / `ECharts` / `KaTeX`。
+
+### 设计决策
+
+- 使用成熟数学计算库，不自研通用求解器。
+- 使用 ModelingToolkit 承担符号系统组合与结构编译。
+- 不需要符号组合的数值模型继续使用直接的 Python 实现。
+- 不要求同一模型在多种语言中重复实现等价版本。
+- 金融领域定义与应用交互接口保持分离。
+
+## 研究原则
+
+1. 区分会计恒等式、行为假设、经验关系与数值近似。
+2. 保留金融变量的经济含义与量纲单位。
+3. 区分观测值、估计值、假设值与模拟值。
+4. 将数学可行性与金融可行性分开检验。
+5. 保留未知量，不静默伪造缺失值。
+6. 在适用处使用解析解或独立参考实现验证数值结果。
+7. 仅在具体研究问题需要时引入复杂度。
+
+## 开发路线图
+
+- **V01** *（已完成）* — 金融机制建模与组合（`VerityEngine`：`Funding`、`Portfolio`、`Market`、`mtkcompile`、SciML 求解与 `P_floor` 边界回调、结构 Jacobian 稀疏分析）。
+- **V02** *（下一步）* — 应用运行时与执行接口（TypeScript 编排调用 Python 与 Julia）。
+- **V03** — 真实金融系统与领域机制（央行资产负债表、货币市场、融资约束）。
+- **V04** — 观测数据、参数辨识与隐状态估计。
+- **V05** — 情景、敏感度、稳定性与传染分析。
+- **V06** — 交互式研究工作台。
+- **V07** — 独立仓库（`git subtree split --prefix=v2 -b v2-main`）。
+
+## 当前状态
+
+- **V01（`engine/`）**：独立 Julia 包 `VerityEngine` 已实现并通过验证（`66/66` 项测试通过，覆盖解析校验、$n \in \{1, 10, 100\}$ 结构编译与 $8n+1$ 稀疏结构 Jacobian、单主体融资机制局部替换以及 `P_floor` 边界终止）。
+- **数据与管线基础（`python/`、`runtime/`）**：Python 数据采集（FRED Provider + Parquet 快照 + Pandera 质量校验 + SQLite WAL 运行账本）及初版 TypeScript CLI 封装（`runtime/src/`）已在本地验证。宏观统计模型（`neutral pressure`、`HMM`）及 TypeScript → Julia 运行时调用尚未实现。
+- **技术选型依据**：参考外部 MechanismLab E01–E07 实验结论。实验验证过的能力只有在正式迁入 `v2/` 并通过验证后，才视为 Verity 已实现功能。
+
+## 验证命令
+
+### 1. Julia 金融机制引擎（`VerityEngine`）
 
 ```bash
-git subtree split --prefix=v2 -b v2-main
-# 或者直接将 v2/ 移出并执行 git init
+cd v2/engine
+julia --project=. -e 'using Pkg; Pkg.test()'
+julia --project=. examples/run_minimal.jl
 ```
 
-## 架构流程
+*（本机若未将 `julia` 加入 `PATH`，可使用 `JULIA_DEPOT_PATH="$HOME/MechanismLab/.julia" "$HOME/MechanismLab/.tools/julia-1.11.5/bin/julia"`。）*
 
-```mermaid
-flowchart LR
-  P["providers/\nFRED · Tiingo · H.4.1\nETF · OpenBB · SEC"] --> S["store.py\nSQLite WAL + Parquet"]
-  P --> M["measurement/\n中性压力 · 新鲜度\n(Pandera + DuckDB)"]
-  M --> J["judgment/\n判断合成 · 晋升门禁\n风险仓位"]
-  J --> U["surfaces/\n信号卡 · 简报\n(Jinja2 + Pydantic)"]
-  U --> S
-  H["http.py\nhttpx + tenacity"] -.-> P
-  C["config.py\npydantic-settings"] -.-> P & M & J & U
-  D["pipeline.py\ngraphlib.TopologicalSorter"] -.-> P & M & J & U
-```
-
-## 快速验证
-
-在仓库根目录使用现有 Python 3.13 环境验证（注意：老 `.venv` 中装有同名 editable 包 `verity`，后续建议给 `v2/` 建独立 `uv venv`）：
+### 2. Python 数据与计算内核
 
 ```bash
-.venv/bin/python -m pytest -c v2/pyproject.toml v2/tests -q
-.venv/bin/python -c "import sys; sys.path.insert(0, 'v2/src'); from verity.cli import main; raise SystemExit(main(['check']))"
+cd v2/python
+uv run ruff check src tests
+uv run pytest -q
+uv run verity run --fixture
 ```
 
-## 老仓 → `v2/` 迁移对照表
+### 3. TypeScript 运行时
 
-### 用成熟库替代（不要照搬旧代码）
+```bash
+cd v2/runtime
+npm run typecheck
+npm run test:runtime
+```
 
-| 老仓代码 | 原规模 | `v2/` 替代方案 |
-|---|---:|---|
-| `system_runtime/external_http.py`、`harvester/http_gateway.py`、`workbench/external_http.py` | 1,274 行 | `verity/http.py`（`httpx` + `tenacity`） |
-| `system_runtime/{pipeline,plan_apply,schedule_slots}.py`、`orchestration/{pipeline_dag,runner,sequence_executor,run_parity}.py` | 4,572 行 | `verity/pipeline.py`（标准库 `graphlib.TopologicalSorter`）+ cron/systemd（或按需交给 Dagster） |
-| `system_runtime/{publish_transaction,publish_admission}.py`、`verity/runtime/{run_bundle,_current_publish,runtime_io}.py`、`harvester/release.py`、`workbench/workspace/promote_snapshot.py` | 4,819 行 | `verity/store.py`（`SQLite WAL` 事务 + 不可变 Parquet） |
-| `system_runtime/{observability,events,daily_heartbeat,minimum_monitoring}.py`、`verity/runtime/{_notify,_daily_observability,daily_monitoring}.py` | 2,088 行 | `structlog` + `apprise`（可选） |
-| `system_runtime/canonical_ids.py`、`verity/runtime/{_authority_graph,_incentive_engine,_governance_freeze}.py` | 2,284 行 | 砍掉（按需保留极简 UUID/SHA-256 辅助函数） |
-| `scripts/`（134 个 shim）、`governance/`（57 个文件）、`packages/learning_hub/` | ~12k+ 行 | 移出默认主链（以后按需作为旁路工具） |
+## 仓库位置
 
-### 值得迁入 `v2/` 的核心业务文件
+Verity V2 目前在原 Verity 仓库内独立开发。原项目保持独立不动，已有金融数据与有效数值实现按需选择性复用。
 
-| 老仓文件 | 行数 | 目标位置 | 迁移说明 |
-|---|---:|---|---|
-| `packages/harvester/src/harvester/providers/{base,fred,treasury,cboe_direct,sec,h41,openbb_provider,etf_market_data,etf_yfinance,external_indicators}.py` | 4,462 | `src/verity/providers/` | HTTP 调用改走 `verity.http.HttpClient`，保留 source ID |
-| `packages/harvester/src/harvester/core/{source_spec,observation,provenance,availability}.py` | 850 | `src/verity/models.py` | 用 Pydantic v2 重写字典结构校验 |
-| `packages/workbench/src/workbench/measurement/{neutral_pressure_measurement,public_residual_stress,stability_diagnostics,shadow_mass_model,professional_methods}.py` | 2,767 | `src/verity/measurement/` | 只搬核心计算逻辑，去掉工作区路径猜测 |
-| `packages/workbench/src/workbench/measurement/{freshness_validator,quality_field_validator}.py` | 1,179 | `src/verity/measurement/quality.py` | 改用 `pandera` 简化表质量检查 |
-| `packages/workbench/src/ml/{regime_detector,confidence_calibration}.py` | 906 | `src/verity/measurement/regime.py` | 作为可选 `ml` 依赖（`hmmlearn` / `scikit-learn`） |
-| `packages/workbench/src/workbench/judgment/{layer,synthesizer,neutral_state,promotion_gate,trade_decision_layer,trade_risk_gate}.py` | 2,801 | `src/verity/judgment/` | 改为接收 Pydantic/DataFrame 的纯函数 |
-| `packages/workbench/src/workbench/surfaces/{build_signal_card,build_work_brief,build_current_status,build_next_actions,build_data_gaps,signal_consensus}.py` | 3,485 | `src/verity/surfaces/` | 改用 Jinja2 模板 + Pydantic 输出模型 |
+当前代码与数学实现结构见 [`ARCHITECTURE.md`](ARCHITECTURE.md)，开发规范见 [`AGENTS.md`](AGENTS.md)。

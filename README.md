@@ -1,5 +1,12 @@
 # Verity
 
+> **Verity V2 (Active Development)**: The next-generation **composable financial
+> mechanism engine** (Julia `ModelingToolkit.jl` + Python + TypeScript) is being
+> developed independently inside [`v2/`](v2/). Start with
+> [`v2/README.md`](v2/README.md), [`v2/ARCHITECTURE.md`](v2/ARCHITECTURE.md),
+> and [`v2/AGENTS.md`](v2/AGENTS.md). The documentation below describes the
+> original Verity workspace, which remains separate.
+
 **An evidence-governed research kernel for reasoning under
 incomplete, stale, conflicting, and uncertain information.**
 

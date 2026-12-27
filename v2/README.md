@@ -1,64 +1,139 @@
-# Verity v2
+# Verity V2
 
 English | [简体中文](README.zh-CN.md)
 
-Clean single-package rebuild of Verity's macro-risk pipeline, incubated inside
-`v2/` so agents can inspect legacy code and `Data/` in one workspace without
-importing any legacy module.
+**A composable financial mechanism engine for modeling, solving, and studying financial systems.**
 
-When ready to split into its own repository:
+Verity expresses financial mechanisms as mathematical models that can be independently defined, composed, solved, and analyzed.
 
-```bash
-git subtree split --prefix=v2 -b v2-main
-# or simply move v2/ out and run `git init`
+Its primary research objects are financial systems, rather than reports, signals, or publication states.
+
+## Purpose
+
+Verity provides a computational environment for studying:
+
+- Financial balance sheets and accounting identities.
+- Funding, collateral, leverage, and liquidity constraints.
+- Market clearing and price formation.
+- Dynamic feedback and financial contagion.
+- Parameter identification and latent state estimation.
+- Scenario analysis, sensitivity, and system stability.
+
+## Computational Model
+
+```text
+Financial observations and assumptions
+                 ↓
+Variables, parameters, and equations
+                 ↓
+Individual financial mechanisms
+                 ↓
+Composed financial system
+                 ↓
+Structural compilation
+                 ↓
+Numerical solution and analysis
+                 ↓
+Research results
 ```
+
+Financial mechanisms may contain algebraic equations, accounting identities, constraints, differential equations, and conditional relationships.
+
+Models can be composed into larger systems without requiring every mechanism to be rewritten as part of a single numerical function.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  P["providers/\nFRED · Tiingo · H.4.1\nETF · OpenBB · SEC"] --> S["store.py\nSQLite WAL + Parquet"]
-  P --> M["measurement/\nNeutral Pressure · Freshness\n(Pandera + DuckDB)"]
-  M --> J["judgment/\nSynthesis · Promotion Gate\nRisk Sizing"]
-  J --> U["surfaces/\nSignal Card · Brief\n(Jinja2 + Pydantic)"]
-  U --> S
-  H["http.py\nhttpx + tenacity"] -.-> P
-  C["config.py\npydantic-settings"] -.-> P & M & J & U
-  D["pipeline.py\ngraphlib.TopologicalSorter"] -.-> P & M & J & U
-```
+| Layer | Responsibility | Location |
+| --- | --- | --- |
+| Julia | Symbolic modeling, system composition, structural compilation, and numerical solution | `engine/` (`VerityEngine`) |
+| Python | Financial data, measurement, statistics, estimation, and independent numerical models | `python/` (`python/src/verity/`) |
+| TypeScript | Experiment configuration, execution interfaces, SDK, and user interaction | `runtime/` |
+| Research | Topic-organized derivations, notebooks, and experiments (separate from formal modules) | `research/` |
+| Data & Artifacts | Observations, parameters, experiment inputs, and computational results | `data/`, `artifacts/` |
 
-## Quick Test
+Each computational layer remains independently usable.
 
-From the repo root using the existing Python 3.13 environment (note: `v2` should
-eventually use its own `uv venv` because the legacy `.venv` has an editable install
-named `verity`):
+## Technology Stack
+
+### Julia (`engine/Project.toml`)
+
+- **Installed (V01)**: `ModelingToolkit.jl`, `Symbolics.jl`, `OrdinaryDiffEq.jl`, `NonlinearSolve.jl`, `SparseArrays`, `Pkg`, `Test`.
+
+### Python (`python/pyproject.toml`, Python 3.12 + `uv`)
+
+- **Installed**: `NumPy`, `pandas`, `PyArrow`, `HTTPX`, `Tenacity`, `Pydantic`, `Pandera`, `Jinja2`, `pytest`, `Ruff`.
+- **Target baseline (install when implemented)**: `SciPy`, `SymPy`, `statsmodels`, `scikit-learn`, `hmmlearn`, `DuckDB`, `Pyright`, `Matplotlib`, `Plotly`, `lxml`, `openpyxl`, `exchange-calendars`, `Typer`, `Rich`.
+
+### TypeScript (`runtime/package.json`, Node 24)
+
+- **Installed**: `TypeScript`, `@types/node`, `node:test`.
+- **Target baseline (install when implemented)**: `pnpm`, `JSON Schema` / `Ajv`, `Biome`, `Vitest`, `React` / `Vite` / `ECharts` / `KaTeX`.
+
+### Design Decisions
+
+- Use established mathematical libraries instead of developing general-purpose solvers.
+- Use ModelingToolkit for symbolic system composition and compilation.
+- Retain direct Python numerical implementations where symbolic composition is unnecessary.
+- Do not require equivalent implementations of every model in multiple languages.
+- Keep financial domain definitions separate from application interfaces.
+
+## Research Principles
+
+1. Distinguish accounting identities, behavioral assumptions, empirical relationships, and numerical approximations.
+2. Preserve the economic meaning and units of financial variables.
+3. Distinguish observed, estimated, assumed, and simulated quantities.
+4. Treat mathematical feasibility and financial feasibility separately.
+5. Preserve unknown quantities rather than silently fabricating values.
+6. Validate numerical results against analytical solutions or independent references when appropriate.
+7. Introduce complexity only when required by a concrete research problem.
+
+## Development Roadmap
+
+- **V01** *(implemented)* — Financial mechanism modeling and composition (`VerityEngine`: `Funding`, `Portfolio`, `Market`, `mtkcompile`, SciML solver & `P_floor` callback, structural Jacobian analysis).
+- **V02** *(next)* — Application runtime and execution interfaces (TypeScript orchestrating Python and Julia).
+- **V03** — Real financial systems and domain mechanisms (central bank balance sheets, money markets, funding constraints).
+- **V04** — Observation data, parameter identification, and state estimation.
+- **V05** — Scenario, sensitivity, stability, and contagion analysis.
+- **V06** — Research workbench.
+- **V07** — Independent repository (`git subtree split --prefix=v2 -b v2-main`).
+
+## Current Status
+
+- **V01 (`engine/`)**: Standalone Julia package `VerityEngine` implemented and verified (`66/66` tests passing, including analytical checks, $n \in \{1, 10, 100\}$ compilation and $8n+1$ structural Jacobian sparsity, local funding-mechanism substitution, and `P_floor` boundary termination).
+- **Data & Pipeline Foundation (`python/`, `runtime/`)**: Minimal Python data acquisition (`FRED` provider + Parquet snapshots + Pandera validation + SQLite WAL run ledger) and initial TypeScript CLI wrapper (`runtime/src/`) verified locally. Macro statistical models (`neutral pressure`, `HMM`) and Julia-to-TypeScript runtime bindings are not yet implemented.
+- **Technology Selection Basis**: Informed by external MechanismLab E01–E07 experiments. Experimental capabilities are not treated as implemented Verity features until ported and verified here.
+
+## Verification Commands
+
+### 1. Julia Mechanism Engine (`VerityEngine`)
 
 ```bash
-.venv/bin/python -m pytest -c v2/pyproject.toml v2/tests -q
-.venv/bin/python -c "import sys; sys.path.insert(0, 'v2/src'); from verity.cli import main; raise SystemExit(main(['check']))"
+cd v2/engine
+julia --project=. -e 'using Pkg; Pkg.test()'
+julia --project=. examples/run_minimal.jl
 ```
 
-## Legacy → `v2/` Migration Map
+*(If `julia` is not on `PATH` on this machine, invoke with `JULIA_DEPOT_PATH="$HOME/MechanismLab/.julia" "$HOME/MechanismLab/.tools/julia-1.11.5/bin/julia"`.)*
 
-### Replace with mature libraries (do NOT copy)
+### 2. Python Data & Kernel
 
-| Legacy code | Legacy size | Replaced by in `v2/` |
-|---|---:|---|
-| `system_runtime/external_http.py`, `harvester/http_gateway.py`, `workbench/external_http.py` | 1,274 L | `verity/http.py` (`httpx` + `tenacity`) |
-| `system_runtime/{pipeline,plan_apply,schedule_slots}.py`, `orchestration/{pipeline_dag,runner,sequence_executor,run_parity}.py` | 4,572 L | `verity/pipeline.py` (`graphlib.TopologicalSorter`) + cron/systemd (or Dagster if needed) |
-| `system_runtime/{publish_transaction,publish_admission}.py`, `verity/runtime/{run_bundle,_current_publish,runtime_io}.py`, `harvester/release.py`, `workbench/workspace/promote_snapshot.py` | 4,819 L | `verity/store.py` (SQLite WAL transactions + immutable Parquet) |
-| `system_runtime/{observability,events,daily_heartbeat,minimum_monitoring}.py`, `verity/runtime/{_notify,_daily_observability,daily_monitoring}.py` | 2,088 L | `structlog` + `apprise` (optional) |
-| `system_runtime/canonical_ids.py`, `verity/runtime/{_authority_graph,_incentive_engine,_governance_freeze}.py` | 2,284 L | Dropped (keep simple UUID/SHA-256 helpers where needed) |
-| `scripts/` (134 shims), `governance/` (57 files), `packages/learning_hub/` | ~12k+ L | Dropped from default path (optional sidecar later) |
+```bash
+cd v2/python
+uv run ruff check src tests
+uv run pytest -q
+uv run verity run --fixture
+```
 
-### Core business files worth migrating into `v2/`
+### 3. TypeScript Runtime
 
-| Legacy file | LOC | Target in `v2/` | Notes |
-|---|---:|---|---|
-| `packages/harvester/src/harvester/providers/{base,fred,treasury,cboe_direct,sec,h41,openbb_provider,etf_market_data,etf_yfinance,external_indicators}.py` | 4,462 | `src/verity/providers/` | Swap HTTP calls to `verity.http.HttpClient`; keep source IDs |
-| `packages/harvester/src/harvester/core/{source_spec,observation,provenance,availability}.py` | 850 | `src/verity/models.py` | Rewrite dict schemas as Pydantic v2 models |
-| `packages/workbench/src/workbench/measurement/{neutral_pressure_measurement,public_residual_stress,stability_diagnostics,shadow_mass_model,professional_methods}.py` | 2,767 | `src/verity/measurement/` | Core calculations only; drop workspace path guessing |
-| `packages/workbench/src/workbench/measurement/{freshness_validator,quality_field_validator}.py` | 1,179 | `src/verity/measurement/quality.py` | Simplify with `pandera` checks |
-| `packages/workbench/src/ml/{regime_detector,confidence_calibration}.py` | 906 | `src/verity/measurement/regime.py` | Optional `ml` extra (`hmmlearn` / `scikit-learn`) |
-| `packages/workbench/src/workbench/judgment/{layer,synthesizer,neutral_state,promotion_gate,trade_decision_layer,trade_risk_gate}.py` | 2,801 | `src/verity/judgment/` | Pure functions taking Pydantic/DataFrame inputs |
-| `packages/workbench/src/workbench/surfaces/{build_signal_card,build_work_brief,build_current_status,build_next_actions,build_data_gaps,signal_consensus}.py` | 3,485 | `src/verity/surfaces/` | Replace string concat with Jinja2 templates + Pydantic models |
+```bash
+cd v2/runtime
+npm run typecheck
+npm run test:runtime
+```
+
+## Repository
+
+Verity V2 currently resides inside the original Verity repository during development. The original project remains separate; existing financial data and useful numerical implementations may be reused selectively.
+
+See [`ARCHITECTURE.md`](ARCHITECTURE.md) for current implementation structure and [`AGENTS.md`](AGENTS.md) for development guidelines.
