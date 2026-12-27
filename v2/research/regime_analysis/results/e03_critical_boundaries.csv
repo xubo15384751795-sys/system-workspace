@@ -1,0 +1,17 @@
+sweep,value,term,t_end,peak_G,min_P,peak_R
+X0,200.00,cash_payment_shortfall,0.559,450.00,94.55,5.6842
+X0,500.00,cash_payment_shortfall,1.114,450.00,95.00,5.6842
+X0,1000.00,cash_payment_shortfall,2.638,450.00,95.00,5.6842
+X0,1500.00,cash_payment_shortfall,4.555,450.00,95.00,5.6842
+r,0.01,cash_payment_shortfall,7.961,450.00,95.00,5.6842
+r,0.03,cash_payment_shortfall,2.638,450.00,95.00,5.6842
+r,0.05,cash_payment_shortfall,1.634,450.00,95.00,5.6842
+r,0.08,cash_payment_shortfall,1.090,450.00,95.00,5.6842
+h,0.06,cash_payment_shortfall,3.641,70.00,95.00,9.8947
+h,0.10,cash_payment_shortfall,2.638,450.00,95.00,5.6842
+h,0.14,cash_payment_shortfall,1.783,830.00,95.00,3.8797
+h,0.18,cash_payment_shortfall,1.612,1210.00,93.63,2.8772
+lam,0.10,cash_payment_shortfall,2.638,450.00,95.00,0.9474
+lam,0.30,cash_payment_shortfall,2.638,450.00,95.00,2.8421
+lam,0.60,cash_payment_shortfall,2.638,450.00,95.00,5.6842
+lam,1.20,cash_payment_shortfall,2.638,450.00,95.00,11.3684

@@ -1,0 +1,3 @@
+case,term,min_P,max_dP,fund2_max_dN,fund2_dE_spillover,peak_transmission_term_Gdot,fund2_max_q
+baseline_f1_X1200,horizon,95.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+shock_f1_X0,horizon,95.0000,0.4683,0.0000,-8.0080,21.3908,0.0000

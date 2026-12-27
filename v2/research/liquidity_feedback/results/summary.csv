@@ -1,0 +1,15 @@
+experiment,case,termination,t_end,peak_G,final_G,cum_sales,min_P,cash_exhaust_t,dE,eq_res,spillover_max_dP,spillover_max_dN2
+cash_buffer,X0_0_r0,horizon,20.000,1346.81,1264.15,99.30,61.97,none,-1764.15,5.31e-02,NA,NA
+cash_buffer,X0_500_r0,horizon,20.000,450.00,0.00,0.00,95.00,none,475.11,4.21e-12,NA,NA
+cash_buffer,X0_1500_r0,horizon,20.000,450.00,0.00,0.00,95.00,none,475.11,6.25e-13,NA,NA
+reserve_floor,Xmin_0,cash_payment_shortfall,5.119,450.00,0.00,0.00,95.00,5.119,-626.22,6.00e-03,NA,NA
+reserve_floor,Xmin_500,cash_payment_shortfall,5.135,450.00,0.00,0.04,95.00,5.135,-629.98,6.01e-03,NA,NA
+reserve_floor,Xmin_1000,cash_payment_shortfall,8.055,1109.71,1109.71,54.78,76.88,8.055,-2462.11,1.15e-02,NA,NA
+financing_rate,r_0.00,horizon,20.000,450.00,0.00,0.00,95.00,none,475.11,2.73e-12,NA,NA
+financing_rate,r_0.03,cash_payment_shortfall,2.638,450.00,0.00,0.00,95.00,2.638,-530.82,9.01e-03,NA,NA
+financing_rate,r_0.08,cash_payment_shortfall,1.090,450.00,159.78,0.12,95.00,1.090,-704.14,1.61e-02,NA,NA
+market_impact,lam_0.03,cash_payment_shortfall,4.474,2946.60,0.00,2.47,95.00,4.474,-1537.21,5.49e-03,NA,NA
+market_impact,lam_0.06,cash_payment_shortfall,4.477,2946.60,0.00,2.60,95.00,4.477,-1597.93,5.49e-03,NA,NA
+market_impact,lam_0.15,cash_payment_shortfall,4.486,2946.60,0.00,3.08,95.00,4.486,-1832.39,5.50e-03,NA,NA
+heterogeneity,all_buffered_r0,horizon,20.000,2946.60,0.00,0.00,95.00,none,5226.17,6.93e-12,0.00,0.00
+heterogeneity,fund1_no_buffer_r0,horizon,20.000,2946.60,0.00,15.02,95.00,none,5092.19,8.04e-04,0.4683,0.0000
