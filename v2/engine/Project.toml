@@ -1,0 +1,23 @@
+name = "VerityEngine"
+uuid = "7a8f2c14-9d3b-4e61-a4c2-8b5e1d7f9023"
+authors = ["Verity"]
+version = "0.1.0"
+
+[deps]
+ModelingToolkit = "961ee093-0014-501f-94e3-6117800e7a78"
+NonlinearSolve = "8913a72c-1f9b-4ce2-8d82-65094dcecaec"
+OrdinaryDiffEq = "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed"
+SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
+Symbolics = "0c5d862f-8b57-4792-8d23-62f2024744c7"
+
+[compat]
+julia = "1.11"
+ModelingToolkit = "11.49"
+OrdinaryDiffEq = "7.8"
+Symbolics = "7.55"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]
