@@ -1,0 +1,30 @@
+# Verity v2 — {{ judgment.status | upper }}
+
+- **Run ID:** `{{ run_id }}`
+- **Mode:** `{{ judgment.mode }}`
+- **As of:** `{{ measurement.as_of or "unknown" }}`
+- **Quality OK:** `{{ measurement.quality_ok }}`
+- **Official publish allowed:** `{{ judgment.official_publish_allowed }}`
+
+## Summary
+
+{{ judgment.summary }}
+
+## Measurements
+
+- **Neutral pressure:** `{{ measurement.neutral_pressure_status }}`
+{%- if measurement.neutral_pressure_status == "computed" %}
+  - `M` = `{{ measurement.neutral_pressure.get("M") }}`
+  - `D` = `{{ measurement.neutral_pressure.get("D") }}`
+  - `state` = `{{ measurement.neutral_pressure.get("state") }}`
+{%- endif %}
+- **HMM regime:** `{{ measurement.hmm_regime_status }}`
+- **Risk mapping:** `{{ judgment.risk_mapping_status }}`
+
+{% if judgment.reasons -%}
+## Reasons / Diagnostics
+
+{% for reason in judgment.reasons -%}
+- {{ reason }}
+{% endfor -%}
+{% endif -%}

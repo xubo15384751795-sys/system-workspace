@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verity-v2"
+version = "0.1.0"
+description = "Lean Verity macro-risk research and judgment pipeline (zero legacy imports)"
+requires-python = ">=3.12,<3.13"
+
+# W01-W02 install only the dependencies actively used by the minimal main line.
+# Approved baseline for subsequent milestones (install when implemented):
+#   Acquisition: lxml, openpyxl, exchange-calendars
+#   Statistics:  scipy, statsmodels, scikit-learn, hmmlearn
+#   Analytics:   duckdb, matplotlib, plotly
+#   CLI:         typer, rich
+dependencies = [
+    "httpx",
+    "tenacity",
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "pydantic",
+    "pandera[pandas]",
+    "jinja2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[project.scripts]
+verity = "verity.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

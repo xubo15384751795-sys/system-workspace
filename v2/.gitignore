@@ -7,4 +7,9 @@ build/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+node_modules/
+*.tsbuildinfo
+data/
+artifacts/
+output/
 var/

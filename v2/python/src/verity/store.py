@@ -63,7 +63,12 @@ class Store:
         artifacts: dict[str, Path] | None = None,
         promote_pointer: str | None = "current",
     ) -> None:
-        """Atomically record a run, register its artifacts, and advance pointer."""
+        """Atomically record a run, register its artifacts, and advance pointer.
+
+        Callers MUST finish writing all immutable versioned Parquet/artifact files
+        before calling this method; SQLite WAL only makes the metadata and pointer
+        update atomic.
+        """
         now = datetime.now(UTC).isoformat()
         with self._connect() as conn:
             conn.execute(
