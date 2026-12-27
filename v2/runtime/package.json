@@ -1,0 +1,15 @@
+{
+  "name": "@verity/runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Verity v2 TypeScript application runtime",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:runtime": "node --test src/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}
